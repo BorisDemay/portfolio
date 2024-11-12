@@ -1,0 +1,192 @@
+{
+    "en": {
+        "about": "About Me",
+        "services": "Services",
+        "projects": "Projects",
+        "contact": "Contact",
+        "downloadCV": "Download CV",
+        "hireMe": "Hire Me",
+        "intro": "Hi, I am",
+        "name": "Boris Demay",
+        "title": "Web Developer",
+        "description": "I build modern and user-centric web applications. Clean code, intuitive designs, and seamless experiences are my core focus.",
+        "aboutMeHeader": "About Me",
+        "aboutMeText": "Passionate about building responsive, fast, and accessible web applications, I constantly push the boundaries of web design and development.",
+        "skills": {
+            "SQL": "Language learned in the first year of my BTS program and used regularly since, mainly with PostgreSQL.",
+            "CSharp": "Language studied in the first year of BTS, particularly for object-oriented programming. I haven't had the chance to use it since.",
+            "Python": "Language learned in the first year of BTS, but I haven't had the opportunity to use it again.",
+            "PHP": "Language acquired during my BTS, further developed during my work-study, especially with the Laravel framework.",
+            "Symfony": "PHP framework discovered in BTS, quickly replaced by Laravel, which I find more enjoyable to use.",
+            "Laravel": "PHP framework learned independently during my first internship in BTS. I frequently use it for personal and professional projects, sometimes with Livewire.",
+            "React": "JavaScript framework learned during my degree, used regularly for personal and professional projects.",
+            "Nextjs": "React framework discovered during my work-study, used to create the website for my work-study company, ubni.fr.",
+            "Tailwind": "CSS framework learned in work-study, which has become a go-to tool for my personal and professional projects.",
+            "TypeScript": "Language introduced during work-study, which I increasingly use in personal and professional projects, especially in my second year of work-study.",
+            "Vue": "I am currently learning this JavaScript framework out of curiosity."
+        },
+        "ClickBar": "Click on the bar to see more details",
+        "servicesHeader": "Services",
+        "service1": "Web Development",
+        "service1Text": "I create responsive and user-friendly web applications using modern technologies.",
+        "service2": "Web Design",
+        "service2Text": "I design intuitive and visually appealing user interfaces for web applications.",
+        "projectsHeader": "My Projects",
+        "project1": {
+            "title": "A leader in the automotive market",
+            "description": "I carried out an advertising campaign for a major name in the automotive sector on the occasion of the 2024 Paris Motor Show. This project, carried out in compliance with confidentiality requirements, cannot be shown here."
+        },
+        "project2": {
+            "title": "The website of the company where I worked as a work-study student",
+            "description": "I developed the UBNI website, a company where I worked for over 2 years as an intern and apprentice. I didn’t handle the designs, only the development.",
+            "link": "https://www.ubni.fr",
+            "button": "View site"
+        },
+        "project3": {
+            "title": "Advanced Discount Voucher API for PrestaShop",
+            "description": "I developed an API to generate custom discount vouchers in PrestaShop, providing a more complex and flexible discount management system than PrestaShop’s native options.",
+            "link": "/voucher-api",
+            "button": "View project details"
+        },
+        "certificationsDiplomasHeader": "Certifications & Degrees",
+        "certificationsHeader": "Certifications",
+        "diplomasHeader": "Degrees",
+        "certifications": [
+            {
+                "name": "Opquast",
+                "link": "https://www.opquast.com/"
+            },
+            {
+                "name": "Toeic",
+                "link": "https://www.ets.org/toeic"
+            }
+        ],
+        "diplomas": [
+            "BTS SIO (IT Services for Organizations) - Béthune",
+            "Bachelor's in Collaborative Computing and Development (DIOC) - DUT Lens",
+            "Master's in Web Development - ECV Lille"
+        ],
+        "voucherAppTitle": "Voucher Management System",
+        "voucherAppIntro": "A flexible and efficient tool for managing discount vouchers, designed to overcome the limitations of PrestaShop's native voucher system.",
+        "voucherAppBackgroundHeader": "Why This System Was Created",
+        "voucherAppBackgroundText": "PrestaShop's native voucher system provides basic discount functionality, but it lacks the flexibility many businesses need. This custom Voucher Management System was developed to offer more advanced features, such as unique customer-specific vouchers, multiple discount types, and comprehensive tracking options, which go beyond PrestaShop's standard capabilities.",
+        "voucherAppCreateHeader": "Create Personalized Vouchers",
+        "voucherAppCreateText": "This system allows businesses to create unique vouchers for individual customers, tailored to specific promotions, events, or customer needs. Vouchers can have custom expiration dates and types (e.g., \"Welcome Offer\" or \"Anniversary Discount\").",
+        "voucherAppUsageHeader": "Track Voucher Usage",
+        "voucherAppUsageText": "Each voucher can be used a limited number of times, ensuring that discounts are applied fairly. Once a voucher reaches its limit, it is automatically marked as no longer valid.",
+        "voucherAppDiscountHeader": "Flexible Discount Options",
+        "voucherAppDiscountText": "Vouchers can offer a variety of discount types to suit different needs, such as:",
+        "voucherAppDiscountList": [
+            "Fixed discounts (e.g., $10 off)",
+            "Percentage discounts (e.g., 15% off)",
+            "Tiered discounts that increase with higher cart totals",
+            "Free shipping",
+            "Discounts on specific products / categories"
+        ],
+        "voucherAppDiscountNote": "This flexibility helps businesses create personalized offers that encourage customers to complete their purchases.",
+        "voucherAppErrorHeader": "Error Handling and Insights",
+        "voucherAppErrorText": "The system includes clear error messages, notifying customers if a voucher is expired, inactive, or inapplicable. It also tracks voucher usage to provide insights and maintain a record of voucher performance.",
+        "voucherAppIntegrationHeader": "Seamless Integration with PrestaShop",
+        "voucherAppIntegrationText": "Built to integrate smoothly with PrestaShop, this system applies discounts directly based on the customer's cart contents, creating a streamlined shopping experience.",
+        "voucherAppFlexibilityHeader": "Adaptable for E-commerce",
+        "voucherAppFlexibilityText": "Designed with flexibility in mind, this system supports a variety of promotional rules and can be customized for different e-commerce platforms, making it a versatile solution for businesses.",
+        "goBack": "Go Back",
+        "rightsReserved": "All rights reserved"
+    },
+    "fr": {
+        "about": "À propos",
+        "services": "Services",
+        "projects": "Projets",
+        "contact": "Contact",
+        "downloadCV": "Télécharger le CV",
+        "hireMe": "Engagez-moi",
+        "intro": "Salut, je suis",
+        "name": "Boris Demay",
+        "title": "Développeur Web",
+        "description": "Je crée des applications web modernes et centrées sur l'utilisateur. Un code propre, des designs intuitifs et des expériences fluides sont au cœur de mon travail.",
+        "aboutMeHeader": "À propos de moi",
+        "aboutMeText": "Passionné par la création d'applications web réactives, rapides et accessibles, je repousse constamment les limites du design et du développement web.",
+        "skills": {
+            "SQL": "Langage appris en première année de BTS et utilisé régulièrement depuis, principalement avec PostgreSQL.",
+            "CSharp": "Langage étudié en première année de BTS, notamment pour la programmation orientée objet. Je n'ai pas eu l'occasion de le réutiliser depuis.",
+            "Python": "Langage appris en première année de BTS mais que je n'ai pas eu l'occasion de pratiquer depuis.",
+            "PHP": "Langage acquis en BTS, puis approfondi en alternance, notamment avec le framework Laravel.",
+            "Symfony": "Framework PHP découvert en BTS, rapidement remplacé par Laravel, que je trouve plus agréable à utiliser.",
+            "Laravel": "Framework PHP appris en autonomie lors de mon premier stage en BTS. Je l'utilise fréquemment pour mes projets personnels et professionnels, et sur certains projets avec Livewire.",
+            "React": "Framework JavaScript appris en licence, utilisé régulièrement pour mes projets personnels et professionnels.",
+            "Nextjs": "Framework React découvert en alternance, utilisé pour créer le site de mon entreprise d'alternance, ubni.fr.",
+            "Tailwind": "Framework CSS appris en alternance, devenu un outil de choix pour mes projets personnels et professionnels.",
+            "TypeScript": "Langage introduit en alternance, que j'utilise de plus en plus dans mes projets personnels et professionnels, surtout en deuxième année d'alternance.",
+            "Vue": "Je suis actuellement en train d'apprendre ce framework JavaScript par curiosité."
+        },
+        "ClickBar": "Cliquez sur la barre pour voir plus de détails",
+        "servicesHeader": "Services",
+        "service1": "Développement Web",
+        "service1Text": "Je crée des applications web réactives et conviviales en utilisant des technologies modernes.",
+        "service2": "Design Web",
+        "service2Text": "Je conçois des interfaces utilisateur intuitives et visuellement attrayantes pour les applications web.",
+        "service3": "Optimisation SEO",
+        "service3Text": "J'optimise les applications web pour les moteurs de recherche afin d'améliorer leur visibilité et leur classement.",
+        "projectsHeader": "Mes projets",
+        "project1": {
+            "title": "Un leader du marché de l'automobile",
+            "description": "J'ai réalisé une campagne de publicité pour un grand nom du secteur automobile à l'occasion du Mondial de l'Auto 2024. Ce projet, réalisé dans le respect des exigences de confidentialité, ne peut pas être montré ici."
+        },
+        "project2": {
+            "title": "Le site de l'entreprise dans laquelle j'ai travaillé en alternance",
+            "description": "J'ai réalisé le site d'UBNI, société dans laquelle j'ai travaillé pendant plus de 2 ans en stage et en alternance. Je ne suis pas l'auteur des designs, juste du développement.",
+            "link": "https://www.ubni.fr",
+            "button": "Voir le site"
+        },
+        "project3": {
+            "title": "API avancée de bons de réduction pour PrestaShop",
+            "description": "J'ai développé une API pour générer des bons de réduction personnalisés dans PrestaShop, offrant ainsi une gestion des réductions plus complexe et flexible que les options natives de PrestaShop.",
+            "link": "/voucher-api",
+            "button": "Voir les détails du projet"
+        },
+        "certificationsDiplomasHeader": "Certifications & Diplômes",
+        "certificationsHeader": "Certifications",
+        "diplomasHeader": "Diplômes",
+        "certifications": [
+            {
+                "name": "Opquast",
+                "link": "https://www.opquast.com/"
+            },
+            {
+                "name": "Toeic",
+                "link": "https://www.ets.org/toeic"
+            }
+        ],
+        "diplomas": [
+            "BTS SIO (Béthune)",
+            "Licence DIOC (DUT Lens)",
+            "Master dev web (ECV Lille)"
+        ],
+        "voucherAppTitle": "Système de Gestion de Bons de Réduction",
+        "voucherAppIntro": "Un outil flexible et efficace pour gérer les bons de réduction, conçu pour dépasser les limitations du système de bons natif de PrestaShop.",
+        "voucherAppBackgroundHeader": "Pourquoi ce Système a été Créé",
+        "voucherAppBackgroundText": "Le système de bons natif de PrestaShop offre des fonctionnalités de réduction basiques, mais il manque de flexibilité pour répondre aux besoins de nombreuses entreprises. Ce système personnalisé de gestion de bons a été développé pour offrir des fonctionnalités avancées, telles que des bons uniques spécifiques aux clients, plusieurs types de réductions et un suivi complet, allant au-delà des capacités standards de PrestaShop.",
+        "voucherAppCreateHeader": "Créer des Bons Personnalisés",
+        "voucherAppCreateText": "Ce système permet aux entreprises de créer des bons uniques pour chaque client, adaptés aux promotions, événements ou besoins spécifiques. Les bons peuvent avoir des dates d'expiration personnalisées et des types spécifiques (par ex., \"Offre de Bienvenue\" ou \"Réduction Anniversaire\").",
+        "voucherAppUsageHeader": "Suivi de l'Utilisation des Bons",
+        "voucherAppUsageText": "Chaque bon peut être utilisé un nombre limité de fois, garantissant que les réductions sont appliquées de manière équitable. Une fois la limite atteinte, le bon est automatiquement marqué comme expiré.",
+        "voucherAppDiscountHeader": "Options de Réduction Flexibles",
+        "voucherAppDiscountText": "Les bons peuvent offrir différents types de réductions pour répondre à divers besoins, tels que :",
+        "voucherAppDiscountList": [
+            "Réductions fixes (par ex., 10 € de réduction)",
+            "Réductions en pourcentage (par ex., 15 % de réduction)",
+            "Réductions par tranche qui augmentent avec le total du panier",
+            "Livraison gratuite",
+            "Réductions sur des produits / catégories spécifiques"
+        ],
+        "voucherAppDiscountNote": "Cette flexibilité permet aux entreprises de créer des offres personnalisées qui encouragent les clients à finaliser leurs achats.",
+        "voucherAppErrorHeader": "Gestion des Erreurs et Suivi",
+        "voucherAppErrorText": "Le système inclut des messages d'erreur clairs, informant les clients si un bon est expiré, inactif ou inapplicable. Il suit également l'utilisation des bons pour fournir des insights et maintenir un historique des performances des bons.",
+        "voucherAppIntegrationHeader": "Intégration Transparente avec PrestaShop",
+        "voucherAppIntegrationText": "Conçu pour s'intégrer parfaitement à PrestaShop, ce système applique les réductions directement en fonction du contenu du panier du client, créant une expérience d'achat simplifiée.",
+        "voucherAppFlexibilityHeader": "Adaptable pour l'E-commerce",
+        "voucherAppFlexibilityText": "Conçu pour être flexible, ce système prend en charge une variété de règles promotionnelles et peut être personnalisé pour différentes plateformes de commerce électronique, offrant ainsi une solution polyvalente pour les entreprises.",
+        "goBack": "Retour",
+        "rightsReserved": "Tous droits réservés"
+    }
+}

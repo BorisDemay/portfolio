@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Gaegu';
+  src: url('./src/assets/fonts/Caveat-VariableFont_wght.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+body {
+  font-family: 'Gaegu', sans-serif;
+}
+
+.border1 {
+  font-size: 1rem;
+
+  border-top-left-radius: 255px 15px;
+  border-top-right-radius: 15px 225px;
+  border-bottom-right-radius: 225px 15px;
+  border-bottom-left-radius: 15px 255px;
+}
+
+.border2 {
+  background: transparent;
+  font-size: 1rem;
+
+  border-top-left-radius: 15px 255px;
+  border-top-right-radius: 255px 15px;
+  border-bottom-right-radius: 15px 255px;
+  border-bottom-left-radius: 255px 15px;
+}
+
+.border3 {
+  background: transparent;
+  font-size: 1rem;
+
+  border-top-left-radius: 205px 25px;
+  border-top-right-radius: 25px 205px;
+  border-bottom-right-radius: 205px 25px;
+  border-bottom-left-radius: 25px 205px;
+}
+
+.theme-transition {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.fade-enter,
+.fade-exit {
+  opacity: 0;
+}
+
+.fade-enter-active,
+.fade-exit-active {
+  transition: opacity 0.5s ease;
+}
+
+.scale-animation {
+  transform: scale(0.95);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.scale-animation.active {
+  transform: scale(1);
+  opacity: 1;
+}

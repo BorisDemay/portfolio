@@ -1,0 +1,44 @@
+import React from "react";
+import { Github, Linkedin } from "iconoir-react";
+import { useDarkMode } from "../Provider/DarkModeProvider";
+import { useTranslation } from "../Provider/TranslationProvider";
+
+const Footer: React.FC = () => {
+    const { darkMode } = useDarkMode();
+    const { t } = useTranslation();
+
+    return (
+        <footer
+            className={`p-6 mt-20 text-center ${darkMode ? "bg-[#2c2c2c] text-[#F5F5F5]" : "bg-[#d3c9c9] text-[#1e1e1e]"} border1 border-4 ${darkMode ? "border-[#F5F5F5]" : "border-[#1e1e1e]"} text-xl`}
+        >
+            <div className="flex justify-center space-x-8 mb-4">
+                <a href="#about" className={` font-medium`}>
+                    {t.about}
+                </a>
+                <a href="#services" className={` font-medium`}>
+                    {t.services}
+                </a>
+                <a href="#projects" className={` font-medium`}>
+                    {t.projects}
+                </a>
+                <a href="#contact" className={` font-medium`}>
+                    {t.contact}
+                </a>
+            </div>
+            <div className="flex justify-center space-x-6 mb-4">
+                <a href="https://github.com" target="_blank" rel="noreferrer">
+                    <Github className={`w-6 h-6 `} />
+                </a>
+                <a href="https://www.linkedin.com/in/boris-demay-0b3969163/" target="_blank" rel="noreferrer">
+                    <Linkedin className={`w-6 h-6 `} />
+                </a>
+            </div>
+            <p className="text-xl">demayboris+pro@gmail.com</p>
+            <p>
+                &copy; {new Date().getFullYear()} {t.name}. {t.rightsReserved}
+            </p>
+        </footer>
+    );
+};
+
+export default Footer;
