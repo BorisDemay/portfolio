@@ -7,18 +7,10 @@ import {
 import App from "./App";
 import VoucherApp from "./components/VoucherApp";
 
-const Test = () => <div>Hello world from Test!</div>;
-
 const routes = [
     {
         path: "/",
         element: <App />,
-    },
-    {
-        path: "/test",
-        element: (
-            <Test />
-        ),
     },
     {
         path: "/voucher-api",
