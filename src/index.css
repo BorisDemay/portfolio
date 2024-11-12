@@ -4,7 +4,7 @@
 
 @font-face {
   font-family: 'Gaegu';
-  src: url('./src/assets/fonts/Caveat-VariableFont_wght.ttf') format('truetype');
+  src: url('/fonts/Caveat-VariableFont_wght.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
 }
