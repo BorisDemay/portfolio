@@ -11,7 +11,7 @@ const About: React.FC = ({ }) => {
         <section id="about" className={`mt-20 p-2 lg:p-10 ${darkMode ? "!bg-[#2c2c2c] text-[#F5F5F5] border-[#F5F5F5]" : "!bg-[#d3c9c9] text-[#1e1e1e] border-[#1e1e1e]"} border-4 border2`}>
             <div className="text-center">
                 <h2 className="text-4xl font-bold mb-6">{t.aboutMeHeader}</h2>
-                <p className="text-xl max-w-2xl mx-auto mb-10">{t.aboutMeText}</p>
+                <p className="text-lg max-w-2xl mx-auto mb-10 font-default">{t.aboutMeText}</p>
                 <small className="text-xl">{t.ClickBar}</small>
             </div>
 

@@ -9,7 +9,7 @@
         "intro": "Hi, I am",
         "name": "Boris Demay",
         "title": "Web Developer",
-        "description": "I build modern and user-centric web applications. Clean code, intuitive designs, and seamless experiences are my core focus.",
+        "description": "I build modern and user-centric web applications. Clean code, intuitive designs, and seamless, accessible experiences are my top priorities.",
         "aboutMeHeader": "About Me",
         "aboutMeText": "Passionate about building responsive, fast, and accessible web applications, I constantly push the boundaries of web design and development.",
         "skills": {
@@ -100,10 +100,10 @@
         "contact": "Contact",
         "downloadCV": "Télécharger le CV",
         "hireMe": "Engagez-moi",
-        "intro": "Salut, je suis",
+        "intro": "Bonjour, je suis",
         "name": "Boris Demay",
         "title": "Développeur Web",
-        "description": "Je crée des applications web modernes et centrées sur l'utilisateur. Un code propre, des designs intuitifs et des expériences fluides sont au cœur de mon travail.",
+        "description": "Je crée des applications web modernes et centrées sur l'utilisateur. Un code propre, des designs intuitifs et des expériences fluides et accessibles sont ma priorité.",
         "aboutMeHeader": "À propos de moi",
         "aboutMeText": "Passionné par la création d'applications web réactives, rapides et accessibles, je repousse constamment les limites du design et du développement web.",
         "skills": {

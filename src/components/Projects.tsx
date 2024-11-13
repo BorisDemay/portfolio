@@ -24,11 +24,11 @@ const Projects: React.FC = () => {
                         className={`p-6 flex flex-col transition-transform duration-300 hover:scale-105 ${darkMode
                             ? "!bg-[#2c2c2c] text-[#F5F5F5] border-[#F5F5F5]"
                             : "!bg-[#d3c9c9] text-[#1e1e1e] border-[#1e1e1e]"
-                            } border-4 rounded-lg`}
+                            } border-4 border${index + 1}`}
                     >
                         <div className="flex-grow">
-                            <h3 className="text-xl font-bold">{project.title}</h3>
-                            <p className="text-lg mt-4">{project.description}</p>
+                            <h3 className="text-2xl font-bold">{project.title}</h3>
+                            <p className="text-lg mt-4 font-default">{project.description}</p>
                         </div>
                         {project.button && (
                             <a
