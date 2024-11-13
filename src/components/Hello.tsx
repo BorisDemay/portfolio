@@ -23,7 +23,7 @@ const Hello: React.FC = () => {
                 <h1 className="text-xl md:text-4xl font-bold">{t.intro}</h1>
                 <h2 className="text-4xl md:text-5xl font-bold text-orange-500 mt-2">{t.name}</h2>
                 <h3 className="text-xl md:text-3xl font-semibold mt-4">{t.title}</h3>
-                <p className="text-lg md:text-xl mt-4 max-w-lg mx-auto md:mx-0 font-default">{t.description}</p>
+                <p className="text-lg md:text-xl mt-4 max-w-lg mx-auto md:mx-0 font-default font-light font-light">{t.description}</p>
                 <button className={`mt-6 px-6 py-3 md:px-4 md:py-2 bg-orange-500 ${darkMode ? "text-[#1e1e1e] border-[#F5F5F5]" : "text-[#F5F5F5] border-black"} border-4 border1 rounded transition-transform duration-300 hover:scale-105`}>
                     <span className="text-lg md:text-xl font-bold">{t.hireMe}</span>
                 </button>
@@ -40,9 +40,9 @@ const Hello: React.FC = () => {
                 </div>
 
                 <div className={`flex justify-center space-x-6 mt-6 border-4 border2 w-min mx-auto px-3 ${darkMode ? "!bg-[#2c2c2c] text-[#F5F5F5] border-[#F5F5F5]" : "!bg-[#d3c9c9] text-[#1e1e1e] border-[#1e1e1e]"}`}>
-                    <a href="https://github.com" target="_blank" rel="noreferrer">
+                    {/* <a href="https://github.com" target="_blank" rel="noreferrer">
                         <Github className="w-8 h-8 md:w-10 md:h-10 cursor-pointer" />
-                    </a>
+                    </a> */}
                     <a href="https://www.linkedin.com/in/boris-demay-0b3969163/" target="_blank" rel="noreferrer">
                         <Linkedin className="w-8 h-8 md:w-10 md:h-10 cursor-pointer" />
                     </a>

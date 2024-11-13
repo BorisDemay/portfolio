@@ -26,6 +26,7 @@
             "Vue": "I am currently learning this JavaScript framework out of curiosity."
         },
         "ClickBar": "Click on the bar to see more details",
+        "wip": "Work in progress : Vue.js, AdonisJS.",
         "servicesHeader": "Services",
         "service1": "Web Development",
         "service1Text": "I create responsive and user-friendly web applications using modern technologies.",
@@ -120,6 +121,7 @@
             "Vue": "Je suis actuellement en train d'apprendre ce framework JavaScript par curiosité."
         },
         "ClickBar": "Cliquez sur la barre pour voir plus de détails",
+        "wip": "En cours : Vue.js, AdonisJS.",
         "servicesHeader": "Services",
         "service1": "Développement Web",
         "service1Text": "Je crée des applications web réactives et conviviales en utilisant des technologies modernes.",
