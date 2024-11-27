@@ -7,12 +7,13 @@ interface Project {
     description: string;
     link: string;
     button: string | null;
+    newTab: boolean;
 }
 
 const Projects: React.FC = () => {
     const { darkMode } = useDarkMode();
     const { t } = useTranslation();
-    const projectList: Project[] = [t.project1, t.project2, t.project3];
+    const projectList: Project[] = [t.project1, t.project2, t.project3, t.project4];
 
     return (
         <section id="projects" className="mt-20">
@@ -33,6 +34,8 @@ const Projects: React.FC = () => {
                         {project.button && (
                             <a
                                 href={project.link}
+                                target={project.newTab ? "_blank" : "_self"}
+                                rel={project.newTab ? "noopener noreferrer" : undefined}
                                 className={`mt-6 px-4 py-2 text-center bg-orange-500 ${darkMode
                                     ? "text-[#1e1e1e] border-[#F5F5F5]"
                                     : "text-[#F5F5F5] border-black"

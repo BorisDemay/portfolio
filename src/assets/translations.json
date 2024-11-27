@@ -4,7 +4,7 @@
         "services": "Services",
         "projects": "Projects",
         "contact": "Contact",
-        "downloadCV": "Download CV",
+        "downloadCV": "View resume",
         "hireMe": "Hire Me",
         "intro": "Hi, I am",
         "name": "Boris Demay",
@@ -41,13 +41,18 @@
             "title": "The website of the company where I worked as a work-study student",
             "description": "I developed the UBNI website, a company where I worked for over 2 years as an intern and apprentice. I didn’t handle the designs, only the development.",
             "link": "https://www.ubni.fr",
-            "button": "View site"
+            "button": "View site",
+            "newTab": true
         },
         "project3": {
             "title": "Advanced Discount Voucher API for PrestaShop",
             "description": "I developed an API to generate custom discount vouchers in PrestaShop, providing a more complex and flexible discount management system than PrestaShop’s native options.",
             "link": "/voucher-api",
             "button": "View project details"
+        },
+        "project4": {
+            "title": "Data Management and Merging",
+            "description": "I worked on several scripts where I had to modulate data, merge XLSX/CSV files, and automate data processing processes. This included data extraction, transformation, and loading (ETL) for various projects."
         },
         "certificationsDiplomasHeader": "Certifications & Degrees",
         "certificationsHeader": "Certifications",
@@ -99,7 +104,7 @@
         "services": "Services",
         "projects": "Projets",
         "contact": "Contact",
-        "downloadCV": "Télécharger le CV",
+        "downloadCV": "Voir le CV",
         "hireMe": "Engagez-moi",
         "intro": "Bonjour, je suis",
         "name": "Boris Demay",
@@ -138,13 +143,18 @@
             "title": "Le site de l'entreprise dans laquelle j'ai travaillé en alternance",
             "description": "J'ai réalisé le site d'UBNI, société dans laquelle j'ai travaillé pendant plus de 2 ans en stage et en alternance. Je ne suis pas l'auteur des designs, juste du développement.",
             "link": "https://www.ubni.fr",
-            "button": "Voir le site"
+            "button": "Voir le site",
+            "newTab": true
         },
         "project3": {
             "title": "API avancée de bons de réduction pour PrestaShop",
             "description": "J'ai développé une API pour générer des bons de réduction personnalisés dans PrestaShop, offrant ainsi une gestion des réductions plus complexe et flexible que les options natives de PrestaShop.",
             "link": "/voucher-api",
             "button": "Voir les détails du projet"
+        },
+        "project4": {
+            "title": "Gestion et Fusion de Données",
+            "description": "J'ai travaillé sur plusieurs scripts où je devais moduler les données, merger des fichiers XLSX/CSV, et automatiser les processus de traitement des données. Cela incluait l'extraction, la transformation et le chargement (ETL) des données pour divers projets."
         },
         "certificationsDiplomasHeader": "Certifications & Diplômes",
         "certificationsHeader": "Certifications",

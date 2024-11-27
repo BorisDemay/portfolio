@@ -46,6 +46,16 @@ body {
   border-bottom-left-radius: 25px 205px;
 }
 
+.border4 {
+  background: transparent;
+  font-size: 1rem;
+
+  border-top-left-radius: 25px 120px;
+  border-top-right-radius: 180px 25px;
+  border-bottom-right-radius: 25px 180px;
+  border-bottom-left-radius: 180px 25px;
+}
+
 .theme-transition {
   transition: background-color 0.3s ease, color 0.3s ease;
 }

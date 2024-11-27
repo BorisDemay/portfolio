@@ -111,7 +111,9 @@ const NavBar: React.FC = () => {
                     </div>
 
                     <a
-                        href="#cv"
+                        href="/CVDemayBoris.pdf"
+                        target={"_blank"}
+                        rel={"noopener noreferrer"}
                         className={`px-4 py-2 lg:ml-4 bg-orange-500 ${darkMode
                             ? "text-[#1e1e1e] border-[#F5F5F5]"
                             : "text-[#F5F5F5] border-black"
