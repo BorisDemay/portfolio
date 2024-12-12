@@ -54,7 +54,7 @@ const NavBar: React.FC = () => {
                 className={`lg:justify-end text-center lg:text-left w-full block flex-grow lg:flex lg:items-center lg:w-auto ${menuOpen ? "block" : "hidden"
                     } lg:block`}
             >
-                <div className="flex flex-col lg:mr-4 lg:flex-row lg:space-x-8 text-xl">
+                <div className="flex flex-col lg:mr-12 lg:flex-row lg:space-x-8 text-xl">
                     <a
                         href="#about"
                         className={`${darkMode ? "text-[#F5F5F5]" : "text-[#1e1e1e]"
@@ -76,13 +76,13 @@ const NavBar: React.FC = () => {
                     >
                         {t.projects}
                     </a>
-                    <a
+                    {/* <a
                         href="#contact"
                         className={`${darkMode ? "text-[#F5F5F5]" : "text-[#1e1e1e]"
                             } font-medium mt-4 lg:mt-0`}
                     >
                         {t.contact}
-                    </a>
+                    </a> */}
                 </div>
                 <div className="flex flex-col space-y-2 lg:space-y-0 lg:flex-none lg:flex-row items-center">
                     <div className="flex flex-row justify-between space-x-10 lg:justify-normal lg:space-x-4 mt-4 lg:mt-0">

@@ -1,11 +1,13 @@
 import React from "react";
-import { Github, Linkedin } from "iconoir-react";
+import { Mail, Linkedin } from "iconoir-react";
 import { useDarkMode } from "../Provider/DarkModeProvider";
 import { useTranslation } from "../Provider/TranslationProvider";
 
 const Footer: React.FC = () => {
     const { darkMode } = useDarkMode();
     const { t } = useTranslation();
+
+    const email = "demayboris+pro@gmail.com";
 
     return (
         <footer
@@ -21,16 +23,16 @@ const Footer: React.FC = () => {
                 <a href="#projects" className={` font-medium`}>
                     {t.projects}
                 </a>
-                <a href="#contact" className={` font-medium`}>
+                {/* <a href="#contact" className={` font-medium`}>
                     {t.contact}
-                </a>
+                </a> */}
             </div>
             <div className="flex justify-center space-x-6 mb-4">
-                <a href="https://github.com" target="_blank" rel="noreferrer">
-                    <Github className={`w-6 h-6 `} />
+                <a href={`mailto:${email}`} target="_blank" rel="noreferrer">
+                    <Mail className="w-6 h-6 cursor-pointer" />
                 </a>
                 <a href="https://www.linkedin.com/in/boris-demay-0b3969163/" target="_blank" rel="noreferrer">
-                    <Linkedin className={`w-6 h-6 `} />
+                    <Linkedin className={`w-6 h-6 cursor-pointer`} />
                 </a>
             </div>
             <p className="text-xl">demayboris+pro@gmail.com</p>
