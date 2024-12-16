@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useDarkMode } from "../Provider/DarkModeProvider";
 import { useTranslation } from "../Provider/TranslationProvider";
 import { Linkedin, Mail, Copy, Check } from "iconoir-react";
+import profile from "./../assets/images/profile.png";
 
 const Hello: React.FC = () => {
     const { darkMode } = useDarkMode();
@@ -36,9 +37,9 @@ const Hello: React.FC = () => {
             <div className="w-full md:w-1/3 mt-8 md:mt-0 text-center">
                 <div className="flex justify-center">
                     <img
-                        src="https://placehold.co/300"
+                        src={profile}
                         alt="profile"
-                        className={`rounded-full border-4 ${darkMode ? "border-[#F5F5F5]" : "border-[#1e1e1e]"} border2`}
+                        className={`rounded-full border-4 object-cover	 ${darkMode ? "!bg-[#2c2c2c] text-[#F5F5F5] border-[#F5F5F5]" : "!bg-[#d3c9c9] text-[#1e1e1e] border-[#1e1e1e]"} border2`}
                         loading="lazy"
                     />
                 </div>
