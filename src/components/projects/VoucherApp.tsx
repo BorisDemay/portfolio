@@ -1,7 +1,7 @@
 import React from "react";
-import { useDarkMode } from "../Provider/DarkModeProvider";
-import { useTranslation } from "../Provider/TranslationProvider";
-import GoBackButton from "./GoBackButton";
+import { useDarkMode } from "../../Provider/DarkModeProvider";
+import { useTranslation } from "../../Provider/TranslationProvider";
+import GoBackButton from "../GoBackButton";
 
 const VoucherApp: React.FC = ({ }) => {
     const { darkMode } = useDarkMode();

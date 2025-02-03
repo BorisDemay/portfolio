@@ -5,8 +5,8 @@ import {
     RouterProvider,
 } from "react-router-dom";
 import App from "./App";
-import VoucherApp from "./components/VoucherApp";
-
+import VoucherApp from "./components/projects/VoucherApp";
+import LaravelVueAuth from "./components/projects/LaravelVueAuth";
 const routes = [
     {
         path: "/",
@@ -17,7 +17,13 @@ const routes = [
         element: (
             <VoucherApp />
         ),
-    }
+    },
+    {
+        path: "/laravel-vue-auth",
+        element: (
+            <LaravelVueAuth />
+        ),
+    },
 ];
 
 export function createRouter(url?: string) {

@@ -55,6 +55,12 @@
             "title": "Data Management and Merging",
             "description": "I worked on several scripts where I had to modulate data, merge XLSX/CSV files, and automate data processing processes. This included data extraction, transformation, and loading (ETL) for various projects."
         },
+        "project5": {
+            "title": "Laravel Vue Authentication System",
+            "description": "A full-stack e-commerce application built with Laravel 11 and Vue.js 3, featuring secure authentication, product management, shopping cart functionality, and Stripe payment integration.",
+            "link": "/laravel-vue-auth",
+            "button": "View project details"
+        },
         "certificationsDiplomasHeader": "Certifications & Degrees",
         "certificationsHeader": "Certifications",
         "diplomasHeader": "Degrees",
@@ -98,7 +104,38 @@
         "voucherAppFlexibilityHeader": "Adaptable for E-commerce",
         "voucherAppFlexibilityText": "Designed with flexibility in mind, this system supports a variety of promotional rules and can be customized for different e-commerce platforms, making it a versatile solution for businesses.",
         "goBack": "Go Back",
-        "rightsReserved": "All rights reserved"
+        "rightsReserved": "All rights reserved",
+        "laravelVueAuthTitle": "Laravel Vue Authentication System",
+        "laravelVueAuthIntro": "A modern e-commerce platform built with Laravel and Vue.js, featuring secure authentication, product management, and integrated payment processing.",
+        "laravelVueAuthTechStackHeader": "Technology Stack",
+        "laravelVueAuthTechStackText": "This project leverages modern web technologies to create a robust and scalable application:",
+        "laravelVueAuthTechList": [
+            "Laravel 11 for backend API and authentication",
+            "Vue.js 3 with TypeScript for frontend",
+            "Pinia for state management",
+            "Tailwind CSS for styling",
+            "Laravel Sanctum for API authentication",
+            "Stripe for payment processing"
+        ],
+        "laravelVueAuthFeaturesHeader": "Key Features",
+        "laravelVueAuthFeaturesText": "The application includes a comprehensive set of features:",
+        "laravelVueAuthFeaturesList": [
+            "User authentication with registration and login",
+            "Password reset functionality",
+            "Product catalog with search and filtering",
+            "Shopping cart management",
+            "Order tracking system",
+            "Secure payment processing with Stripe",
+            "Responsive design for all devices"
+        ],
+        "laravelVueAuthSecurityHeader": "Security Implementation",
+        "laravelVueAuthSecurityText": "Security is a top priority, implemented through Laravel Sanctum for token-based authentication, CSRF protection, and secure password hashing. All sensitive data is properly encrypted and protected.",
+        "laravelVueAuthArchitectureHeader": "Architecture",
+        "laravelVueAuthArchitectureText": "The application follows a modern SPA architecture with a decoupled frontend and backend. The Laravel backend serves as a RESTful API, while the Vue.js frontend provides a smooth, interactive user experience.",
+        "laravelVueAuthPaymentHeader": "Payment Integration",
+        "laravelVueAuthPaymentText": "Stripe integration enables secure payment processing, supporting both guest checkout and registered user purchases. The system handles payment confirmations, order creation, and email notifications.",
+        "seeLaravelVueAuth": "See the project",
+        "laravelVueAuthLink": "https://github.com/BorisDemay/Laravel-Vue-auth"
     },
     "fr": {
         "about": "À propos",
@@ -158,6 +195,12 @@
             "title": "Gestion et Fusion de Données",
             "description": "J'ai travaillé sur plusieurs scripts où je devais moduler les données, merger des fichiers XLSX/CSV, et automatiser les processus de traitement des données. Cela incluait l'extraction, la transformation et le chargement (ETL) des données pour divers projets."
         },
+        "project5": {
+            "title": "Système d'Authentification Laravel Vue",
+            "description": "Une application e-commerce moderne construite avec Laravel et Vue.js, avec une authentification sécurisée, une gestion des produits et une intégration de Stripe pour le traitement des paiements.",
+            "link": "/laravel-vue-auth",
+            "button": "Voir les détails du projet"
+        },
         "certificationsDiplomasHeader": "Certifications & Diplômes",
         "certificationsHeader": "Certifications",
         "diplomasHeader": "Diplômes",
@@ -201,6 +244,37 @@
         "voucherAppFlexibilityHeader": "Adaptable pour l'E-commerce",
         "voucherAppFlexibilityText": "Conçu pour être flexible, ce système prend en charge une variété de règles promotionnelles et peut être personnalisé pour différentes plateformes de commerce électronique, offrant ainsi une solution polyvalente pour les entreprises.",
         "goBack": "Retour",
-        "rightsReserved": "Tous droits réservés"
+        "rightsReserved": "Tous droits réservés",
+        "laravelVueAuthTitle": "Système d'Authentification Laravel Vue",
+        "laravelVueAuthIntro": "Une plateforme e-commerce moderne construite avec Laravel et Vue.js, offrant une authentification sécurisée, une gestion des produits et un traitement intégré des paiements.",
+        "laravelVueAuthTechStackHeader": "Stack Technologique",
+        "laravelVueAuthTechStackText": "Ce projet utilise des technologies web modernes pour créer une application robuste et évolutive :",
+        "laravelVueAuthTechList": [
+            "Laravel 11 pour l'API backend et l'authentification",
+            "Vue.js 3 avec TypeScript pour le frontend",
+            "Pinia pour la gestion d'état",
+            "Tailwind CSS pour le style",
+            "Laravel Sanctum pour l'authentification API",
+            "Stripe pour le traitement des paiements"
+        ],
+        "laravelVueAuthFeaturesHeader": "Fonctionnalités Principales",
+        "laravelVueAuthFeaturesText": "L'application comprend un ensemble complet de fonctionnalités :",
+        "laravelVueAuthFeaturesList": [
+            "Authentification utilisateur avec inscription et connexion",
+            "Fonctionnalité de réinitialisation du mot de passe",
+            "Catalogue de produits avec recherche et filtrage",
+            "Gestion du panier d'achat",
+            "Système de suivi des commandes",
+            "Traitement sécurisé des paiements avec Stripe",
+            "Design responsive pour tous les appareils"
+        ],
+        "laravelVueAuthSecurityHeader": "Implémentation de la Sécurité",
+        "laravelVueAuthSecurityText": "La sécurité est une priorité absolue, mise en œuvre via Laravel Sanctum pour l'authentification par token, la protection CSRF et le hachage sécurisé des mots de passe. Toutes les données sensibles sont correctement cryptées et protégées.",
+        "laravelVueAuthArchitectureHeader": "Architecture",
+        "laravelVueAuthArchitectureText": "L'application suit une architecture SPA moderne avec un frontend et un backend découplés. Le backend Laravel sert d'API RESTful, tandis que le frontend Vue.js offre une expérience utilisateur fluide et interactive.",
+        "laravelVueAuthPaymentHeader": "Intégration des Paiements",
+        "laravelVueAuthPaymentText": "L'intégration de Stripe permet un traitement sécurisé des paiements, prenant en charge à la fois les achats des invités et des utilisateurs enregistrés. Le système gère les confirmations de paiement, la création de commandes et les notifications par email.",
+        "seeLaravelVueAuth": "Voir le projet",
+        "laravelVueAuthLink": "https://github.com/BorisDemay/Laravel-Vue-auth"
     }
 }
