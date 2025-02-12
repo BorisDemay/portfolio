@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useDarkMode } from "../Provider/DarkModeProvider";
 import { useTranslation } from "../Provider/TranslationProvider";
-import { Linkedin, Mail, Copy, Check } from "iconoir-react";
+import { Linkedin, Mail, Copy, Check, Github } from "iconoir-react";
 import profile from "./../assets/images/profile.png";
 
 const Hello: React.FC = () => {
@@ -45,9 +45,9 @@ const Hello: React.FC = () => {
                 </div>
 
                 <div className={`flex justify-center space-x-6 mt-6 border-4 border2 w-min mx-auto px-3 ${darkMode ? "!bg-[#2c2c2c] text-[#F5F5F5] border-[#F5F5F5]" : "!bg-[#d3c9c9] text-[#1e1e1e] border-[#1e1e1e]"}`}>
-                    {/* <a href="https://github.com" target="_blank" rel="noreferrer">
+                    <a href="https://github.com/BorisDemay" target="_blank" rel="noreferrer">
                         <Github className="w-8 h-8 md:w-10 md:h-10 cursor-pointer" />
-                    </a> */}
+                    </a>
                     <a href="https://www.linkedin.com/in/boris-demay-0b3969163/" target="_blank" rel="noreferrer">
                         <Linkedin className="w-8 h-8 md:w-10 md:h-10 cursor-pointer" />
                     </a>
