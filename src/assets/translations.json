@@ -24,10 +24,10 @@
             "Nextjs": "React framework discovered during my work-study, used to create the website for my work-study company, ubni.fr.",
             "Tailwind": "CSS framework learned in work-study, which has become a go-to tool for my personal and professional projects.",
             "TypeScript": "Language introduced during work-study, which I increasingly use in personal and professional projects, especially in my second year of work-study.",
-            "Vue": "I am currently learning this JavaScript framework out of curiosity."
+            "VueJs": "I quickly acquired a certain ease with this framework that I used for a personal e-commerce project."
         },
         "ClickBar": "Click on the bar to see more details",
-        "wip": "Work in progress : Vue.js, AdonisJS.",
+        "wip": "Work in progress : AdonisJS.",
         "servicesHeader": "Services",
         "service1": "Web Development",
         "service1Text": "I create responsive and user-friendly web applications using modern technologies.",
@@ -162,10 +162,10 @@
             "Nextjs": "Framework React découvert en alternance, utilisé pour créer le site de mon entreprise d'alternance, ubni.fr.",
             "Tailwind": "Framework CSS appris en alternance, devenu un outil de choix pour mes projets personnels et professionnels.",
             "TypeScript": "Langage introduit en alternance, que j'utilise de plus en plus dans mes projets personnels et professionnels, surtout en deuxième année d'alternance.",
-            "Vue": "Je suis actuellement en train d'apprendre ce framework JavaScript par curiosité."
+            "VueJs": "J'ai rapidement acquis une certaine aisance avec ce framework que j'ai utilisé pour un projet personnel de site e-commerce."
         },
         "ClickBar": "Cliquez sur la barre pour voir plus de détails",
-        "wip": "En cours : Vue.js, AdonisJS.",
+        "wip": "En cours : AdonisJS.",
         "servicesHeader": "Services",
         "service1": "Développement Web",
         "service1Text": "Je crée des applications web réactives et conviviales en utilisant des technologies modernes.",

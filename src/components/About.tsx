@@ -29,7 +29,7 @@ const About: React.FC = ({ }) => {
                             { skill: 'Nextjs', startYear: 2022, description: t.skills.Nextjs },
                             { skill: 'Tailwind', startYear: 2021.3, description: t.skills.Tailwind },
                             { skill: 'Typescript', startYear: 2023, description: t.skills.TypeScript },
-                            // { skill: 'Vue', startYear: 2024.8, description: t.skills.Vue },
+                            { skill: 'VueJs', startYear: 2024.5, description: t.skills.VueJs },
                         ]} />
                     </div>
                     <p className="text-center font-custom text-xl mt-2">{t.wip}</p>
