@@ -45,20 +45,24 @@ const Hello: React.FC = () => {
                 </div>
 
                 <div className={`flex justify-center space-x-6 mt-6 border-4 border2 w-min mx-auto px-3 ${darkMode ? "!bg-[#2c2c2c] text-[#F5F5F5] border-[#F5F5F5]" : "!bg-[#d3c9c9] text-[#1e1e1e] border-[#1e1e1e]"}`}>
-                    <a href="https://github.com/BorisDemay" target="_blank" rel="noreferrer">
+                    <a href="https://github.com/BorisDemay" target="_blank" rel="noreferrer" aria-label={t.github || "Visit my GitHub profile"}>
                         <Github className="w-8 h-8 md:w-10 md:h-10 cursor-pointer" />
                     </a>
-                    <a href="https://www.linkedin.com/in/boris-demay-0b3969163/" target="_blank" rel="noreferrer">
+                    <a href="https://www.linkedin.com/in/boris-demay-0b3969163/" target="_blank" rel="noreferrer" aria-label={t.linkedin || "Visit my LinkedIn profile"}>
                         <Linkedin className="w-8 h-8 md:w-10 md:h-10 cursor-pointer" />
                     </a>
-                    <a href={`mailto:${email}`} target="_blank" rel="noreferrer">
+                    <a href={`mailto:${email}`} target="_blank" rel="noreferrer" aria-label={t.email || "Send me an email"}>
                         <Mail className="w-8 h-8 md:w-10 md:h-10 cursor-pointer" />
                     </a>
                 </div>
 
                 <div className={`flex items-center justify-center space-x-4 mt-2 border-4 border2 w-min mx-auto px-3 ${darkMode ? "!bg-[#2c2c2c] text-[#F5F5F5] border-[#F5F5F5]" : "!bg-[#d3c9c9] text-[#1e1e1e] border-[#1e1e1e]"}`}>
                     <p className="text-lg md:text-xl">{email}</p>
-                    <button onClick={handleCopyEmail} className="text-xl focus:outline-none">
+                    <button
+                        onClick={handleCopyEmail}
+                        className="text-xl focus:outline-none"
+                        aria-label={t.copyEmail || "Copy email address"}
+                    >
                         {copied ? (
                             <Check className={`w-5 h-5 md:w-6 md:h-6 ${darkMode ? "text-[#F5F5F5]" : "text-[#1e1e1e]"}`} />
                         ) : (

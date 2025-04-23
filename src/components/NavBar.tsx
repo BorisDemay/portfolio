@@ -23,28 +23,16 @@ const NavBar: React.FC = () => {
             <div className="font-bold text-xl">Boris Demay</div>
 
             {/* Mobile Menu Button */}
-            <div className="block lg:hidden">
+            <div className="md:hidden flex items-center">
                 <button
                     className="flex items-center px-3 py-2 border-4 border2"
+                    aria-label={t.menu || "Menu"}
+                    aria-expanded={menuOpen}
                     onClick={() => setMenuOpen(!menuOpen)}
                 >
-                    <svg
-                        className="fill-current h-5 w-5"
-                        viewBox="0 0 20 20"
-                        xmlns="http://www.w3.org/2000/svg"
-                    >
-                        {menuOpen ? (
-                            <path
-                                d="M4 4 L16 16 M16 4 L4 16"
-                                stroke={darkMode ? "#F5F5F5" : "#1e1e1e"}
-                                strokeWidth="2"
-                            />
-                        ) : (
-                            <path
-                                d="M0 3h20v2H0zM0 9h20v2H0zM0 15h20v2H0z"
-                                fill={darkMode ? "#F5F5F5" : "#1e1e1e"}
-                            />
-                        )}
+                    <svg className={`fill-current h-5 w-5 ${darkMode ? "text-[#F5F5F5]" : "text-[#1e1e1e]"}`} viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <title>{t.menu || "Menu"}</title>
+                        <path d="M0 3h20v2H0V3zm0 6h20v2H0V9zm0 6h20v2H0v-2z" />
                     </svg>
                 </button>
             </div>

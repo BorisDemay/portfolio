@@ -1,5 +1,5 @@
 import React from "react";
-import { Mail, Linkedin } from "iconoir-react";
+import { Mail, Linkedin, Github } from "iconoir-react";
 import { useDarkMode } from "../Provider/DarkModeProvider";
 import { useTranslation } from "../Provider/TranslationProvider";
 
@@ -27,11 +27,14 @@ const Footer: React.FC = () => {
                     {t.contact}
                 </a> */}
             </div>
-            <div className="flex justify-center space-x-6 mb-4">
-                <a href={`mailto:${email}`} target="_blank" rel="noreferrer">
+            <div className="flex space-x-4">
+                <a href="https://github.com/BorisDemay" target="_blank" rel="noreferrer" aria-label={t.github || "Visit my GitHub profile"}>
+                    <Github className="w-6 h-6 cursor-pointer" />
+                </a>
+                <a href={`mailto:${email}`} target="_blank" rel="noreferrer" aria-label={t.email || "Send me an email"}>
                     <Mail className="w-6 h-6 cursor-pointer" />
                 </a>
-                <a href="https://www.linkedin.com/in/boris-demay-0b3969163/" target="_blank" rel="noreferrer">
+                <a href="https://www.linkedin.com/in/boris-demay-0b3969163/" target="_blank" rel="noreferrer" aria-label={t.linkedin || "Visit my LinkedIn profile"}>
                     <Linkedin className={`w-6 h-6 cursor-pointer`} />
                 </a>
             </div>
