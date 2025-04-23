@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useDarkMode } from "../Provider/DarkModeProvider";
 import { useTranslation } from "../Provider/TranslationProvider";
 import { Linkedin, Mail, Copy, Check, Github } from "iconoir-react";
-import profile from "./../assets/images/profile.png";
+import profile from "./../assets/images/profile.webp";
 
 const Hello: React.FC = () => {
     const { darkMode } = useDarkMode();
@@ -39,8 +39,10 @@ const Hello: React.FC = () => {
                     <img
                         src={profile}
                         alt="profile"
-                        className={`rounded-full border-4 object-cover	 ${darkMode ? "!bg-[#2c2c2c] text-[#F5F5F5] border-[#F5F5F5]" : "!bg-[#d3c9c9] text-[#1e1e1e] border-[#1e1e1e]"} border2`}
-                        loading="lazy"
+                        className={`rounded-full border-4 object-cover ${darkMode ? "!bg-[#2c2c2c] text-[#F5F5F5] border-[#F5F5F5]" : "!bg-[#d3c9c9] text-[#1e1e1e] border-[#1e1e1e]"} border2`}
+                        fetchPriority="high"
+                        width={350}
+                        height={350}
                     />
                 </div>
 
