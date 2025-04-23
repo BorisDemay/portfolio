@@ -62,8 +62,8 @@ const Footer: React.FC = () => {
             </div>
             <p className="text-xl mb-4">{email}</p>
 
-            {/* Carbon Badge Div - Theme class is dynamic */}
-            <div id="wcb" className={`${darkMode ? 'wcb-d' : 'wcb-l'}`}></div>
+            {/* Carbon Badge Div - Always include 'carbonbadge' + dynamic theme class */}
+            <div id="wcb" className={`carbonbadge mb-4 ${darkMode ? 'wcb-d' : ''}`}></div>
 
             <p className="text-sm">
                 &copy; {new Date().getFullYear()} {t.name}. {t.rightsReserved}
