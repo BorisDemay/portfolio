@@ -37,43 +37,74 @@ const NavBar: React.FC = () => {
                 </button>
             </div>
 
-            {/* Navigation Links */}
+            {/* Desktop/Tablet Navigation */}
+            <div className="hidden md:flex md:items-center md:space-x-4">
+                <a href="#about" className="font-medium">{t.about}</a>
+                <a href="#services" className="font-medium">{t.services}</a>
+                <a href="#projects" className="font-medium">{t.projects}</a>
+            </div>
+
+            {/* Desktop/Tablet Buttons */}
+            <div className="hidden md:flex md:items-center md:space-x-3">
+                <button
+                    onClick={toggleLanguage}
+                    className={`px-3 py-1 border-4 ${darkMode
+                        ? "border-[#F5F5F5] text-[#F5F5F5]"
+                        : "border-[#1e1e1e] text-[#1e1e1e]"
+                        } text-lg border2`}
+                >
+                    {language === "en" ? "EN" : "FR"}
+                </button>
+                <button
+                    onClick={toggleDarkMode}
+                    className={`px-3 py-1 border-4 ${darkMode ? "border-[#F5F5F5]" : "border-[#1e1e1e]"
+                        } border2`}
+                >
+                    {darkMode ? (
+                        <SunLight className="w-5 h-5" />
+                    ) : (
+                        <HalfMoon className="w-5 h-5" />
+                    )}
+                </button>
+                <a
+                    href="/CVDemayBoris.pdf"
+                    target={"_blank"}
+                    rel={"noopener noreferrer"}
+                    className={`px-4 py-1 bg-orange-500 ${darkMode
+                        ? "text-[#1e1e1e] border-[#F5F5F5]"
+                        : "text-[#F5F5F5] border-black"
+                        } border-4 border1 transition-transform duration-300 hover:scale-105`}
+                >
+                    <span className="text-lg font-bold">{t.downloadCV}</span>
+                </a>
+            </div>
+
+            {/* Mobile Navigation Menu */}
             <div
-                className={`lg:justify-end text-center lg:text-left w-full block flex-grow lg:flex lg:items-center lg:w-auto ${menuOpen ? "block" : "hidden"
-                    } lg:block`}
+                className={`md:hidden w-full block flex-grow ${menuOpen ? "block" : "hidden"}`}
             >
-                <div className="flex flex-col lg:mr-12 lg:flex-row lg:space-x-8 text-xl">
+                <div className="flex flex-col text-xl pt-2">
                     <a
                         href="#about"
-                        className={`${darkMode ? "text-[#F5F5F5]" : "text-[#1e1e1e]"
-                            } font-medium mt-4 lg:mt-0`}
+                        className={`${darkMode ? "text-[#F5F5F5]" : "text-[#1e1e1e]"} font-medium mt-4 text-center`}
                     >
                         {t.about}
                     </a>
                     <a
                         href="#services"
-                        className={`${darkMode ? "text-[#F5F5F5]" : "text-[#1e1e1e]"
-                            } font-medium mt-4 lg:mt-0`}
+                        className={`${darkMode ? "text-[#F5F5F5]" : "text-[#1e1e1e]"} font-medium mt-4 text-center`}
                     >
                         {t.services}
                     </a>
                     <a
                         href="#projects"
-                        className={`${darkMode ? "text-[#F5F5F5]" : "text-[#1e1e1e]"
-                            } font-medium mt-4 lg:mt-0`}
+                        className={`${darkMode ? "text-[#F5F5F5]" : "text-[#1e1e1e]"} font-medium mt-4 text-center`}
                     >
                         {t.projects}
                     </a>
-                    {/* <a
-                        href="#contact"
-                        className={`${darkMode ? "text-[#F5F5F5]" : "text-[#1e1e1e]"
-                            } font-medium mt-4 lg:mt-0`}
-                    >
-                        {t.contact}
-                    </a> */}
                 </div>
-                <div className="flex flex-col space-y-2 lg:space-y-0 lg:flex-none lg:flex-row items-center">
-                    <div className="flex flex-row justify-between space-x-10 lg:justify-normal lg:space-x-4 mt-4 lg:mt-0">
+                <div className="flex flex-col space-y-2 items-center pt-4">
+                    <div className="flex flex-row justify-between space-x-10">
                         {/* Language Toggle Button */}
                         <button
                             onClick={toggleLanguage}
@@ -102,10 +133,10 @@ const NavBar: React.FC = () => {
                         href="/CVDemayBoris.pdf"
                         target={"_blank"}
                         rel={"noopener noreferrer"}
-                        className={`px-4 py-2 lg:ml-4 bg-orange-500 ${darkMode
+                        className={`px-4 py-2 bg-orange-500 ${darkMode
                             ? "text-[#1e1e1e] border-[#F5F5F5]"
                             : "text-[#F5F5F5] border-black"
-                            } border-4 border1 transition-transform duration-300 hover:scale-105`}
+                            } border-4 border1 transition-transform duration-300 hover:scale-105 mt-2`}
                     >
                         <span className="text-xl font-bold">{t.downloadCV}</span>
                     </a>

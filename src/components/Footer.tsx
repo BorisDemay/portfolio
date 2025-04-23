@@ -2,13 +2,25 @@ import React, { useEffect } from "react";
 import { Mail, Linkedin, Github } from "iconoir-react";
 import { useDarkMode } from "../Provider/DarkModeProvider";
 import { useTranslation } from "../Provider/TranslationProvider";
-import Carbonbadge from "react-carbonbadge"
 
 const Footer: React.FC = () => {
     const { darkMode } = useDarkMode();
     const { t } = useTranslation();
 
     const email = "demayboris+pro@gmail.com";
+
+    useEffect(() => {
+        // Load Website Carbon Badge script
+        const script = document.createElement('script');
+        script.src = "https://unpkg.com/website-carbon-badges@1.1.3/b.min.js";
+        script.defer = true;
+        document.body.appendChild(script);
+
+        return () => {
+            // Clean up script when component unmounts
+            document.body.removeChild(script);
+        };
+    }, []);
 
     return (
         <footer
@@ -41,7 +53,8 @@ const Footer: React.FC = () => {
             </div>
             <p className="text-xl mb-4">{email}</p>
 
-            <Carbonbadge darkMode={true} />
+            {/* Website Carbon Badge */}
+            <div id="wcb" className="carbonbadge mb-4"></div>
 
             <p className="text-sm">
                 &copy; {new Date().getFullYear()} {t.name}. {t.rightsReserved}

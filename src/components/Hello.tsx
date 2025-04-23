@@ -40,7 +40,6 @@ const Hello: React.FC = () => {
                         src={profile}
                         alt="profile"
                         className={`rounded-full border-4 object-cover ${darkMode ? "!bg-[#2c2c2c] text-[#F5F5F5] border-[#F5F5F5]" : "!bg-[#d3c9c9] text-[#1e1e1e] border-[#1e1e1e]"} border2`}
-                        fetchPriority="high"
                         width={350}
                         height={350}
                     />
