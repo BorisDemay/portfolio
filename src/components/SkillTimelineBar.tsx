@@ -60,7 +60,7 @@ const SkillTimelineChart: React.FC<SkillTimelineChartProps> = ({ skills }) => {
                 ></div>
               </div>
               {activeSkill === skill && (
-                <p className="my-2 text-xl text-center sm:text-left text-[#F5F5F5] dark:text-[#F5F5F5]">{description}</p>
+                <p className={`my-2 text-xl text-center sm:text-left ${darkMode ? "text-[#F5F5F5]" : "text-[#1e1e1e]"}`}>{description}</p>
               )}
             </div>
           );

@@ -13,7 +13,7 @@ interface Project {
 const Projects: React.FC = () => {
     const { darkMode } = useDarkMode();
     const { t } = useTranslation();
-    const projectList: Project[] = [t.project5, t.project4, t.project3, t.project2, t.project1];
+    const projectList: Project[] = [t.project5, t.project4, t.project3, t.project2, t.project1, t.project6];
 
     return (
         <section id="projects" className="mt-20">

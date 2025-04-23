@@ -63,6 +63,13 @@ body {
   border-bottom-left-radius: 160px 35px;
 }
 
+.border6 {
+  border-top-left-radius: 40px 120px;
+  border-top-right-radius: 120px 40px;
+  border-bottom-right-radius: 40px 120px;
+  border-bottom-left-radius: 120px 40px;
+}
+
 .theme-transition {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
