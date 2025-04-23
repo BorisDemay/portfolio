@@ -2,34 +2,13 @@ import React, { useEffect } from "react";
 import { Mail, Linkedin, Github } from "iconoir-react";
 import { useDarkMode } from "../Provider/DarkModeProvider";
 import { useTranslation } from "../Provider/TranslationProvider";
+import Carbonbadge from "react-carbonbadge"
 
 const Footer: React.FC = () => {
     const { darkMode } = useDarkMode();
     const { t } = useTranslation();
 
     const email = "demayboris+pro@gmail.com";
-
-    // Effect to load the Carbon Badge script
-    useEffect(() => {
-        const scriptId = 'website-carbon-badge-script';
-        if (document.getElementById(scriptId)) {
-            return;
-        }
-
-        const script = document.createElement('script');
-        script.id = scriptId;
-        script.src = 'https://unpkg.com/website-carbon-badges@1.1.3/b.min.js';
-        script.defer = true;
-        document.body.appendChild(script);
-
-        // Cleanup function to remove script when component unmounts
-        return () => {
-            const existingScript = document.getElementById(scriptId);
-            if (existingScript) {
-                document.body.removeChild(existingScript);
-            }
-        };
-    }, []);
 
     return (
         <footer
@@ -62,8 +41,7 @@ const Footer: React.FC = () => {
             </div>
             <p className="text-xl mb-4">{email}</p>
 
-            {/* Carbon Badge Div - Always include 'carbonbadge' + dynamic theme class */}
-            <div id="wcb" className={`carbonbadge mb-4 ${darkMode ? 'wcb-d' : ''}`}></div>
+            <Carbonbadge darkMode={true} />
 
             <p className="text-sm">
                 &copy; {new Date().getFullYear()} {t.name}. {t.rightsReserved}
