@@ -10,15 +10,30 @@ const Footer: React.FC = () => {
     const email = "demayboris+pro@gmail.com";
 
     useEffect(() => {
-        // Load Website Carbon Badge script
-        const script = document.createElement('script');
-        script.src = "https://unpkg.com/website-carbon-badges@1.1.3/b.min.js";
-        script.defer = true;
-        document.body.appendChild(script);
+        // Add a small delay to make sure DOM is fully loaded
+        const timer = setTimeout(() => {
+            // Remove any existing script to prevent duplicates
+            const existingScript = document.getElementById('wcb-script');
+            if (existingScript) {
+                document.body.removeChild(existingScript);
+            }
+
+            // Load Website Carbon Badge script with a unique ID
+            const script = document.createElement('script');
+            script.id = 'wcb-script';
+            script.src = "https://unpkg.com/website-carbon-badges@1.1.3/b.min.js";
+            script.defer = true;
+            script.async = true;
+            document.body.appendChild(script);
+        }, 500);
 
         return () => {
+            clearTimeout(timer);
             // Clean up script when component unmounts
-            document.body.removeChild(script);
+            const script = document.getElementById('wcb-script');
+            if (script) {
+                document.body.removeChild(script);
+            }
         };
     }, []);
 
@@ -54,7 +69,7 @@ const Footer: React.FC = () => {
             <p className="text-xl mb-4">{email}</p>
 
             {/* Website Carbon Badge */}
-            <div id="wcb" className="carbonbadge mb-4"></div>
+            <div id="wcb" className="carbonbadge mb-4" data-wcb-refreshoverride="true"></div>
 
             <p className="text-sm">
                 &copy; {new Date().getFullYear()} {t.name}. {t.rightsReserved}
