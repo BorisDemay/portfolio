@@ -69,7 +69,11 @@ const Footer: React.FC = () => {
             <p className="text-xl mb-4">{email}</p>
 
             {/* Website Carbon Badge */}
-            <div id="wcb" className="carbonbadge mb-4" data-wcb-refreshoverride="true"></div>
+            <div
+                id="wcb"
+                className={`carbonbadge mb-4${darkMode ? " carbonbadge-dark" : ""}`}
+                data-wcb-refreshoverride="true"
+            ></div>
 
             <p className="text-sm">
                 &copy; {new Date().getFullYear()} {t.name}. {t.rightsReserved}

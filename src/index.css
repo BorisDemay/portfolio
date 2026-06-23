@@ -94,3 +94,26 @@ body {
   transform: scale(1);
   opacity: 1;
 }
+
+/* Website Carbon badge — match footer in dark mode */
+#wcb.carbonbadge-dark {
+  --b1: #f5f5f5;
+  --b2: #00ffbc;
+  color: #f5f5f5;
+}
+
+#wcb.carbonbadge-dark #wcb_2 {
+  color: #f5f5f5;
+}
+
+#wcb.carbonbadge-dark #wcb_g {
+  background: #3a3a3a;
+  color: #f5f5f5;
+  border-color: var(--b2);
+}
+
+#wcb.carbonbadge-dark #wcb_a {
+  background: var(--b2);
+  color: #1e1e1e;
+  border-color: var(--b2);
+}

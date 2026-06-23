@@ -1,0 +1,23 @@
+name: Deploy Portfolio
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Deploy production
+        if: github.ref == 'refs/heads/main'
+        run: /srv/portfolio/deploy.sh prod
+
+      - name: Deploy pre-production
+        if: github.ref == 'refs/heads/dev'
+        run: /srv/portfolio/deploy.sh preprod
