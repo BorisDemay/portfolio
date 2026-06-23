@@ -14,10 +14,12 @@ jobs:
   deploy:
     runs-on: self-hosted
     steps:
+      - uses: actions/checkout@v4
+
       - name: Deploy production
         if: github.ref == 'refs/heads/main'
-        run: /srv/portfolio/deploy.sh prod
+        run: docker compose up -d --build portfolio
 
       - name: Deploy pre-production
         if: github.ref == 'refs/heads/dev'
-        run: /srv/portfolio/deploy.sh preprod
+        run: docker compose up -d --build portfolio-preprod
