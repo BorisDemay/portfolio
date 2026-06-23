@@ -1,0 +1,24 @@
+services:
+  portfolio:
+    build: .
+    container_name: portfolio
+    restart: unless-stopped
+    ports:
+      - "nas.local:5173:5173"
+    environment:
+      NODE_ENV: production
+      PORT: 5173
+
+  portfolio-preprod:
+    build: .
+    container_name: portfolio-preprod
+    restart: unless-stopped
+    ports:
+      - "nas.local:5174:5173"
+    environment:
+      NODE_ENV: production
+      PORT: 5173
+
+networks:
+  default:
+    name: portfolio_default
