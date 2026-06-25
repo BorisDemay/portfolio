@@ -9,6 +9,11 @@ import App from "./App";
 import PageMetaManager from "./components/PageMetaManager";
 import VoucherApp from "./components/projects/VoucherApp";
 import LaravelVueAuth from "./components/projects/LaravelVueAuth";
+import Agora from "./components/projects/Agora";
+import NotFound from "./components/NotFound";
+import { knownRoutes } from "./routes";
+
+export { knownRoutes };
 
 const routes = [
     {
@@ -30,6 +35,14 @@ const routes = [
             {
                 path: "/laravel-vue-auth",
                 element: <LaravelVueAuth />,
+            },
+            {
+                path: "/agora",
+                element: <Agora />,
+            },
+            {
+                path: "*",
+                element: <NotFound />,
             },
         ],
     },

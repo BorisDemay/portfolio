@@ -20,7 +20,9 @@ const NavBar: React.FC = () => {
                 : "!bg-[#d3c9c9] text-[#1e1e1e] border-[#1e1e1e]"
                 } border-4 border1`}
         >
-            <div className="font-bold text-xl">Boris Demay</div>
+            <a href="/" className="font-bold text-xl hover:opacity-80 transition-opacity">
+                {t.name}
+            </a>
 
             {/* Mobile Menu Button */}
             <div className="md:hidden flex items-center">
@@ -39,26 +41,26 @@ const NavBar: React.FC = () => {
 
             {/* Desktop/Tablet Navigation */}
             <div className="hidden md:flex md:items-center md:space-x-4">
-                <a href="#about" className="font-medium">{t.about}</a>
-                <a href="#services" className="font-medium">{t.services}</a>
-                <a href="#projects" className="font-medium">{t.projects}</a>
+                <a href="/#about" className="font-medium">{t.about}</a>
+                <a href="/#services" className="font-medium">{t.services}</a>
+                <a href="/#projects" className="font-medium">{t.projects}</a>
             </div>
 
             {/* Desktop/Tablet Buttons */}
             <div className="hidden md:flex md:items-center md:space-x-3">
                 <button
                     onClick={toggleLanguage}
-                    className={`px-3 py-1 border-4 ${darkMode
-                        ? "border-[#F5F5F5] text-[#F5F5F5]"
-                        : "border-[#1e1e1e] text-[#1e1e1e]"
-                        } text-lg border2`}
+                    className={`px-3 py-1 text-lg font-medium hover:opacity-80 transition-opacity ${darkMode
+                        ? "text-[#F5F5F5]"
+                        : "text-[#1e1e1e]"
+                        }`}
                 >
                     {language === "en" ? "EN" : "FR"}
                 </button>
                 <button
                     onClick={toggleDarkMode}
-                    className={`px-3 py-1 border-4 ${darkMode ? "border-[#F5F5F5]" : "border-[#1e1e1e]"
-                        } border2`}
+                    className={`px-3 py-1 hover:opacity-80 transition-opacity ${darkMode ? "text-[#F5F5F5]" : "text-[#1e1e1e]"
+                        }`}
                 >
                     {darkMode ? (
                         <SunLight className="w-5 h-5" />
@@ -85,19 +87,19 @@ const NavBar: React.FC = () => {
             >
                 <div className="flex flex-col text-xl pt-2">
                     <a
-                        href="#about"
+                        href="/#about"
                         className={`${darkMode ? "text-[#F5F5F5]" : "text-[#1e1e1e]"} font-medium mt-4 text-center`}
                     >
                         {t.about}
                     </a>
                     <a
-                        href="#services"
+                        href="/#services"
                         className={`${darkMode ? "text-[#F5F5F5]" : "text-[#1e1e1e]"} font-medium mt-4 text-center`}
                     >
                         {t.services}
                     </a>
                     <a
-                        href="#projects"
+                        href="/#projects"
                         className={`${darkMode ? "text-[#F5F5F5]" : "text-[#1e1e1e]"} font-medium mt-4 text-center`}
                     >
                         {t.projects}
@@ -108,18 +110,18 @@ const NavBar: React.FC = () => {
                         {/* Language Toggle Button */}
                         <button
                             onClick={toggleLanguage}
-                            className={`px-4 py-2 border-4 ${darkMode
-                                ? "border-[#F5F5F5] text-[#F5F5F5]"
-                                : "border-[#1e1e1e] text-[#1e1e1e]"
-                                } text-xl border2`}
+                            className={`px-4 py-2 text-xl font-medium hover:opacity-80 transition-opacity ${darkMode
+                                ? "text-[#F5F5F5]"
+                                : "text-[#1e1e1e]"
+                                }`}
                         >
                             {language === "en" ? "EN" : "FR"}
                         </button>
 
                         <button
                             onClick={toggleDarkMode}
-                            className={`px-4 py-2 border-4 ${darkMode ? "border-[#F5F5F5]" : "border-[#1e1e1e]"
-                                } border2`}
+                            className={`px-4 py-2 hover:opacity-80 transition-opacity ${darkMode ? "text-[#F5F5F5]" : "text-[#1e1e1e]"
+                                }`}
                         >
                             {darkMode ? (
                                 <SunLight className="w-6 h-6" />

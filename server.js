@@ -9,6 +9,13 @@ const base = process.env.BASE || '/'
 const siteUrl = process.env.SITE_URL
 const ABORT_DELAY = 10000
 const DEFAULT_LANGUAGE = 'fr'
+const knownRoutes = ['/', '/voucher-api', '/laravel-vue-auth', '/agora']
+
+function normalizePath(url) {
+  const path = url.split('?')[0].split('#')[0]
+  if (!path || path === '') return '/'
+  return path.endsWith('/') && path.length > 1 ? path.slice(0, -1) : path
+}
 
 // Cached production assets
 const templateHtml = isProduction
@@ -54,6 +61,7 @@ app.use('*', async (req, res) => {
     let render;
     let getPageMeta;
     let renderHeadHtml;
+    const is404 = !knownRoutes.includes(normalizePath(url));
 
     if (!isProduction) {
       // Always read fresh template in development
@@ -86,7 +94,7 @@ app.use('*', async (req, res) => {
       },
       onShellReady() {
         console.log("Rendu côté serveur en cours...");
-        res.status(didError ? 500 : 200);
+        res.status(didError ? 500 : is404 ? 404 : 200);
         res.set({ 'Content-Type': 'text/html' });
 
         const transformStream = new Transform({
@@ -124,8 +132,8 @@ app.use('*', async (req, res) => {
 
 const originalConsoleError = console.error;
 console.error = (msg, ...args) => {
-  if (msg.includes('Warning: useLayoutEffect does nothing on the server')) {
-    return; // Ignore this specific warning
+  if (typeof msg === 'string' && msg.includes('Warning: useLayoutEffect does nothing on the server')) {
+    return;
   }
   originalConsoleError(msg, ...args);
 };

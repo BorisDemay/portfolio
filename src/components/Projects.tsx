@@ -13,7 +13,7 @@ interface Project {
 const Projects: React.FC = () => {
     const { darkMode } = useDarkMode();
     const { t } = useTranslation();
-    const projectList: Project[] = [t.project5, t.project2, t.project3, t.project4, t.project1];
+    const projectList: Project[] = [t.project6, t.project5, t.project4, t.project3, t.project2, t.project1];
 
     return (
         <section id="projects" className="mt-20">
@@ -29,7 +29,7 @@ const Projects: React.FC = () => {
                     >
                         <div className="flex-grow">
                             <h3 className="text-3xl">{project.title}</h3>
-                            <p className="text-lg mt-4 font-default font-light">{project.description}</p>
+                            <p className="text-lg mt-4 font-light">{project.description}</p>
                         </div>
                         {project.button && (
                             <a

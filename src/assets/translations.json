@@ -28,6 +28,25 @@
         },
         "ClickBar": "Click on the bar to see more details",
         "wip": "Work in progress : AdonisJS.",
+        "experiencesHeader": "Experience",
+        "experiences": [
+            {
+                "role": "Web Developer (work-study)",
+                "company": "UBNI",
+                "period": "October 2022 — November 2024",
+                "description": "Development of the company website and web projects in a work-study setting."
+            },
+            {
+                "role": "Freelance",
+                "period": "November 2024 — November 2025"
+            },
+            {
+                "role": "Web Developer",
+                "company": "University of Artois",
+                "period": "November 2025 — Present",
+                "description": "Full-stack development on Agora, the university public procurement platform."
+            }
+        ],
         "servicesHeader": "Services",
         "service1": "Web Development",
         "service1Text": "I create responsive and user-friendly web applications using modern technologies.",
@@ -62,6 +81,13 @@
             "description": "A full-stack e-commerce application built with Laravel 11 and Vue.js 3, featuring secure authentication, product management, shopping cart functionality, and Stripe payment integration.",
             "link": "/laravel-vue-auth",
             "button": "View project details"
+        },
+        "project6": {
+            "title": "Agora — University Public Procurement Platform",
+            "description": "Laravel web application for the University of Artois centralizing public procurement consultation, multi-criteria search (products, suppliers, NACRE codes), a shopping cart, and a complete purchase procedure workflow (request → bid analysis → decision) with electronic signature, administrative review, and bulk Excel imports. Stack: PHP 8.3, Laravel 11, TypeScript, Tailwind, MariaDB, Docker, CAS, iXParapheur, SIFAC.",
+            "link": "/agora",
+            "button": "View project details",
+            "newTab": false
         },
         "certificationsDiplomasHeader": "Certifications & Degrees",
         "certificationsHeader": "Certifications",
@@ -106,6 +132,12 @@
         "voucherAppFlexibilityHeader": "Adaptable for E-commerce",
         "voucherAppFlexibilityText": "Designed with flexibility in mind, this system supports a variety of promotional rules and can be customized for different e-commerce platforms, making it a versatile solution for businesses.",
         "goBack": "Go Back",
+        "notFoundCode": "404",
+        "notFoundHeading": "Page not found",
+        "notFoundText": "This page doesn't exist or has been moved. Maybe you took a wrong turn on the way to a project?",
+        "notFoundHome": "Back to home",
+        "notFoundProjects": "View my projects",
+        "notFoundHint": "If you typed the address manually, check the spelling and try again.",
         "rightsReserved": "All rights reserved",
         "laravelVueAuthTitle": "Laravel Vue Authentication System",
         "laravelVueAuthIntro": "A modern e-commerce platform built with Laravel and Vue.js, featuring secure authentication, product management, and integrated payment processing.",
@@ -137,7 +169,154 @@
         "laravelVueAuthPaymentHeader": "Payment Integration",
         "laravelVueAuthPaymentText": "Stripe integration enables secure payment processing, supporting both guest checkout and registered user purchases. The system handles payment confirmations, order creation, and email notifications.",
         "seeLaravelVueAuth": "See the project",
-        "laravelVueAuthLink": "https://github.com/BorisDemay/Laravel-Vue-auth"
+        "laravelVueAuthLink": "https://github.com/BorisDemay/Laravel-Vue-auth",
+        "agoraTitle": "Agora",
+        "agoraSubtitle": "University public procurement management and consultation platform",
+        "agoraIntro": "Agora is a business web application developed for the University of Artois to modernize public procurement and purchasing management. It replaces and centralizes processes previously fragmented across Excel files, internal tools, and manual exchanges between departments.",
+        "agoraContextHeader": "Context and challenges",
+        "agoraContextText": "The application addresses a dual need within the university ecosystem (CAS SSO authentication, SIFAC accounting integration, iXParapheur electronic signature, LDAP directory for referent search):",
+        "agoraContextNeeds": [
+            "Users (university staff): easily consult active contracts, identify the right supplier or product, understand applicable purchasing procedures, and prepare orders.",
+            "Administration (purchasing, procurement, IT departments): maintain a reliable repository of contracts, suppliers, products and NACRE codes, manage award procedures, and automate notifications and data imports."
+        ],
+        "agoraOverviewHeader": "Overview",
+        "agoraOverviewText": "Agora consists of two main spaces. The homepage guides users toward two paths: explore contracts (cross-cutting search) and manage procedures (sheet workflow). It also displays upcoming consultation schedules, contract-related news, and event subscriptions.",
+        "agoraSpacesTableHeaders": ["Space", "Role", "Features"],
+        "agoraSpacesTableRows": [
+            { "col1": "Frontend", "col2": "All CAS-authenticated staff", "col3": "Consultation, search, cart, procedures" },
+            { "col1": "Administration", "col2": "Authorized staff (UID whitelist)", "col3": "Repository management, imports, sheet review" }
+        ],
+        "agoraConsultationHeader": "Features — Consultation and search",
+        "agoraReferentialHeader": "Contract repository",
+        "agoraReferentialText": "The core business relies on a rich relational model:",
+        "agoraReferentialList": [
+            "Suppliers and their contracts",
+            "Unit price schedules (BPU) and product catalogs",
+            "NACRE codes — internal purchasing activity nomenclature with procedure rules, costs, and SIFAC imputation types (STK, VBR, IEC, maintenance, rental, etc.)",
+            "Served sites (geographic zones: campus, faculties, IUT…)",
+            "CPV codes and advertising descriptors for regulatory compliance",
+            "Complete contract metadata: contractual and SIFAC references, start/end/renewal dates, amounts, delivery times, discount rates, responsible department, social and environmental considerations, purchasing levers, etc."
+        ],
+        "agoraSearchHeader": "Multi-criteria search engine",
+        "agoraSearchText": "Four independent yet coherent search axes:",
+        "agoraSearchList": [
+            "Products — by reference, label, associated contract",
+            "Suppliers — with filters and term highlighting",
+            "NACRE codes — hierarchical navigation in the code tree",
+            "Contracts — detailed consultation with attached documents and comments",
+            "NACRE correspondence module to link codes and guide users to the right procedure"
+        ],
+        "agoraCartHeader": "Shopping cart",
+        "agoraCartList": [
+            "Multi-contract cart with add/remove via REST API",
+            "Automatic HT and VAT total calculation",
+            "Session persistence and sync on logout",
+            "CSV export to facilitate downstream order placement"
+        ],
+        "agoraPilotsHeader": "My contracts (pilots)",
+        "agoraPilotsText": "Contract pilots have a dedicated space to consult and download documents for the contracts they manage, with automated monthly email delivery.",
+        "agoraTechnicalAgreementsHeader": "Technical agreements",
+        "agoraTechnicalAgreementsText": "For certain contracts, a technical agreement workflow sends email requests to external recipients, with responses via signed link (without CAS authentication).",
+        "agoraWorkflowHeader": "Features — Procedure workflow (sheets)",
+        "agoraWorkflowIntro": "The most advanced Agora module. It digitizes the complete lifecycle of a public procurement procedure, from preparation to decision.",
+        "agoraSheet1Header": "1. Purchase request sheet (preparation)",
+        "agoraSheet1Text": "Guided multi-step form to frame a purchase need — from initial identification through to selection criteria. Draft saving, progressive validation, and automatic consultation code on submission.",
+        "agoraSheet2Header": "2. Bid analysis sheet",
+        "agoraSheet2Text": "Structured form for analysing received bids: candidacies, financial and technical aspects, criteria-based scoring, then electronic signature workflow.",
+        "agoraSheet3Header": "3. Decision sheet (award selection)",
+        "agoraSheet3Text": "Formalises the award decision by building on previous sheets, with criteria weighting and electronic signature to close the procedure.",
+        "agoraLifecycleHeader": "Lifecycle and statuses",
+        "agoraLifecycleText": "Each sheet follows a controlled cycle from draft to validation, possible correction, signature, and finalisation. Status changes trigger notifications to the people involved.",
+        "agoraReviewHeader": "Administrative review",
+        "agoraReviewText": "Dedicated space to review sheets in progress, approve or request corrections, and track the history of exchanges.",
+        "agoraAdminHeader": "Features — Administration",
+        "agoraAdminIntro": "The /administration space is reserved for STAFF whose CAS UID appears on the authorized users list.",
+        "agoraAdminReferentialHeader": "Repository management",
+        "agoraAdminReferentialList": [
+            "Full CRUD on NACRE codes (Excel import, display order, custom procedure files)",
+            "Award procedures (thresholds, types)",
+            "Suppliers, contracts, products",
+            "Served sites",
+            "Authorized users"
+        ],
+        "agoraImportsHeader": "Bulk Excel imports",
+        "agoraImportsTableHeaders": ["Import", "Content"],
+        "agoraImportsTableRows": [
+            { "col1": "Full contract", "col2": "Supplier + BPU + contract + zones + products in one transaction" },
+            { "col1": "Schedule", "col2": "Upcoming consultation calendar" },
+            { "col1": "CPV codes", "col2": "European nomenclature" },
+            { "col1": "Advertising descriptors", "col2": "Regulatory repository" },
+            { "col1": "NACRE examples", "col2": "Educational use cases for scoring" }
+        ],
+        "agoraImportsNote": "Full contract import displays a real-time progress bar and runs in a database transaction (rollback on error).",
+        "agoraNotificationsHeader": "Notifications and news",
+        "agoraNotificationsList": [
+            "Create/edit publications (contract news)",
+            "Import and manage consultation schedule",
+            "Send notifications to interested users (voluntary subscription), with preview and message customization",
+            "Daily report of comments left on contracts"
+        ],
+        "agoraHistoryHeader": "History and monitoring",
+        "agoraHistoryList": [
+            "Product price history (tariff evolution tracking)",
+            "Global cross-cutting search in admin",
+            "Contract pilot management and automated monthly sending"
+        ],
+        "agoraSchedulerHeader": "Automations and scheduled tasks",
+        "agoraSchedulerText": "A dedicated Docker container runs scheduled jobs for repository sync, accounting imports, file cleanup, email reports and contract alerts, and monthly exports to pilots.",
+        "agoraTechStackHeader": "Technical stack",
+        "agoraBackendHeader": "Backend",
+        "agoraBackendList": [
+            "PHP 8.3 / Laravel 11",
+            "MariaDB (~78 migrations)",
+            "Laravel Sanctum for API",
+            "PhpSpreadsheet for Excel imports/exports",
+            "subfission/cas for university SSO authentication",
+            "Doctrine DBAL for schema evolution"
+        ],
+        "agoraFrontendHeader": "Frontend",
+        "agoraFrontendList": [
+            "Blade (server templates) + modular TypeScript (~50 TS files)",
+            "Tailwind CSS 3 (University of Artois brand colors)",
+            "Vite 5 for bundling",
+            "View-scoped architecture: each page loads its own TS bundle",
+            "Reusable components: cart manager, search filters, form steppers, financial score calculator, LDAP referent management"
+        ],
+        "agoraQualityHeader": "Quality and tests",
+        "agoraQualityList": [
+            "Pest 4 (PHP) — ~45 Feature + Unit tests",
+            "Pest Browser (Playwright) — end-to-end tests (homepage, search, cart, sheet steppers, admin)",
+            "Laravel Pint for PHP formatting",
+            "Coverage of critical workflows: status transitions, imports, parapheur, cart, notifications"
+        ],
+        "agoraInfraHeader": "Infrastructure",
+        "agoraInfraList": [
+            "Multi-container Docker: application, MariaDB, scheduler",
+            "Traefik reverse proxy with TLS",
+            "Separate environments (test, production) via dedicated .env files"
+        ],
+        "agoraArchitectureHeader": "Software architecture",
+        "agoraArchitectureText": "Classic Laravel architecture enriched with: Controllers → Form Requests → Services → Models → Database, with Blade Views + TypeScript (per page).",
+        "agoraArchitectureList": [
+            "~50 decoupled business services: Excel imports by processor (SRP), score calculation, status transitions, Parapheur integration, SIFAC sync, cart persistence",
+            "PHP 8 Enums for statuses, responsible departments, procedure types",
+            "Model observers for automatic history tracking",
+            "Middleware cascade: CAS → Staff + authorized UID for admin",
+            "Light REST API for cart, admin BPU products, and procedure matching",
+            "Signed webhooks for iXParapheur (electronic signature tracking)",
+            "Dynamic validation generated from DB schema (ValidationRuleGeneratorService)"
+        ],
+        "agoraIntegrationsHeader": "Third-party integrations",
+        "agoraIntegrationsTableHeaders": ["System", "Usage"],
+        "agoraIntegrationsTableRows": [
+            { "col1": "CAS (SSO)", "col2": "Single sign-on for all university staff" },
+            { "col1": "LDAP", "col2": "Referent search by name/first name/UID in sheets" },
+            { "col1": "SIFAC / SACHA", "col2": "Daily import of budget cost centers" },
+            { "col1": "iXParapheur", "col2": "Electronic signature workflow for analysis and decision sheets" },
+            { "col1": "Email (SMTP)", "col2": "8 templates: sheet status, schedule, news, technical agreements, contract alerts, reports" }
+        ],
+        "agoraRoleHeader": "My role",
+        "agoraRoleText": "Co-developer on the project within the University of Artois IT department, taking over after an initial year of development. Contributed to functional design, full-stack development (Laravel backend, TypeScript/Tailwind frontend), procedure workflows, CAS/Parapheur/SIFAC integrations, Excel imports, and Pest + Playwright test suite setup."
     },
     "fr": {
         "about": "À propos",
@@ -168,6 +347,25 @@
         },
         "ClickBar": "Cliquez sur la barre pour voir plus de détails",
         "wip": "En cours : AdonisJS.",
+        "experiencesHeader": "Expériences",
+        "experiences": [
+            {
+                "role": "Développeur web (alternance)",
+                "company": "UBNI",
+                "period": "Octobre 2022 — Novembre 2024",
+                "description": "Développement du site de l'entreprise et de projets web en alternance."
+            },
+            {
+                "role": "Freelance",
+                "period": "Novembre 2024 — Novembre 2025"
+            },
+            {
+                "role": "Développeur Web",
+                "company": "Université d'Artois",
+                "period": "Novembre 2025 — Aujourd'hui",
+                "description": "Développement full-stack sur Agora, la plateforme de marchés publics de l'université."
+            }
+        ],
         "servicesHeader": "Services",
         "service1": "Développement Web",
         "service1Text": "Je crée des applications web réactives et conviviales en utilisant des technologies modernes.",
@@ -202,6 +400,13 @@
             "description": "Une application e-commerce moderne construite avec Laravel et Vue.js, avec une authentification sécurisée, une gestion des produits et une intégration de Stripe pour le traitement des paiements.",
             "link": "/laravel-vue-auth",
             "button": "Voir les détails du projet"
+        },
+        "project6": {
+            "title": "Agora — Marchés publics universitaires",
+            "description": "Application web Laravel pour l'Université d'Artois centralisant la consultation de marchés publics, la recherche multi-critères (produits, fournisseurs, codes NACRE), un panier de commande, et un workflow complet de procédures d'achat (demande → analyse d'offres → décision) avec signature électronique, revue administrative et imports Excel massifs. Stack : PHP 8.3, Laravel 11, TypeScript, Tailwind, MariaDB, Docker, CAS, iXParapheur, SIFAC.",
+            "link": "/agora",
+            "button": "Voir les détails du projet",
+            "newTab": false
         },
         "certificationsDiplomasHeader": "Certifications & Diplômes",
         "certificationsHeader": "Certifications",
@@ -246,6 +451,12 @@
         "voucherAppFlexibilityHeader": "Adaptable pour l'E-commerce",
         "voucherAppFlexibilityText": "Conçu pour être flexible, ce système prend en charge une variété de règles promotionnelles et peut être personnalisé pour différentes plateformes de commerce électronique, offrant ainsi une solution polyvalente pour les entreprises.",
         "goBack": "Retour",
+        "notFoundCode": "404",
+        "notFoundHeading": "Page introuvable",
+        "notFoundText": "Cette page n'existe pas ou a été déplacée. Vous avez peut-être pris un mauvais chemin vers un projet ?",
+        "notFoundHome": "Retour à l'accueil",
+        "notFoundProjects": "Voir mes projets",
+        "notFoundHint": "Si vous avez saisi l'adresse manuellement, vérifiez l'orthographe et réessayez.",
         "rightsReserved": "Tous droits réservés",
         "laravelVueAuthTitle": "Système d'Authentification Laravel Vue",
         "laravelVueAuthIntro": "Une plateforme e-commerce moderne construite avec Laravel et Vue.js, offrant une authentification sécurisée, une gestion des produits et un traitement intégré des paiements.",
@@ -277,6 +488,153 @@
         "laravelVueAuthPaymentHeader": "Intégration des Paiements",
         "laravelVueAuthPaymentText": "L'intégration de Stripe permet un traitement sécurisé des paiements, prenant en charge à la fois les achats des invités et des utilisateurs enregistrés. Le système gère les confirmations de paiement, la création de commandes et les notifications par email.",
         "seeLaravelVueAuth": "Voir le projet",
-        "laravelVueAuthLink": "https://github.com/BorisDemay/Laravel-Vue-auth"
+        "laravelVueAuthLink": "https://github.com/BorisDemay/Laravel-Vue-auth",
+        "agoraTitle": "Agora",
+        "agoraSubtitle": "Plateforme de gestion et de consultation des marchés publics universitaires",
+        "agoraIntro": "Agora est une application web métier développée pour l'Université d'Artois, dans le cadre de la modernisation de la gestion des marchés publics et des achats au sein de l'établissement. Elle remplace et centralise des processus auparavant fragmentés entre fichiers Excel, outils internes et échanges manuels entre services.",
+        "agoraContextHeader": "Contexte et enjeux",
+        "agoraContextText": "L'application répond à un double besoin, au sein de l'écosystème SI de l'université (authentification CAS, intégration comptable SIFAC, signature électronique via iXParapheur, annuaire LDAP) :",
+        "agoraContextNeeds": [
+            "Côté utilisateurs (personnels universitaires) : consulter facilement les marchés en vigueur, identifier le bon fournisseur ou le bon produit, comprendre les procédures d'achat applicables, et préparer ses commandes.",
+            "Côté admin (service marché achat) : maintenir un référentiel fiable de marchés, fournisseurs, produits et codes NACRE, piloter les procédures de passation, et automatiser une partie des notifications et imports de données."
+        ],
+        "agoraOverviewHeader": "Vue d'ensemble",
+        "agoraOverviewText": "Agora se compose de deux espaces principaux. La page d'accueil oriente l'utilisateur vers deux parcours : explorer les marchés (recherche transversale) et gérer les procédures (workflow de fiches). Elle affiche aussi le planning des consultations à venir, les actualités liées aux marchés, et permet de s'abonner aux événements.",
+        "agoraSpacesTableHeaders": ["Espace", "Rôle", "Fonctionnalités"],
+        "agoraSpacesTableRows": [
+            { "col1": "Frontend", "col2": "Tout personnel authentifié CAS", "col3": "Consultation, recherche, panier, procédures" },
+            { "col1": "Administration", "col2": "Personnel autorisé (liste blanche UID)", "col3": "Gestion du référentiel, imports, revue des fiches" }
+        ],
+        "agoraConsultationHeader": "Fonctionnalités — Consultation et recherche",
+        "agoraReferentialHeader": "Référentiel marchés",
+        "agoraReferentialText": "Le cœur métier repose sur un modèle relationnel riche :",
+        "agoraReferentialList": [
+            "Fournisseurs et leurs marchés (contrats)",
+            "BPU (Bordereau de Prix Unitaires) et catalogues produits",
+            "Codes NACRE — nomenclature interne d'activités d'achat, avec règles de procédure, coûts, types d'imputation SIFAC (STK, VBR, IEC, maintenance, location, etc.)",
+            "Sites desservis (zones géographiques : campus, UFR, IUT…)",
+            "Codes CPV et descripteurs de publicité pour la conformité réglementaire",
+            "Métadonnées complètes par marché : références contractuelles et SIFAC, dates, montants, délais, remises, service responsable, considérations sociales et environnementales, leviers d'achat, etc."
+        ],
+        "agoraSearchHeader": "Moteur de recherche multi-critères",
+        "agoraSearchText": "Quatre axes de recherche indépendants mais cohérents :",
+        "agoraSearchList": [
+            "Produits — par référence, libellé, marché associé",
+            "Fournisseurs — avec filtres et mise en évidence des termes",
+            "Codes NACRE — navigation hiérarchique dans l'arborescence des codes",
+            "Marchés — consultation détaillée avec documents joints et commentaires",
+            "Module de correspondances NACRE pour relier les codes et guider l'utilisateur vers la bonne procédure"
+        ],
+        "agoraCartHeader": "Panier de commande",
+        "agoraCartList": [
+            "Panier multi-marchés avec ajout/suppression via API REST",
+            "Calcul automatique des totaux HT et TVA",
+            "Persistance en session et synchronisation à la déconnexion",
+            "Export CSV pour faciliter la passation de commande en aval"
+        ],
+        "agoraPilotsHeader": "Mes marchés (pilotes)",
+        "agoraPilotsText": "Les pilotes de marché disposent d'un espace dédié pour consulter et télécharger les documents des marchés qu'ils pilotent, avec envoi mensuel automatisé par e-mail.",
+        "agoraTechnicalAgreementsHeader": "Accords techniques",
+        "agoraTechnicalAgreementsText": "Pour certains marchés, un workflow d'accord technique permet d'envoyer des demandes par e-mail à des destinataires externes, avec réponse via lien signé.",
+        "agoraWorkflowHeader": "Fonctionnalités — Workflow des procédures (fiches)",
+        "agoraWorkflowIntro": "Module le plus avancé d'Agora. Il digitalise le cycle de vie complet d'une procédure de marché public, de la préparation à la décision.",
+        "agoraSheet1Header": "1. Fiche de demande d'achat (préparation)",
+        "agoraSheet1Text": "Formulaire guidé en plusieurs étapes pour cadrer un besoin d'achat, de l'identification du besoin aux critères de sélection. Sauvegarde en brouillon, validation progressive et génération automatique du code de consultation à la soumission.",
+        "agoraSheet2Header": "2. Fiche d'analyse d'offres",
+        "agoraSheet2Text": "Formulaire structuré pour analyser les offres reçues : candidatures, aspects financiers et techniques, notation critériée, puis circuit de signature électronique.",
+        "agoraSheet3Header": "3. Fiche de décision (choix du titulaire)",
+        "agoraSheet3Text": "Formalise la décision d'attribution en s'appuyant sur les fiches précédentes, avec pondération des critères et clôture via signature électronique.",
+        "agoraLifecycleHeader": "Cycle de vie et statuts",
+        "agoraLifecycleText": "Chaque fiche suit un cycle contrôlé, du brouillon à la validation, avec possibilité de correction, signature et finalisation. Les changements de statut déclenchent des notifications aux personnes concernées.",
+        "agoraReviewHeader": "Revue administrative",
+        "agoraReviewText": "Espace dédié pour consulter les fiches en cours, valider ou demander des corrections, et suivre l'historique des échanges.",
+        "agoraAdminHeader": "Fonctionnalités — Administration",
+        "agoraAdminIntro": "L'espace d'administration est réservé au personnel STAFF dont l'UID CAS figure dans la liste des utilisateurs autorisés.",
+        "agoraAdminReferentialHeader": "Gestion du référentiel",
+        "agoraAdminReferentialList": [
+            "CRUD complet sur les codes NACRE (import Excel, ordre d'affichage, fichiers de procédure personnalisés)",
+            "Procédures de passation (seuils, types)",
+            "Fournisseurs, marchés, produits",
+            "Sites desservis",
+            "Utilisateurs autorisés"
+        ],
+        "agoraImportsHeader": "Imports massifs Excel",
+        "agoraImportsTableHeaders": ["Import", "Contenu"],
+        "agoraImportsTableRows": [
+            { "col1": "Marché complet", "col2": "Fournisseur + BPU + contrat + zones + produits en une transaction" },
+            { "col1": "Planning", "col2": "Calendrier des consultations à venir" },
+            { "col1": "Codes CPV", "col2": "Nomenclature européenne" },
+            { "col1": "Descripteurs de publicité", "col2": "Référentiel réglementaire" },
+            { "col1": "Exemples NACRE", "col2": "Cas d'usage pédagogiques pour le scoring" }
+        ],
+        "agoraImportsNote": "L'import de marché complet affiche une barre de progression en temps réel et s'exécute dans une transaction base de données (rollback en cas d'erreur).",
+        "agoraNotificationsHeader": "Notifications et actualités",
+        "agoraNotificationsList": [
+            "Création/édition de publications (actualités marchés)",
+            "Import et gestion du planning des consultations",
+            "Envoi de notifications aux utilisateurs intéressés (inscription volontaire), avec prévisualisation et personnalisation du message",
+            "Rapport quotidien des commentaires laissés sur les marchés"
+        ],
+        "agoraHistoryHeader": "Historique et pilotage",
+        "agoraHistoryList": [
+            "Historique des prix produits (suivi des évolutions tarifaires)",
+            "Recherche globale transversale dans l'admin",
+            "Gestion des pilotes de marché et envoi mensuel automatisé"
+        ],
+        "agoraSchedulerHeader": "Automatisations et tâches planifiées",
+        "agoraSchedulerText": "Un conteneur dédié exécute des tâches planifiées pour la synchronisation du référentiel, les imports comptables, le nettoyage des fichiers, les rapports et alertes marchés, ainsi que les envois mensuels aux pilotes.",
+        "agoraTechStackHeader": "Stack technique",
+        "agoraBackendHeader": "Backend",
+        "agoraBackendList": [
+            "PHP 8.3 / Laravel 11",
+            "MariaDB (~78 migrations)",
+            "Laravel Sanctum pour l'API",
+            "PhpSpreadsheet pour les imports/exports Excel",
+            "subfission/cas pour l'authentification SSO universitaire",
+            "Doctrine DBAL pour les évolutions de schéma"
+        ],
+        "agoraFrontendHeader": "Frontend",
+        "agoraFrontendList": [
+            "Blade (templates serveur) + TypeScript modulaire (~50 fichiers TS)",
+            "Tailwind CSS 3 pour le design system (couleurs charte Université d'Artois)",
+            "Vite 5 pour le bundling",
+            "Architecture view-scoped : chaque page charge son propre bundle TS",
+            "Composants réutilisables : gestionnaire de panier, filtres de recherche, steppers de formulaires, calculateur de scores financiers, gestion des référents LDAP"
+        ],
+        "agoraQualityHeader": "Qualité et tests",
+        "agoraQualityList": [
+            "Pest 4 (PHP) — ~45 tests Feature + Unit",
+            "Pest Browser (Playwright) — tests end-to-end (accueil, recherche, panier, steppers de fiches, admin)",
+            "Laravel Pint pour le formatage PHP",
+            "Couverture des workflows critiques : transitions de statut, imports, parapheur, panier, notifications"
+        ],
+        "agoraInfraHeader": "Infrastructure",
+        "agoraInfraList": [
+            "Docker multi-conteneurs : application, base MariaDB, scheduler",
+            "Reverse proxy Traefik avec TLS",
+            "Environnements distincts (test, production) via fichiers .env dédiés"
+        ],
+        "agoraArchitectureHeader": "Architecture logicielle",
+        "agoraArchitectureText": "Architecture Laravel classique enrichie : Controllers → Form Requests → Services → Models → Database, avec Blade Views + TypeScript (par page).",
+        "agoraArchitectureList": [
+            "~50 services métier découplés : imports Excel par processeur (SRP), calcul de scores, transitions de statut, intégration Parapheur, sync SIFAC, persistance panier",
+            "Enums PHP 8 pour les statuts, départements responsables, types de procédure",
+            "Observers sur les modèles pour l'historisation automatique",
+            "Middleware en cascade : CAS → Staff + UID autorisé pour l'admin",
+            "API REST légère pour le panier, les produits BPU admin, et le matching de procédures",
+            "Webhooks signés pour iXParapheur (suivi signature électronique)",
+            "Validation dynamique générée depuis le schéma BDD (ValidationRuleGeneratorService)"
+        ],
+        "agoraIntegrationsHeader": "Intégrations tierces",
+        "agoraIntegrationsTableHeaders": ["Système", "Usage"],
+        "agoraIntegrationsTableRows": [
+            { "col1": "CAS (SSO)", "col2": "Authentification unique de tout le personnel universitaire" },
+            { "col1": "LDAP", "col2": "Recherche de référents par nom/prénom/UID dans les fiches" },
+            { "col1": "SIFAC / SACHA", "col2": "Import quotidien des centres de coûts budgétaires" },
+            { "col1": "iXParapheur", "col2": "Circuit de signature électronique des fiches analyse et décision" },
+            { "col1": "E-mail (SMTP)", "col2": "8 templates : statut fiche, planning, actualités, accords techniques, alertes marchés, rapports" }
+        ],
+        "agoraRoleHeader": "Mon rôle",
+        "agoraRoleText": "Co-développeur du projet au sein de la DSI de l'Université d'Artois, en reprise du projet après une première année de développement. Participation à la conception fonctionnelle, au développement full-stack (backend Laravel, frontend TypeScript/Tailwind), aux workflows de procédures, aux intégrations CAS/Parapheur/SIFAC, aux imports Excel, et à la mise en place de la suite de tests Pest + Playwright."
     }
 }
