@@ -7,8 +7,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        custom: ['Gaegu', 'sans-serif'],
-        default: ['Roboto', 'sans-serif'],
+        sans: ['Kalam', 'cursive'],
+        custom: ['Kalam', 'cursive'],
+        default: ['Kalam', 'cursive'],
       },
     },
   },

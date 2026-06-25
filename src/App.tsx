@@ -4,6 +4,7 @@ import Projects from "./components/Projects";
 import CertificationsAndDiplomas from "./components/CertificationsAndDiplomas";
 import Hello from "./components/Hello";
 import About from "./components/About";
+import Experiences from "./components/Experiences";
 
 
 const App: React.FC = () => {
@@ -11,6 +12,7 @@ const App: React.FC = () => {
     <>
       <Hello />
       <About />
+      <Experiences />
       <Service />
       <Projects />
       <CertificationsAndDiplomas />

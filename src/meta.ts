@@ -42,6 +42,13 @@ export function getPageMeta(url: string, language: Language = "fr"): PageMeta {
         lang: language,
         path,
       };
+    case "/agora":
+      return {
+        title: `${t.agoraTitle} | ${t.name}`,
+        description: t.agoraIntro,
+        lang: language,
+        path,
+      };
     default:
       return {
         title: `${t.name} — ${t.title}`,
