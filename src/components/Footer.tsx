@@ -42,13 +42,13 @@ const Footer: React.FC = () => {
             className={`p-6 mt-20 text-center ${darkMode ? "bg-[#2c2c2c] text-[#F5F5F5]" : "bg-[#d3c9c9] text-[#1e1e1e]"} border1 border-4 ${darkMode ? "border-[#F5F5F5]" : "border-[#1e1e1e]"} text-xl flex flex-col items-center`}
         >
             <div className="flex justify-center space-x-8 mb-4">
-                <a href="#about" className={` font-medium`}>
+                <a href="/#about" className={` font-medium`}>
                     {t.about}
                 </a>
-                <a href="#services" className={` font-medium`}>
+                <a href="/#services" className={` font-medium`}>
                     {t.services}
                 </a>
-                <a href="#projects" className={` font-medium`}>
+                <a href="/#projects" className={` font-medium`}>
                     {t.projects}
                 </a>
                 {/* <a href="#contact" className={` font-medium`}>

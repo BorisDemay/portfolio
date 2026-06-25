@@ -26,7 +26,7 @@ const About: React.FC = ({ }) => {
                             { skill: 'Symfony', startYear: 2019.5, endYear: 2021, description: t.skills.Symfony },
                             { skill: 'Laravel', startYear: 2020.7, description: t.skills.Laravel },
                             { skill: 'React', startYear: 2021, description: t.skills.React },
-                            { skill: 'Nextjs', startYear: 2022, description: t.skills.Nextjs },
+                            { skill: 'Nextjs', startYear: 2022, endYear: 2024.11, description: t.skills.Nextjs },
                             { skill: 'Tailwind', startYear: 2021.3, description: t.skills.Tailwind },
                             { skill: 'Typescript', startYear: 2023, description: t.skills.TypeScript },
                             { skill: 'VueJs', startYear: 2024.5, description: t.skills.VueJs },
