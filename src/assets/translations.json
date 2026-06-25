@@ -28,6 +28,25 @@
         },
         "ClickBar": "Click on the bar to see more details",
         "wip": "Work in progress : AdonisJS.",
+        "experiencesHeader": "Experience",
+        "experiences": [
+            {
+                "role": "Web Developer (work-study)",
+                "company": "UBNI",
+                "period": "October 2022 — November 2024",
+                "description": "Development of the company website and web projects in a work-study setting."
+            },
+            {
+                "role": "Freelance",
+                "period": "November 2024 — November 2025"
+            },
+            {
+                "role": "Web Developer",
+                "company": "University of Artois",
+                "period": "November 2025 — Present",
+                "description": "Full-stack development on Agora, the university public procurement platform."
+            }
+        ],
         "servicesHeader": "Services",
         "service1": "Web Development",
         "service1Text": "I create responsive and user-friendly web applications using modern technologies.",
@@ -326,6 +345,25 @@
         },
         "ClickBar": "Cliquez sur la barre pour voir plus de détails",
         "wip": "En cours : AdonisJS.",
+        "experiencesHeader": "Expériences",
+        "experiences": [
+            {
+                "role": "Développeur web (alternance)",
+                "company": "UBNI",
+                "period": "Octobre 2022 — Novembre 2024",
+                "description": "Développement du site de l'entreprise et de projets web en alternance."
+            },
+            {
+                "role": "Freelance",
+                "period": "Novembre 2024 — Novembre 2025"
+            },
+            {
+                "role": "Développeur Web",
+                "company": "Université d'Artois",
+                "period": "Novembre 2025 — Aujourd'hui",
+                "description": "Développement full-stack sur Agora, la plateforme de marchés publics de l'université."
+            }
+        ],
         "servicesHeader": "Services",
         "service1": "Développement Web",
         "service1Text": "Je crée des applications web réactives et conviviales en utilisant des technologies modernes.",
