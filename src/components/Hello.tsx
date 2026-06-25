@@ -24,7 +24,7 @@ const Hello: React.FC = () => {
                 <h1 className="text-xl md:text-4xl font-bold">{t.intro}</h1>
                 <h2 className="text-4xl md:text-5xl font-bold text-orange-500 mt-2">{t.name}</h2>
                 <h3 className="text-xl md:text-3xl font-semibold mt-4">{t.title}</h3>
-                <p className="text-lg md:text-xl mt-4 max-w-lg mx-auto md:mx-0 font-default font-light">{t.description}</p>
+                <p className="text-lg md:text-xl mt-4 max-w-lg mx-auto md:mx-0 font-light">{t.description}</p>
                 <button className={`mt-6 px-6 py-3 md:px-4 md:py-2 bg-orange-500 ${darkMode ? "text-[#1e1e1e] border-[#F5F5F5]" : "text-[#F5F5F5] border-black"} border-4 border1 rounded transition-transform duration-300 hover:scale-105`}>
                     <span className="text-lg md:text-xl font-bold">
                         <a href={`mailto:${email}`} target="_blank" rel="noreferrer">
