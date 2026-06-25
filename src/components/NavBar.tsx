@@ -20,7 +20,9 @@ const NavBar: React.FC = () => {
                 : "!bg-[#d3c9c9] text-[#1e1e1e] border-[#1e1e1e]"
                 } border-4 border1`}
         >
-            <div className="font-bold text-xl">Boris Demay</div>
+            <a href="/" className="font-bold text-xl hover:opacity-80 transition-opacity">
+                {t.name}
+            </a>
 
             {/* Mobile Menu Button */}
             <div className="md:hidden flex items-center">
