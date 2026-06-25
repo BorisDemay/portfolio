@@ -33,6 +33,8 @@
         "service1Text": "I create responsive and user-friendly web applications using modern technologies.",
         "service2": "Web Design",
         "service2Text": "I design intuitive and visually appealing user interfaces for web applications.",
+        "service3": "SEO Optimization",
+        "service3Text": "I optimize web applications for search engines to improve their visibility and ranking.",
         "projectsHeader": "My Projects",
         "project1": {
             "title": "A leader in the automotive market",
@@ -60,13 +62,6 @@
             "description": "A full-stack e-commerce application built with Laravel 11 and Vue.js 3, featuring secure authentication, product management, shopping cart functionality, and Stripe payment integration.",
             "link": "/laravel-vue-auth",
             "button": "View project details"
-        },
-        "project6": {
-            "title": "Schedulr - Discord Meeting Scheduler Bot",
-            "description": "A Discord bot for scheduling meetings with features like input validation, permission checks, and rate limiting. Built with TypeScript and Discord.js for secure and efficient meeting management.",
-            "link": "https://github.com/YourUsername/Schedulr",
-            "button": "View on GitHub",
-            "newTab": true
         },
         "certificationsDiplomasHeader": "Certifications & Degrees",
         "certificationsHeader": "Certifications",
@@ -207,13 +202,6 @@
             "description": "Une application e-commerce moderne construite avec Laravel et Vue.js, avec une authentification sécurisée, une gestion des produits et une intégration de Stripe pour le traitement des paiements.",
             "link": "/laravel-vue-auth",
             "button": "Voir les détails du projet"
-        },
-        "project6": {
-            "title": "Schedulr - Bot Discord pour la planification de réunions",
-            "description": "Un bot Discord pour planifier des réunions avec des fonctionnalités telles que la validation des entrées, les vérifications de permissions et la limitation de débit. Construit avec TypeScript et Discord.js pour une gestion des réunions sécurisée et efficace.",
-            "link": "https://github.com/YourUsername/Schedulr",
-            "button": "Voir sur GitHub",
-            "newTab": true
         },
         "certificationsDiplomasHeader": "Certifications & Diplômes",
         "certificationsHeader": "Certifications",

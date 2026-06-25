@@ -6,7 +6,9 @@ import { Transform } from 'node:stream'
 const isProduction = process.env.NODE_ENV === 'production'
 const port = process.env.PORT || 5173
 const base = process.env.BASE || '/'
+const siteUrl = process.env.SITE_URL
 const ABORT_DELAY = 10000
+const DEFAULT_LANGUAGE = 'fr'
 
 // Cached production assets
 const templateHtml = isProduction
@@ -50,16 +52,29 @@ app.use('*', async (req, res) => {
   try {
     let template;
     let render;
+    let getPageMeta;
+    let renderHeadHtml;
 
     if (!isProduction) {
       // Always read fresh template in development
       template = await fs.readFile('./index.html', 'utf-8');
       template = await vite.transformIndexHtml(url, template);
-      render = (await vite.ssrLoadModule('/src/entry-server.tsx')).render;
+      const serverModule = await vite.ssrLoadModule('/src/entry-server.tsx');
+      render = serverModule.render;
+      getPageMeta = serverModule.getPageMeta;
+      renderHeadHtml = serverModule.renderHeadHtml;
     } else {
       template = templateHtml;
-      render = (await import('./dist/server/entry-server.js')).render;
+      const serverModule = await import('./dist/server/entry-server.js');
+      render = serverModule.render;
+      getPageMeta = serverModule.getPageMeta;
+      renderHeadHtml = serverModule.renderHeadHtml;
     }
+
+    const meta = getPageMeta(url, DEFAULT_LANGUAGE);
+    const headHtml = renderHeadHtml(meta, siteUrl);
+    template = template.replace('<!--app-head-->', headHtml);
+    template = template.replace(/<html lang="[^"]*">/, `<html lang="${meta.lang}">`);
 
     let didError = false;
 

@@ -2,27 +2,36 @@ import React from "react";
 import {
     createBrowserRouter,
     createMemoryRouter,
+    Outlet,
     RouterProvider,
 } from "react-router-dom";
 import App from "./App";
+import PageMetaManager from "./components/PageMetaManager";
 import VoucherApp from "./components/projects/VoucherApp";
 import LaravelVueAuth from "./components/projects/LaravelVueAuth";
+
 const routes = [
     {
-        path: "/",
-        element: <App />,
-    },
-    {
-        path: "/voucher-api",
         element: (
-            <VoucherApp />
+            <>
+                <PageMetaManager />
+                <Outlet />
+            </>
         ),
-    },
-    {
-        path: "/laravel-vue-auth",
-        element: (
-            <LaravelVueAuth />
-        ),
+        children: [
+            {
+                path: "/",
+                element: <App />,
+            },
+            {
+                path: "/voucher-api",
+                element: <VoucherApp />,
+            },
+            {
+                path: "/laravel-vue-auth",
+                element: <LaravelVueAuth />,
+            },
+        ],
     },
 ];
 

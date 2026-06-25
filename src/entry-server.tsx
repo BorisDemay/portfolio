@@ -4,6 +4,8 @@ import DarkModeProvider from './Provider/DarkModeProvider';
 import { TranslationProvider } from './Provider/TranslationProvider';
 import Layout from './components/Layout';
 
+export { getPageMeta, renderHeadHtml } from './meta';
+
 export function render(url: string, _ssrManifest?: string, options?: RenderToPipeableStreamOptions) {
   const stream = renderToPipeableStream(
     <DarkModeProvider>
