@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises'
+import path from 'node:path'
 import express from 'express'
 import { Transform } from 'node:stream'
 
@@ -27,6 +28,15 @@ const ssrManifest = isProduction
 
 // Create http server
 const app = express()
+
+app.get('/CVBorisDemay.pdf', (req, res) => {
+  const pdfPath = path.resolve(
+    isProduction ? './dist/client/CVBorisDemay.pdf' : './public/CVBorisDemay.pdf'
+  )
+  res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate')
+  res.type('application/pdf')
+  res.sendFile(pdfPath)
+})
 
 // Add Vite or respective production middlewares
 let vite
