@@ -69,7 +69,7 @@ const NavBar: React.FC = () => {
                     )}
                 </button>
                 <a
-                    href="/CVBorisDemay.pdf?v=20260818"
+                    href={language === "fr" ? "/CV_Boris_Demay_FR.pdf" : "/CV_Boris_Demay_EN.pdf"}
                     target={"_blank"}
                     rel={"noopener noreferrer"}
                     className={`px-4 py-1 bg-orange-500 ${darkMode
@@ -132,7 +132,7 @@ const NavBar: React.FC = () => {
                     </div>
 
                     <a
-                        href="/CVBorisDemay.pdf?v=20260818"
+                        href={language === "fr" ? "/CV_Boris_Demay_FR.pdf" : "/CV_Boris_Demay_EN.pdf"}
                         target={"_blank"}
                         rel={"noopener noreferrer"}
                         className={`px-4 py-2 bg-orange-500 ${darkMode
