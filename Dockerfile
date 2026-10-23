@@ -1,4 +1,5 @@
-FROM node:24-alpine AS builder
+# Pinned to a patched release (Node.js security release of 2026-10-21)
+FROM node:24.22.1-alpine AS builder
 
 WORKDIR /app
 
@@ -8,7 +9,7 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM node:24-alpine AS runner
+FROM node:24.22.1-alpine AS runner
 
 WORKDIR /app
 
@@ -16,7 +17,8 @@ ENV NODE_ENV=production
 ENV PORT=5173
 
 COPY package.json package-lock.json ./
-RUN npm ci --omit=dev
+# Production deps need no install scripts; skipping them limits supply-chain risk
+RUN npm ci --omit=dev --ignore-scripts
 
 COPY server.js ./
 COPY --from=builder /app/dist ./dist

@@ -57,7 +57,7 @@ export function createRouter(url?: string) {
 const Router: React.FC<{ url?: string }> = ({ url }) => {
     // Create the router once: re-creating it on every render remounts the whole page
     const [router] = useState(() => createRouter(url));
-    return <RouterProvider router={router} />;
+    return <RouterProvider router={router} future={{ v7_startTransition: true }} />;
 };
 
 export default Router;
