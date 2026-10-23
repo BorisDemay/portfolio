@@ -7,9 +7,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Kalam', 'cursive'],
-        custom: ['Kalam', 'cursive'],
-        default: ['Kalam', 'cursive'],
+        sans: ['Nunito', 'system-ui', 'sans-serif'],
+        hand: ['Kalam', 'cursive'],
       },
     },
   },

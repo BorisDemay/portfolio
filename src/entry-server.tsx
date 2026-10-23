@@ -1,17 +1,20 @@
 import { type RenderToPipeableStreamOptions, renderToPipeableStream } from 'react-dom/server';
 import Router from './Router';
-import DarkModeProvider from './Provider/DarkModeProvider';
+import DarkModeProvider, { readThemeCookie } from './Provider/DarkModeProvider';
 import { TranslationProvider } from './Provider/TranslationProvider';
 import Layout from './components/Layout';
 
 export { getPageMeta, renderHeadHtml } from './meta';
+export { isKnownRoute } from './routes';
+export { readThemeCookie };
 
-export function render(url: string, _ssrManifest?: string, options?: RenderToPipeableStreamOptions) {
+export function render(url: string, _ssrManifest?: string, options?: RenderToPipeableStreamOptions, cookieHeader?: string) {
+  const path = url.startsWith('/') ? url : `/${url}`;
   const stream = renderToPipeableStream(
-    <DarkModeProvider>
-      <TranslationProvider>
+    <DarkModeProvider initialDarkMode={readThemeCookie(cookieHeader)}>
+      <TranslationProvider initialPath={path.split(/[?#]/)[0]}>
         <Layout >
-          <Router url={url} />
+          <Router url={path} />
         </Layout>
       </TranslationProvider>
     </DarkModeProvider>,

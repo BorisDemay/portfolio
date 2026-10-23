@@ -11,10 +11,10 @@ const App: React.FC = () => {
   return (
     <>
       <Hello />
-      <About />
-      <Experiences />
       <Service />
       <Projects />
+      <Experiences />
+      <About />
       <CertificationsAndDiplomas />
     </>
   );

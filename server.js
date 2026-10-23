@@ -9,14 +9,8 @@ const port = process.env.PORT || 5173
 const base = process.env.BASE || '/'
 const siteUrl = process.env.SITE_URL
 const ABORT_DELAY = 10000
-const DEFAULT_LANGUAGE = 'fr'
-const knownRoutes = ['/', '/voucher-api', '/laravel-vue-auth', '/agora']
-
-function normalizePath(url) {
-  const path = url.split('?')[0].split('#')[0]
-  if (!path || path === '') return '/'
-  return path.endsWith('/') && path.length > 1 ? path.slice(0, -1) : path
-}
+// Set NOINDEX=true on preprod so search engines skip it
+const noIndex = process.env.NOINDEX === 'true'
 
 // Cached production assets
 const templateHtml = isProduction
@@ -29,14 +23,36 @@ const ssrManifest = isProduction
 // Create http server
 const app = express()
 
-app.get('/CVBorisDemay.pdf', (req, res) => {
-  const pdfPath = path.resolve(
-    isProduction ? './dist/client/CVBorisDemay.pdf' : './public/CVBorisDemay.pdf'
-  )
-  res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate')
-  res.type('application/pdf')
-  res.sendFile(pdfPath)
+// robots.txt and sitemap.xml are generated so preprod can opt out of indexing
+const pagePaths = ['/', '/agora', '/laravel-vue-auth', '/voucher-api']
+const publicSiteUrl = (siteUrl || 'https://www.borisdemay.com').replace(/\/$/, '')
+
+app.get('/robots.txt', (req, res) => {
+  res.type('text/plain')
+  res.send(noIndex
+    ? 'User-agent: *\nDisallow: /\n'
+    : `User-agent: *\nAllow: /\n\nSitemap: ${publicSiteUrl}/sitemap.xml\n`)
 })
+
+app.get('/sitemap.xml', (req, res) => {
+  const url = (p) => `${publicSiteUrl}${p}`
+  const entries = pagePaths.map((fr) => {
+    const en = fr === '/' ? '/en' : `/en${fr}`
+    const links = [['fr', fr], ['en', en], ['x-default', fr]]
+      .map(([lang, href]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${url(href)}"/>`)
+      .join('\n')
+    return [fr, en].map((loc) => `  <url>\n    <loc>${url(loc)}</loc>\n${links}\n  </url>`).join('\n')
+  }).join('\n')
+  res.type('application/xml')
+  res.send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries}\n</urlset>\n`)
+})
+
+if (noIndex) {
+  app.use((req, res, next) => {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow')
+    next()
+  })
+}
 
 // Add Vite or respective production middlewares
 let vite
@@ -71,7 +87,8 @@ app.use('*', async (req, res) => {
     let render;
     let getPageMeta;
     let renderHeadHtml;
-    const is404 = !knownRoutes.includes(normalizePath(url));
+    let isKnownRoute;
+    let readThemeCookie;
 
     if (!isProduction) {
       // Always read fresh template in development
@@ -81,18 +98,29 @@ app.use('*', async (req, res) => {
       render = serverModule.render;
       getPageMeta = serverModule.getPageMeta;
       renderHeadHtml = serverModule.renderHeadHtml;
+      isKnownRoute = serverModule.isKnownRoute;
+      readThemeCookie = serverModule.readThemeCookie;
     } else {
       template = templateHtml;
       const serverModule = await import('./dist/server/entry-server.js');
       render = serverModule.render;
       getPageMeta = serverModule.getPageMeta;
       renderHeadHtml = serverModule.renderHeadHtml;
+      isKnownRoute = serverModule.isKnownRoute;
+      readThemeCookie = serverModule.readThemeCookie;
     }
 
-    const meta = getPageMeta(url, DEFAULT_LANGUAGE);
+    const is404 = !isKnownRoute(url);
+    const meta = getPageMeta(url);
     const headHtml = renderHeadHtml(meta, siteUrl);
+    const dark = readThemeCookie(req.headers.cookie) === true;
     template = template.replace('<!--app-head-->', headHtml);
-    template = template.replace(/<html lang="[^"]*">/, `<html lang="${meta.lang}">`);
+    template = template.replace(
+      /<html lang="[^"]*">/,
+      `<html lang="${meta.lang}"${dark ? ' class="dark" style="color-scheme: dark"' : ''}>`
+    );
+    // The page depends on the theme cookie, so shared caches must not mix versions
+    res.setHeader('Vary', 'Cookie');
 
     let didError = false;
 
@@ -128,7 +156,7 @@ app.use('*', async (req, res) => {
         didError = true;
         console.error(error);
       }
-    });
+    }, req.headers.cookie);
 
     setTimeout(() => {
       abort();

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
     createBrowserRouter,
     createMemoryRouter,
@@ -15,6 +15,13 @@ import { knownRoutes } from "./routes";
 
 export { knownRoutes };
 
+const pages = [
+    { path: "/", element: <App /> },
+    { path: "/voucher-api", element: <VoucherApp /> },
+    { path: "/laravel-vue-auth", element: <LaravelVueAuth /> },
+    { path: "/agora", element: <Agora /> },
+];
+
 const routes = [
     {
         element: (
@@ -24,22 +31,11 @@ const routes = [
             </>
         ),
         children: [
-            {
-                path: "/",
-                element: <App />,
-            },
-            {
-                path: "/voucher-api",
-                element: <VoucherApp />,
-            },
-            {
-                path: "/laravel-vue-auth",
-                element: <LaravelVueAuth />,
-            },
-            {
-                path: "/agora",
-                element: <Agora />,
-            },
+            // Each page exists at "/path" (French) and "/en/path" (English)
+            ...pages.flatMap(({ path, element }) => [
+                { path, element },
+                { path: path === "/" ? "/en" : `/en${path}`, element },
+            ]),
             {
                 path: "*",
                 element: <NotFound />,
@@ -59,7 +55,8 @@ export function createRouter(url?: string) {
 }
 
 const Router: React.FC<{ url?: string }> = ({ url }) => {
-    const router = createRouter(url);
+    // Create the router once: re-creating it on every render remounts the whole page
+    const [router] = useState(() => createRouter(url));
     return <RouterProvider router={router} />;
 };
 

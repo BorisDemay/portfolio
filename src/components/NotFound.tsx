@@ -6,7 +6,7 @@ import { useTranslation } from "../Provider/TranslationProvider";
 
 const NotFound: React.FC = () => {
     const { darkMode } = useDarkMode();
-    const { t } = useTranslation();
+    const { t, localize } = useTranslation();
 
     const cardClass = `p-8 md:p-12 text-center border-4 border3 ${darkMode
         ? "!bg-[#2c2c2c] text-[#F5F5F5] border-[#F5F5F5]"
@@ -16,7 +16,7 @@ const NotFound: React.FC = () => {
     const buttonClass = `inline-flex items-center justify-center gap-2 px-6 py-3 bg-orange-500 ${darkMode
         ? "text-[#1e1e1e] border-[#F5F5F5]"
         : "text-[#F5F5F5] border-black"
-        } border-4 border1 rounded-md font-bold transition-transform duration-300 hover:scale-105`;
+        } border-4 border1 rounded-md font-bold font-hand transition-transform duration-300 hover:scale-105`;
 
     return (
         <section className="mt-16 md:mt-24 flex flex-col items-center">
@@ -25,16 +25,16 @@ const NotFound: React.FC = () => {
                     {t.notFoundCode}
                 </p>
                 <h1 className="text-3xl md:text-4xl font-bold mt-6">{t.notFoundHeading}</h1>
-                <p className="text-xl mt-4 max-w-md mx-auto leading-relaxed font-light">
+                <p className="text-xl mt-4 max-w-md mx-auto leading-relaxed">
                     {t.notFoundText}
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
-                    <Link to="/" className={buttonClass}>
+                    <Link to={localize("/")} className={buttonClass}>
                         <Home className="w-5 h-5" />
                         {t.notFoundHome}
                     </Link>
-                    <a href="/#projects" className={buttonClass}>
+                    <a href={localize("/#projects")} className={buttonClass}>
                         {t.notFoundProjects}
                         <NavArrowRight className="w-5 h-5" />
                     </a>
