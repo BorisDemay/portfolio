@@ -18,8 +18,8 @@ jobs:
 
       - name: Deploy production
         if: github.ref == 'refs/heads/main'
-        run: docker compose up -d --build portfolio
+        run: docker compose up -d --build --force-recreate portfolio
 
       - name: Deploy pre-production
         if: github.ref == 'refs/heads/dev'
-        run: docker compose up -d --build portfolio-preprod
+        run: docker compose up -d --build --force-recreate portfolio-preprod
