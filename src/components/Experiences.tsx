@@ -35,10 +35,10 @@ const Experiences: React.FC = () => {
                                     <p className="text-xl mt-1 text-orange-500 font-semibold">{experience.company}</p>
                                 )}
                             </div>
-                            <p className="text-lg md:text-xl font-light whitespace-nowrap">{experience.period}</p>
+                            <p className="text-lg md:text-xl whitespace-nowrap">{experience.period}</p>
                         </div>
                         {experience.description && (
-                            <p className="text-lg mt-4 font-light leading-relaxed">{experience.description}</p>
+                            <p className="text-lg mt-4 leading-relaxed">{experience.description}</p>
                         )}
                     </article>
                 ))}

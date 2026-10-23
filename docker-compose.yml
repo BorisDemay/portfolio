@@ -8,6 +8,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: 5173
+      SITE_URL: https://www.borisdemay.com
 
   portfolio-preprod:
     build: .
@@ -18,6 +19,9 @@ services:
     environment:
       NODE_ENV: production
       PORT: 5173
+      SITE_URL: https://preprod.borisdemay.com
+      # Keep preprod out of search engines
+      NOINDEX: "true"
 
 networks:
   default:

@@ -1,7 +1,7 @@
 {
     "en": {
         "about": "About Me",
-        "services": "Services",
+        "services": "Expertise",
         "projects": "Projects",
         "contact": "Contact",
         "downloadCV": "View resume",
@@ -9,10 +9,11 @@
         "contactMe": "Contact Me",
         "intro": "Hi, I am",
         "name": "Boris Demay",
-        "title": "Web Developer",
-        "description": "I build modern and user-centric web applications. Clean code, intuitive designs, and seamless, accessible experiences are my top priorities.",
+        "title": "Full-Stack Developer",
+        "stack": "Laravel · TypeScript · React · Vue.js",
+        "description": "I design and build web applications, business tools and APIs, with a strong focus on architecture, performance and maintainability.",
         "aboutMeHeader": "About Me",
-        "aboutMeText": "Passionate about building responsive, fast, and accessible web applications, I constantly push the boundaries of web design and development.",
+        "aboutMeText": "As a full-stack developer, I design and build web applications and business tools with Laravel, TypeScript, React and Vue.js. At the University of Artois, I work on Agora, the university's public procurement platform: approval workflows, CAS, LDAP and SIFAC integrations, and automated testing with Pest and Playwright. Before that, I spent two years as a work-study developer at UBNI, followed by a year of freelancing.",
         "skills": {
             "SQL": "Language learned in the first year of my BTS program and used regularly since, mainly with PostgreSQL.",
             "CSharp": "Language studied in the first year of BTS, particularly for object-oriented programming. I haven't had the chance to use it since.",
@@ -26,68 +27,81 @@
             "TypeScript": "Language introduced during work-study, which I increasingly use in personal and professional projects, especially in my second year of work-study.",
             "VueJs": "I quickly acquired a certain ease with this framework that I used for a personal e-commerce project."
         },
-        "ClickBar": "Click on the bar to see more details",
-        "wip": "Work in progress : AdonisJS.",
+        "ClickBar": "Click on a skill to see more details",
         "experiencesHeader": "Experience",
         "experiences": [
+            {
+                "role": "Full-Stack Developer",
+                "company": "University of Artois",
+                "period": "November 2025 — Present",
+                "description": "Full-stack development on Agora, the university public procurement platform."
+            },
+            {
+                "role": "Freelance Full-Stack Developer",
+                "period": "November 2024 — November 2025",
+                "description": "Design and development of an e-commerce platform with Laravel and Vue.js: secure authentication, product management, shopping cart and Stripe payments."
+            },
             {
                 "role": "Web Developer (work-study)",
                 "company": "UBNI",
                 "period": "October 2022 — November 2024",
-                "description": "Development of the company website and web projects in a work-study setting."
-            },
-            {
-                "role": "Freelance",
-                "period": "November 2024 — November 2025"
-            },
-            {
-                "role": "Web Developer",
-                "company": "University of Artois",
-                "period": "November 2025 — Present",
-                "description": "Full-stack development on Agora, the university public procurement platform."
+                "description": "Development of the company website with Next.js from existing mockups, and contribution to the company's web projects."
             }
         ],
-        "servicesHeader": "Services",
-        "service1": "Web Development",
-        "service1Text": "I create responsive and user-friendly web applications using modern technologies.",
-        "service2": "Web Design",
-        "service2Text": "I design intuitive and visually appealing user interfaces for web applications.",
-        "service3": "SEO Optimization",
-        "service3Text": "I optimize web applications for search engines to improve their visibility and ranking.",
+        "servicesHeader": "Expertise",
+        "service1": "Backend & API",
+        "service1Text": "Laravel, PHP, application architecture, REST APIs, Node.js.",
+        "service2": "Frontend",
+        "service2Text": "TypeScript, React, Vue.js, Tailwind CSS.",
+        "service3": "Architecture & quality",
+        "service3Text": "Docker, databases, automated testing, external service integrations, CI/CD.",
         "projectsHeader": "My Projects",
-        "project1": {
-            "title": "A leader in the automotive market",
-            "description": "I carried out an advertising campaign for a major name in the automotive sector on the occasion of the 2024 Paris Motor Show. This project, carried out in compliance with confidentiality requirements, cannot be shown here."
-        },
         "project2": {
-            "title": "The website of the company where I worked as a work-study student",
-            "description": "I developed the UBNI website, a company where I worked for over 2 years as an intern and apprentice. I didn’t handle the designs, only the development.",
+            "title": "UBNI company website (Next.js)",
+            "description": "Development of the UBNI website from existing mockups, at the company where I spent over 2 years as an intern and then as a work-study student.",
             "link": "https://www.ubni.fr",
             "button": "View site",
-            "newTab": true
+            "newTab": true,
+            "tags": [
+                "Next.js",
+                "React"
+            ]
         },
         "project3": {
             "title": "Advanced Discount Voucher API for PrestaShop",
             "description": "I developed an API to generate custom discount vouchers in PrestaShop, providing a more complex and flexible discount management system than PrestaShop’s native options.",
             "link": "/voucher-api",
-            "button": "View project details"
-        },
-        "project4": {
-            "title": "Data Management and Merging",
-            "description": "I worked on several scripts where I had to modulate data, merge XLSX/CSV files, and automate data processing processes. This included data extraction, transformation, and loading (ETL) for various projects."
+            "button": "View project details",
+            "tags": [
+                "PHP",
+                "PrestaShop"
+            ]
         },
         "project5": {
-            "title": "Laravel Vue Authentication System",
+            "title": "Laravel / Vue.js E-commerce Platform",
             "description": "A full-stack e-commerce application built with Laravel 11 and Vue.js 3, featuring secure authentication, product management, shopping cart functionality, and Stripe payment integration.",
             "link": "/laravel-vue-auth",
-            "button": "View project details"
+            "button": "View project details",
+            "tags": [
+                "Laravel",
+                "Vue.js",
+                "TypeScript",
+                "Stripe"
+            ]
         },
         "project6": {
             "title": "Agora — University Public Procurement Platform",
-            "description": "Laravel web application for the University of Artois centralizing public procurement consultation, multi-criteria search (products, suppliers, NACRE codes), a shopping cart, and a complete purchase procedure workflow (request → bid analysis → decision) with electronic signature, administrative review, and bulk Excel imports. Stack: PHP 8.3, Laravel 11, TypeScript, Tailwind, MariaDB, Docker, CAS, iXParapheur, SIFAC.",
+            "description": "Business application for the University of Artois: public contract consultation, purchasing management and digital procedures with electronic signature.",
             "link": "/agora",
             "button": "View project details",
-            "newTab": false
+            "newTab": false,
+            "tags": [
+                "Laravel",
+                "TypeScript",
+                "Tailwind CSS",
+                "MariaDB",
+                "Docker"
+            ]
         },
         "certificationsDiplomasHeader": "Certifications & Degrees",
         "certificationsHeader": "Certifications",
@@ -103,9 +117,20 @@
             }
         ],
         "diplomas": [
-            "BTS SIO (IT Services for Organizations) - Béthune",
-            "Bachelor's in Collaborative Computing and Development (DIOC) - DUT Lens",
-            "Master's in Web Development - ECV Lille"
+            {
+                "name": "Master's degree in web development",
+                "school": "ECV Lille"
+            },
+            {
+                "name": "Professional bachelor's degree DIOC",
+                "school": "IUT de Lens — University of Artois",
+                "detail": "Software development and collaborative tools (Développement Informatique et Outils Collaboratifs). One-year Bac+3 programme: object-oriented programming, PHP and JavaScript frameworks, software testing, collaborative tools and project management."
+            },
+            {
+                "name": "BTS SIO",
+                "school": "Béthune",
+                "detail": "Two-year degree in IT services for organisations (Services Informatiques aux Organisations)."
+            }
         ],
         "voucherAppTitle": "Voucher Management System",
         "voucherAppIntro": "A flexible and efficient tool for managing discount vouchers, designed to overcome the limitations of PrestaShop's native voucher system.",
@@ -139,7 +164,7 @@
         "notFoundProjects": "View my projects",
         "notFoundHint": "If you typed the address manually, check the spelling and try again.",
         "rightsReserved": "All rights reserved",
-        "laravelVueAuthTitle": "Laravel Vue Authentication System",
+        "laravelVueAuthTitle": "Laravel / Vue.js E-commerce Platform",
         "laravelVueAuthIntro": "A modern e-commerce platform built with Laravel and Vue.js, featuring secure authentication, product management, and integrated payment processing.",
         "laravelVueAuthTechStackHeader": "Technology Stack",
         "laravelVueAuthTechStackText": "This project leverages modern web technologies to create a robust and scalable application:",
@@ -171,156 +196,97 @@
         "seeLaravelVueAuth": "See the project",
         "laravelVueAuthLink": "https://github.com/BorisDemay/Laravel-Vue-auth",
         "agoraTitle": "Agora",
-        "agoraSubtitle": "University public procurement management and consultation platform",
-        "agoraIntro": "Agora is a business web application developed for the University of Artois to modernize public procurement and purchasing management. It replaces and centralizes processes previously fragmented across Excel files, internal tools, and manual exchanges between departments.",
-        "agoraContextHeader": "Context and challenges",
-        "agoraContextText": "The application addresses a dual need within the university ecosystem (CAS SSO authentication, SIFAC accounting integration, iXParapheur electronic signature, LDAP directory for referent search):",
-        "agoraContextNeeds": [
-            "Users (university staff): easily consult active contracts, identify the right supplier or product, understand applicable purchasing procedures, and prepare orders.",
-            "Administration (purchasing, procurement, IT departments): maintain a reliable repository of contracts, suppliers, products and NACRE codes, manage award procedures, and automate notifications and data imports."
-        ],
-        "agoraOverviewHeader": "Overview",
-        "agoraOverviewText": "Agora consists of two main spaces. The homepage guides users toward two paths: explore contracts (cross-cutting search) and manage procedures (sheet workflow). It also displays upcoming consultation schedules, contract-related news, and event subscriptions.",
-        "agoraSpacesTableHeaders": ["Space", "Role", "Features"],
-        "agoraSpacesTableRows": [
-            { "col1": "Frontend", "col2": "All CAS-authenticated staff", "col3": "Consultation, search, cart, procedures" },
-            { "col1": "Administration", "col2": "Authorized staff (UID whitelist)", "col3": "Repository management, imports, sheet review" }
-        ],
-        "agoraConsultationHeader": "Features — Consultation and search",
-        "agoraReferentialHeader": "Contract repository",
-        "agoraReferentialText": "The core business relies on a rich relational model:",
-        "agoraReferentialList": [
-            "Suppliers and their contracts",
-            "Unit price schedules (BPU) and product catalogs",
-            "NACRE codes — internal purchasing activity nomenclature with procedure rules, costs, and SIFAC imputation types (STK, VBR, IEC, maintenance, rental, etc.)",
-            "Served sites (geographic zones: campus, faculties, IUT…)",
-            "CPV codes and advertising descriptors for regulatory compliance",
-            "Complete contract metadata: contractual and SIFAC references, start/end/renewal dates, amounts, delivery times, discount rates, responsible department, social and environmental considerations, purchasing levers, etc."
-        ],
-        "agoraSearchHeader": "Multi-criteria search engine",
-        "agoraSearchText": "Four independent yet coherent search axes:",
-        "agoraSearchList": [
-            "Products — by reference, label, associated contract",
-            "Suppliers — with filters and term highlighting",
-            "NACRE codes — hierarchical navigation in the code tree",
-            "Contracts — detailed consultation with attached documents and comments",
-            "NACRE correspondence module to link codes and guide users to the right procedure"
-        ],
-        "agoraCartHeader": "Shopping cart",
-        "agoraCartList": [
-            "Multi-contract cart with add/remove via REST API",
-            "Automatic HT and VAT total calculation",
-            "Session persistence and sync on logout",
-            "CSV export to facilitate downstream order placement"
-        ],
-        "agoraPilotsHeader": "My contracts (pilots)",
-        "agoraPilotsText": "Contract pilots have a dedicated space to consult and download documents for the contracts they manage, with automated monthly email delivery.",
-        "agoraTechnicalAgreementsHeader": "Technical agreements",
-        "agoraTechnicalAgreementsText": "For certain contracts, a technical agreement workflow sends email requests to external recipients, with responses via signed link (without CAS authentication).",
-        "agoraWorkflowHeader": "Features — Procedure workflow (sheets)",
-        "agoraWorkflowIntro": "The most advanced Agora module. It digitizes the complete lifecycle of a public procurement procedure, from preparation to decision.",
-        "agoraSheet1Header": "1. Purchase request sheet (preparation)",
-        "agoraSheet1Text": "Guided multi-step form to frame a purchase need — from initial identification through to selection criteria. Draft saving, progressive validation, and automatic consultation code on submission.",
-        "agoraSheet2Header": "2. Bid analysis sheet",
-        "agoraSheet2Text": "Structured form for analysing received bids: candidacies, financial and technical aspects, criteria-based scoring, then electronic signature workflow.",
-        "agoraSheet3Header": "3. Decision sheet (award selection)",
-        "agoraSheet3Text": "Formalises the award decision by building on previous sheets, with criteria weighting and electronic signature to close the procedure.",
-        "agoraLifecycleHeader": "Lifecycle and statuses",
-        "agoraLifecycleText": "Each sheet follows a controlled cycle from draft to validation, possible correction, signature, and finalisation. Status changes trigger notifications to the people involved.",
-        "agoraReviewHeader": "Administrative review",
-        "agoraReviewText": "Dedicated space to review sheets in progress, approve or request corrections, and track the history of exchanges.",
-        "agoraAdminHeader": "Features — Administration",
-        "agoraAdminIntro": "The /administration space is reserved for STAFF whose CAS UID appears on the authorized users list.",
-        "agoraAdminReferentialHeader": "Repository management",
-        "agoraAdminReferentialList": [
-            "Full CRUD on NACRE codes (Excel import, display order, custom procedure files)",
-            "Award procedures (thresholds, types)",
-            "Suppliers, contracts, products",
-            "Served sites",
-            "Authorized users"
-        ],
-        "agoraImportsHeader": "Bulk Excel imports",
-        "agoraImportsTableHeaders": ["Import", "Content"],
-        "agoraImportsTableRows": [
-            { "col1": "Full contract", "col2": "Supplier + BPU + contract + zones + products in one transaction" },
-            { "col1": "Schedule", "col2": "Upcoming consultation calendar" },
-            { "col1": "CPV codes", "col2": "European nomenclature" },
-            { "col1": "Advertising descriptors", "col2": "Regulatory repository" },
-            { "col1": "NACRE examples", "col2": "Educational use cases for scoring" }
-        ],
-        "agoraImportsNote": "Full contract import displays a real-time progress bar and runs in a database transaction (rollback on error).",
-        "agoraNotificationsHeader": "Notifications and news",
-        "agoraNotificationsList": [
-            "Create/edit publications (contract news)",
-            "Import and manage consultation schedule",
-            "Send notifications to interested users (voluntary subscription), with preview and message customization",
-            "Daily report of comments left on contracts"
-        ],
-        "agoraHistoryHeader": "History and monitoring",
-        "agoraHistoryList": [
-            "Product price history (tariff evolution tracking)",
-            "Global cross-cutting search in admin",
-            "Contract pilot management and automated monthly sending"
-        ],
-        "agoraSchedulerHeader": "Automations and scheduled tasks",
-        "agoraSchedulerText": "A dedicated Docker container runs scheduled jobs for repository sync, accounting imports, file cleanup, email reports and contract alerts, and monthly exports to pilots.",
-        "agoraTechStackHeader": "Technical stack",
-        "agoraBackendHeader": "Backend",
-        "agoraBackendList": [
-            "PHP 8.3 / Laravel 11",
-            "MariaDB (~78 migrations)",
-            "Laravel Sanctum for API",
-            "PhpSpreadsheet for Excel imports/exports",
-            "subfission/cas for university SSO authentication",
-            "Doctrine DBAL for schema evolution"
-        ],
-        "agoraFrontendHeader": "Frontend",
-        "agoraFrontendList": [
-            "Blade (server templates) + modular TypeScript (~50 TS files)",
-            "Tailwind CSS 3 (University of Artois brand colors)",
-            "Vite 5 for bundling",
-            "View-scoped architecture: each page loads its own TS bundle",
-            "Reusable components: cart manager, search filters, form steppers, financial score calculator, LDAP referent management"
-        ],
-        "agoraQualityHeader": "Quality and tests",
-        "agoraQualityList": [
-            "Pest 4 (PHP) — ~45 Feature + Unit tests",
-            "Pest Browser (Playwright) — end-to-end tests (homepage, search, cart, sheet steppers, admin)",
-            "Laravel Pint for PHP formatting",
-            "Coverage of critical workflows: status transitions, imports, parapheur, cart, notifications"
-        ],
-        "agoraInfraHeader": "Infrastructure",
-        "agoraInfraList": [
-            "Multi-container Docker: application, MariaDB, scheduler",
-            "Traefik reverse proxy with TLS",
-            "Separate environments (test, production) via dedicated .env files"
-        ],
-        "agoraArchitectureHeader": "Software architecture",
-        "agoraArchitectureText": "Classic Laravel architecture enriched with: Controllers → Form Requests → Services → Models → Database, with Blade Views + TypeScript (per page).",
-        "agoraArchitectureList": [
-            "~50 decoupled business services: Excel imports by processor (SRP), score calculation, status transitions, Parapheur integration, SIFAC sync, cart persistence",
-            "PHP 8 Enums for statuses, responsible departments, procedure types",
-            "Model observers for automatic history tracking",
-            "Middleware cascade: CAS → Staff + authorized UID for admin",
-            "Light REST API for cart, admin BPU products, and procedure matching",
-            "Signed webhooks for iXParapheur (electronic signature tracking)",
-            "Dynamic validation generated from DB schema (ValidationRuleGeneratorService)"
-        ],
-        "agoraIntegrationsHeader": "Third-party integrations",
-        "agoraIntegrationsTableHeaders": ["System", "Usage"],
-        "agoraIntegrationsTableRows": [
-            { "col1": "CAS (SSO)", "col2": "Single sign-on for all university staff" },
-            { "col1": "LDAP", "col2": "Referent search by name/first name/UID in sheets" },
-            { "col1": "SIFAC / SACHA", "col2": "Daily import of budget cost centers" },
-            { "col1": "iXParapheur", "col2": "Electronic signature workflow for analysis and decision sheets" },
-            { "col1": "Email (SMTP)", "col2": "8 templates: sheet status, schedule, news, technical agreements, contract alerts, reports" }
+        "agoraSubtitle": "Public procurement management platform — University of Artois",
+        "agoraIntro": [
+            "Agora is a business web application that centralizes public contract consultation, purchasing management and the digitization of the university's administrative procedures.",
+            "It replaces several processes that were previously spread across Excel files, internal tools and manual exchanges."
         ],
         "agoraRoleHeader": "My role",
-        "agoraRoleText": "Co-developer on the project within the University of Artois IT department, taking over after an initial year of development. Contributed to functional design, full-stack development (Laravel backend, TypeScript/Tailwind frontend), procedure workflows, CAS/Parapheur/SIFAC integrations, Excel imports, and Pest + Playwright test suite setup."
+        "agoraRoleTitle": "Full-stack developer — Technical design and evolution",
+        "agoraRoleText": "I joined the project after its first year of development, with the mission of evolving a complex business application integrated into the university's information system.",
+        "agoraRoleListIntro": "My main responsibilities:",
+        "agoraRoleList": [
+            "Full-stack development with Laravel, TypeScript and Tailwind CSS.",
+            "Design and evolution of the architecture and business services.",
+            "Development of approval workflows and multi-step forms.",
+            "Integration of institutional systems (CAS, LDAP, SIFAC, iXParapheur).",
+            "Setting up automated tests with Pest and Playwright."
+        ],
+        "agoraFeaturesHeader": "Key features",
+        "agoraFeaturesList": [
+            {
+                "label": "Search and consultation",
+                "text": "public contracts, suppliers, product catalogs and purchasing nomenclatures."
+            },
+            {
+                "label": "Purchasing management",
+                "text": "multi-contract cart, financial calculations and exports."
+            },
+            {
+                "label": "Digital procedures",
+                "text": "purchase requests, bid analysis, award decisions and electronic signature."
+            },
+            {
+                "label": "Administration",
+                "text": "reference data management, Excel imports, procedure tracking and automated notifications."
+            }
+        ],
+        "agoraChallengesHeader": "Technical challenges",
+        "agoraChallengesList": [
+            {
+                "label": "Complex workflows",
+                "text": "managing states, permissions and approvals within administrative procedures."
+            },
+            {
+                "label": "Interoperability",
+                "text": "communication with several external services via APIs, SSO authentication and webhooks."
+            },
+            {
+                "label": "Data integrity",
+                "text": "transactional Excel imports, error handling and reference data synchronization."
+            },
+            {
+                "label": "Maintainability",
+                "text": "service-oriented Laravel architecture and reusable TypeScript components."
+            }
+        ],
+        "agoraTechStackHeader": "Tech stack",
+        "agoraTechStackList": [
+            {
+                "label": "Backend",
+                "text": "PHP 8.3, Laravel 11, MariaDB"
+            },
+            {
+                "label": "Frontend",
+                "text": "TypeScript, Blade, Tailwind CSS, Vite"
+            },
+            {
+                "label": "Infrastructure",
+                "text": "Docker, Traefik"
+            },
+            {
+                "label": "Quality",
+                "text": "Pest, Playwright, Laravel Pint"
+            },
+            {
+                "label": "Integrations",
+                "text": "CAS, LDAP, SIFAC, iXParapheur"
+            }
+        ],
+        "mainSkillsHeader": "Core technologies",
+        "secondarySkillsHeader": "Other skills",
+        "otherWorksHeader": "Other work",
+        "otherWorks": [
+            "Advertising campaign for a major automotive brand for the 2024 Paris Motor Show (confidential project).",
+            "Scripts to transform, merge and automate data processing (ETL, XLSX/CSV files)."
+        ],
+        "profileAlt": "Illustrated portrait of Boris Demay",
+        "switchLanguage": "Lire cette page en français",
+        "toggleTheme": "Toggle theme"
     },
     "fr": {
         "about": "À propos",
-        "services": "Services",
+        "services": "Expertises",
         "projects": "Projets",
         "contact": "Contact",
         "downloadCV": "Voir le CV",
@@ -328,10 +294,11 @@
         "contactMe": "Contactez-moi",
         "intro": "Bonjour, je suis",
         "name": "Boris Demay",
-        "title": "Développeur Web",
-        "description": "Je crée des applications web modernes et centrées sur l'utilisateur. Un code propre, des designs intuitifs et des expériences fluides et accessibles sont ma priorité.",
+        "title": "Développeur Full-Stack",
+        "stack": "Laravel · TypeScript · React · Vue.js",
+        "description": "Je conçois et développe des applications web, des outils métier et des API, avec une attention particulière portée à l'architecture, aux performances et à la maintenabilité.",
         "aboutMeHeader": "À propos de moi",
-        "aboutMeText": "Passionné par la création d'applications web réactives, rapides et accessibles, je repousse constamment les limites du design et du développement web.",
+        "aboutMeText": "Développeur full-stack, je conçois des applications web et des outils métier avec Laravel, TypeScript, React et Vue.js. À l'Université d'Artois, je fais évoluer Agora, la plateforme de marchés publics de l'université : workflows de validation, intégrations CAS, LDAP et SIFAC, tests automatisés avec Pest et Playwright. Auparavant, deux ans d'alternance chez UBNI puis une année en freelance.",
         "skills": {
             "SQL": "Langage appris en première année de BTS et utilisé régulièrement depuis, principalement avec PostgreSQL.",
             "CSharp": "Langage étudié en première année de BTS, notamment pour la programmation orientée objet. Je n'ai pas eu l'occasion de le réutiliser depuis.",
@@ -345,68 +312,81 @@
             "TypeScript": "Langage introduit en alternance, que j'utilise de plus en plus dans mes projets personnels et professionnels, surtout en deuxième année d'alternance.",
             "VueJs": "J'ai rapidement acquis une certaine aisance avec ce framework que j'ai utilisé pour un projet personnel de site e-commerce."
         },
-        "ClickBar": "Cliquez sur la barre pour voir plus de détails",
-        "wip": "En cours : AdonisJS.",
+        "ClickBar": "Cliquez sur une compétence pour voir plus de détails",
         "experiencesHeader": "Expériences",
         "experiences": [
+            {
+                "role": "Développeur Full-Stack",
+                "company": "Université d'Artois",
+                "period": "Novembre 2025 — Aujourd'hui",
+                "description": "Développement full-stack sur Agora, la plateforme de marchés publics de l'université."
+            },
+            {
+                "role": "Développeur Full-Stack freelance",
+                "period": "Novembre 2024 — Novembre 2025",
+                "description": "Conception et développement d'une plateforme e-commerce avec Laravel et Vue.js : authentification sécurisée, gestion des produits, panier et paiement Stripe."
+            },
             {
                 "role": "Développeur web (alternance)",
                 "company": "UBNI",
                 "period": "Octobre 2022 — Novembre 2024",
-                "description": "Développement du site de l'entreprise et de projets web en alternance."
-            },
-            {
-                "role": "Freelance",
-                "period": "Novembre 2024 — Novembre 2025"
-            },
-            {
-                "role": "Développeur Web",
-                "company": "Université d'Artois",
-                "period": "Novembre 2025 — Aujourd'hui",
-                "description": "Développement full-stack sur Agora, la plateforme de marchés publics de l'université."
+                "description": "Développement du site vitrine de l'entreprise avec Next.js, à partir de maquettes existantes, et participation aux projets web de l'entreprise."
             }
         ],
-        "servicesHeader": "Services",
-        "service1": "Développement Web",
-        "service1Text": "Je crée des applications web réactives et conviviales en utilisant des technologies modernes.",
-        "service2": "Design Web",
-        "service2Text": "Je conçois des interfaces utilisateur intuitives et visuellement attrayantes pour les applications web.",
-        "service3": "Optimisation SEO",
-        "service3Text": "J'optimise les applications web pour les moteurs de recherche afin d'améliorer leur visibilité et leur classement.",
+        "servicesHeader": "Expertises",
+        "service1": "Backend & API",
+        "service1Text": "Laravel, PHP, architecture applicative, API REST, Node.js.",
+        "service2": "Frontend",
+        "service2Text": "TypeScript, React, Vue.js, Tailwind CSS.",
+        "service3": "Architecture & qualité",
+        "service3Text": "Docker, bases de données, tests automatisés, intégrations de services externes, CI/CD.",
         "projectsHeader": "Mes projets",
-        "project1": {
-            "title": "Un leader du marché de l'automobile",
-            "description": "J'ai réalisé une campagne de publicité pour un grand nom du secteur automobile à l'occasion du Mondial de l'Auto 2024. Ce projet, réalisé dans le respect des exigences de confidentialité, ne peut pas être montré ici."
-        },
         "project2": {
-            "title": "Le site de l'entreprise dans laquelle j'ai travaillé en alternance",
-            "description": "J'ai réalisé le site d'UBNI, société dans laquelle j'ai travaillé pendant plus de 2 ans en stage et en alternance. Je ne suis pas l'auteur des designs, juste du développement.",
+            "title": "Site vitrine UBNI (Next.js)",
+            "description": "Développement du site d'UBNI à partir de maquettes existantes, au sein de l'entreprise où j'ai travaillé plus de 2 ans en stage puis en alternance.",
             "link": "https://www.ubni.fr",
             "button": "Voir le site",
-            "newTab": true
+            "newTab": true,
+            "tags": [
+                "Next.js",
+                "React"
+            ]
         },
         "project3": {
             "title": "API avancée de bons de réduction pour PrestaShop",
             "description": "J'ai développé une API pour générer des bons de réduction personnalisés dans PrestaShop, offrant ainsi une gestion des réductions plus complexe et flexible que les options natives de PrestaShop.",
             "link": "/voucher-api",
-            "button": "Voir les détails du projet"
-        },
-        "project4": {
-            "title": "Gestion et Fusion de Données",
-            "description": "J'ai travaillé sur plusieurs scripts où je devais moduler les données, merger des fichiers XLSX/CSV, et automatiser les processus de traitement des données. Cela incluait l'extraction, la transformation et le chargement (ETL) des données pour divers projets."
+            "button": "Voir les détails du projet",
+            "tags": [
+                "PHP",
+                "PrestaShop"
+            ]
         },
         "project5": {
-            "title": "Système d'Authentification Laravel Vue",
+            "title": "Plateforme e-commerce Laravel / Vue.js",
             "description": "Une application e-commerce moderne construite avec Laravel et Vue.js, avec une authentification sécurisée, une gestion des produits et une intégration de Stripe pour le traitement des paiements.",
             "link": "/laravel-vue-auth",
-            "button": "Voir les détails du projet"
+            "button": "Voir les détails du projet",
+            "tags": [
+                "Laravel",
+                "Vue.js",
+                "TypeScript",
+                "Stripe"
+            ]
         },
         "project6": {
             "title": "Agora — Marchés publics universitaires",
-            "description": "Application web Laravel pour l'Université d'Artois centralisant la consultation de marchés publics, la recherche multi-critères (produits, fournisseurs, codes NACRE), un panier de commande, et un workflow complet de procédures d'achat (demande → analyse d'offres → décision) avec signature électronique, revue administrative et imports Excel massifs. Stack : PHP 8.3, Laravel 11, TypeScript, Tailwind, MariaDB, Docker, CAS, iXParapheur, SIFAC.",
+            "description": "Application métier de l'Université d'Artois : consultation des marchés publics, gestion des achats et procédures dématérialisées avec signature électronique.",
             "link": "/agora",
             "button": "Voir les détails du projet",
-            "newTab": false
+            "newTab": false,
+            "tags": [
+                "Laravel",
+                "TypeScript",
+                "Tailwind CSS",
+                "MariaDB",
+                "Docker"
+            ]
         },
         "certificationsDiplomasHeader": "Certifications & Diplômes",
         "certificationsHeader": "Certifications",
@@ -422,9 +402,20 @@
             }
         ],
         "diplomas": [
-            "BTS SIO (Béthune)",
-            "Licence DIOC (DUT Lens)",
-            "Master dev web (ECV Lille)"
+            {
+                "name": "Master développement web",
+                "school": "ECV Lille"
+            },
+            {
+                "name": "Licence professionnelle DIOC",
+                "school": "IUT de Lens — Université d'Artois",
+                "detail": "Développement Informatique et Outils Collaboratifs, mention « Métiers de l'informatique : conception, développement et tests de logiciels ». Bac+3 en un an : programmation orientée objet, frameworks PHP et JavaScript, tests logiciels, outils collaboratifs et gestion de projet."
+            },
+            {
+                "name": "BTS SIO",
+                "school": "Béthune",
+                "detail": "Services Informatiques aux Organisations."
+            }
         ],
         "voucherAppTitle": "Système de Gestion de Bons de Réduction",
         "voucherAppIntro": "Un outil flexible et efficace pour gérer les bons de réduction, conçu pour dépasser les limitations du système de bons natif de PrestaShop.",
@@ -458,7 +449,7 @@
         "notFoundProjects": "Voir mes projets",
         "notFoundHint": "Si vous avez saisi l'adresse manuellement, vérifiez l'orthographe et réessayez.",
         "rightsReserved": "Tous droits réservés",
-        "laravelVueAuthTitle": "Système d'Authentification Laravel Vue",
+        "laravelVueAuthTitle": "Plateforme e-commerce Laravel / Vue.js",
         "laravelVueAuthIntro": "Une plateforme e-commerce moderne construite avec Laravel et Vue.js, offrant une authentification sécurisée, une gestion des produits et un traitement intégré des paiements.",
         "laravelVueAuthTechStackHeader": "Stack Technologique",
         "laravelVueAuthTechStackText": "Ce projet utilise des technologies web modernes pour créer une application robuste et évolutive :",
@@ -490,151 +481,92 @@
         "seeLaravelVueAuth": "Voir le projet",
         "laravelVueAuthLink": "https://github.com/BorisDemay/Laravel-Vue-auth",
         "agoraTitle": "Agora",
-        "agoraSubtitle": "Plateforme de gestion et de consultation des marchés publics universitaires",
-        "agoraIntro": "Agora est une application web métier développée pour l'Université d'Artois, dans le cadre de la modernisation de la gestion des marchés publics et des achats au sein de l'établissement. Elle remplace et centralise des processus auparavant fragmentés entre fichiers Excel, outils internes et échanges manuels entre services.",
-        "agoraContextHeader": "Contexte et enjeux",
-        "agoraContextText": "L'application répond à un double besoin, au sein de l'écosystème SI de l'université (authentification CAS, intégration comptable SIFAC, signature électronique via iXParapheur, annuaire LDAP) :",
-        "agoraContextNeeds": [
-            "Côté utilisateurs (personnels universitaires) : consulter facilement les marchés en vigueur, identifier le bon fournisseur ou le bon produit, comprendre les procédures d'achat applicables, et préparer ses commandes.",
-            "Côté admin (service marché achat) : maintenir un référentiel fiable de marchés, fournisseurs, produits et codes NACRE, piloter les procédures de passation, et automatiser une partie des notifications et imports de données."
-        ],
-        "agoraOverviewHeader": "Vue d'ensemble",
-        "agoraOverviewText": "Agora se compose de deux espaces principaux. La page d'accueil oriente l'utilisateur vers deux parcours : explorer les marchés (recherche transversale) et gérer les procédures (workflow de fiches). Elle affiche aussi le planning des consultations à venir, les actualités liées aux marchés, et permet de s'abonner aux événements.",
-        "agoraSpacesTableHeaders": ["Espace", "Rôle", "Fonctionnalités"],
-        "agoraSpacesTableRows": [
-            { "col1": "Frontend", "col2": "Tout personnel authentifié CAS", "col3": "Consultation, recherche, panier, procédures" },
-            { "col1": "Administration", "col2": "Personnel autorisé (liste blanche UID)", "col3": "Gestion du référentiel, imports, revue des fiches" }
-        ],
-        "agoraConsultationHeader": "Fonctionnalités — Consultation et recherche",
-        "agoraReferentialHeader": "Référentiel marchés",
-        "agoraReferentialText": "Le cœur métier repose sur un modèle relationnel riche :",
-        "agoraReferentialList": [
-            "Fournisseurs et leurs marchés (contrats)",
-            "BPU (Bordereau de Prix Unitaires) et catalogues produits",
-            "Codes NACRE — nomenclature interne d'activités d'achat, avec règles de procédure, coûts, types d'imputation SIFAC (STK, VBR, IEC, maintenance, location, etc.)",
-            "Sites desservis (zones géographiques : campus, UFR, IUT…)",
-            "Codes CPV et descripteurs de publicité pour la conformité réglementaire",
-            "Métadonnées complètes par marché : références contractuelles et SIFAC, dates, montants, délais, remises, service responsable, considérations sociales et environnementales, leviers d'achat, etc."
-        ],
-        "agoraSearchHeader": "Moteur de recherche multi-critères",
-        "agoraSearchText": "Quatre axes de recherche indépendants mais cohérents :",
-        "agoraSearchList": [
-            "Produits — par référence, libellé, marché associé",
-            "Fournisseurs — avec filtres et mise en évidence des termes",
-            "Codes NACRE — navigation hiérarchique dans l'arborescence des codes",
-            "Marchés — consultation détaillée avec documents joints et commentaires",
-            "Module de correspondances NACRE pour relier les codes et guider l'utilisateur vers la bonne procédure"
-        ],
-        "agoraCartHeader": "Panier de commande",
-        "agoraCartList": [
-            "Panier multi-marchés avec ajout/suppression via API REST",
-            "Calcul automatique des totaux HT et TVA",
-            "Persistance en session et synchronisation à la déconnexion",
-            "Export CSV pour faciliter la passation de commande en aval"
-        ],
-        "agoraPilotsHeader": "Mes marchés (pilotes)",
-        "agoraPilotsText": "Les pilotes de marché disposent d'un espace dédié pour consulter et télécharger les documents des marchés qu'ils pilotent, avec envoi mensuel automatisé par e-mail.",
-        "agoraTechnicalAgreementsHeader": "Accords techniques",
-        "agoraTechnicalAgreementsText": "Pour certains marchés, un workflow d'accord technique permet d'envoyer des demandes par e-mail à des destinataires externes, avec réponse via lien signé.",
-        "agoraWorkflowHeader": "Fonctionnalités — Workflow des procédures (fiches)",
-        "agoraWorkflowIntro": "Module le plus avancé d'Agora. Il digitalise le cycle de vie complet d'une procédure de marché public, de la préparation à la décision.",
-        "agoraSheet1Header": "1. Fiche de demande d'achat (préparation)",
-        "agoraSheet1Text": "Formulaire guidé en plusieurs étapes pour cadrer un besoin d'achat, de l'identification du besoin aux critères de sélection. Sauvegarde en brouillon, validation progressive et génération automatique du code de consultation à la soumission.",
-        "agoraSheet2Header": "2. Fiche d'analyse d'offres",
-        "agoraSheet2Text": "Formulaire structuré pour analyser les offres reçues : candidatures, aspects financiers et techniques, notation critériée, puis circuit de signature électronique.",
-        "agoraSheet3Header": "3. Fiche de décision (choix du titulaire)",
-        "agoraSheet3Text": "Formalise la décision d'attribution en s'appuyant sur les fiches précédentes, avec pondération des critères et clôture via signature électronique.",
-        "agoraLifecycleHeader": "Cycle de vie et statuts",
-        "agoraLifecycleText": "Chaque fiche suit un cycle contrôlé, du brouillon à la validation, avec possibilité de correction, signature et finalisation. Les changements de statut déclenchent des notifications aux personnes concernées.",
-        "agoraReviewHeader": "Revue administrative",
-        "agoraReviewText": "Espace dédié pour consulter les fiches en cours, valider ou demander des corrections, et suivre l'historique des échanges.",
-        "agoraAdminHeader": "Fonctionnalités — Administration",
-        "agoraAdminIntro": "L'espace d'administration est réservé au personnel STAFF dont l'UID CAS figure dans la liste des utilisateurs autorisés.",
-        "agoraAdminReferentialHeader": "Gestion du référentiel",
-        "agoraAdminReferentialList": [
-            "CRUD complet sur les codes NACRE (import Excel, ordre d'affichage, fichiers de procédure personnalisés)",
-            "Procédures de passation (seuils, types)",
-            "Fournisseurs, marchés, produits",
-            "Sites desservis",
-            "Utilisateurs autorisés"
-        ],
-        "agoraImportsHeader": "Imports massifs Excel",
-        "agoraImportsTableHeaders": ["Import", "Contenu"],
-        "agoraImportsTableRows": [
-            { "col1": "Marché complet", "col2": "Fournisseur + BPU + contrat + zones + produits en une transaction" },
-            { "col1": "Planning", "col2": "Calendrier des consultations à venir" },
-            { "col1": "Codes CPV", "col2": "Nomenclature européenne" },
-            { "col1": "Descripteurs de publicité", "col2": "Référentiel réglementaire" },
-            { "col1": "Exemples NACRE", "col2": "Cas d'usage pédagogiques pour le scoring" }
-        ],
-        "agoraImportsNote": "L'import de marché complet affiche une barre de progression en temps réel et s'exécute dans une transaction base de données (rollback en cas d'erreur).",
-        "agoraNotificationsHeader": "Notifications et actualités",
-        "agoraNotificationsList": [
-            "Création/édition de publications (actualités marchés)",
-            "Import et gestion du planning des consultations",
-            "Envoi de notifications aux utilisateurs intéressés (inscription volontaire), avec prévisualisation et personnalisation du message",
-            "Rapport quotidien des commentaires laissés sur les marchés"
-        ],
-        "agoraHistoryHeader": "Historique et pilotage",
-        "agoraHistoryList": [
-            "Historique des prix produits (suivi des évolutions tarifaires)",
-            "Recherche globale transversale dans l'admin",
-            "Gestion des pilotes de marché et envoi mensuel automatisé"
-        ],
-        "agoraSchedulerHeader": "Automatisations et tâches planifiées",
-        "agoraSchedulerText": "Un conteneur dédié exécute des tâches planifiées pour la synchronisation du référentiel, les imports comptables, le nettoyage des fichiers, les rapports et alertes marchés, ainsi que les envois mensuels aux pilotes.",
-        "agoraTechStackHeader": "Stack technique",
-        "agoraBackendHeader": "Backend",
-        "agoraBackendList": [
-            "PHP 8.3 / Laravel 11",
-            "MariaDB (~78 migrations)",
-            "Laravel Sanctum pour l'API",
-            "PhpSpreadsheet pour les imports/exports Excel",
-            "subfission/cas pour l'authentification SSO universitaire",
-            "Doctrine DBAL pour les évolutions de schéma"
-        ],
-        "agoraFrontendHeader": "Frontend",
-        "agoraFrontendList": [
-            "Blade (templates serveur) + TypeScript modulaire (~50 fichiers TS)",
-            "Tailwind CSS 3 pour le design system (couleurs charte Université d'Artois)",
-            "Vite 5 pour le bundling",
-            "Architecture view-scoped : chaque page charge son propre bundle TS",
-            "Composants réutilisables : gestionnaire de panier, filtres de recherche, steppers de formulaires, calculateur de scores financiers, gestion des référents LDAP"
-        ],
-        "agoraQualityHeader": "Qualité et tests",
-        "agoraQualityList": [
-            "Pest 4 (PHP) — ~45 tests Feature + Unit",
-            "Pest Browser (Playwright) — tests end-to-end (accueil, recherche, panier, steppers de fiches, admin)",
-            "Laravel Pint pour le formatage PHP",
-            "Couverture des workflows critiques : transitions de statut, imports, parapheur, panier, notifications"
-        ],
-        "agoraInfraHeader": "Infrastructure",
-        "agoraInfraList": [
-            "Docker multi-conteneurs : application, base MariaDB, scheduler",
-            "Reverse proxy Traefik avec TLS",
-            "Environnements distincts (test, production) via fichiers .env dédiés"
-        ],
-        "agoraArchitectureHeader": "Architecture logicielle",
-        "agoraArchitectureText": "Architecture Laravel classique enrichie : Controllers → Form Requests → Services → Models → Database, avec Blade Views + TypeScript (par page).",
-        "agoraArchitectureList": [
-            "~50 services métier découplés : imports Excel par processeur (SRP), calcul de scores, transitions de statut, intégration Parapheur, sync SIFAC, persistance panier",
-            "Enums PHP 8 pour les statuts, départements responsables, types de procédure",
-            "Observers sur les modèles pour l'historisation automatique",
-            "Middleware en cascade : CAS → Staff + UID autorisé pour l'admin",
-            "API REST légère pour le panier, les produits BPU admin, et le matching de procédures",
-            "Webhooks signés pour iXParapheur (suivi signature électronique)",
-            "Validation dynamique générée depuis le schéma BDD (ValidationRuleGeneratorService)"
-        ],
-        "agoraIntegrationsHeader": "Intégrations tierces",
-        "agoraIntegrationsTableHeaders": ["Système", "Usage"],
-        "agoraIntegrationsTableRows": [
-            { "col1": "CAS (SSO)", "col2": "Authentification unique de tout le personnel universitaire" },
-            { "col1": "LDAP", "col2": "Recherche de référents par nom/prénom/UID dans les fiches" },
-            { "col1": "SIFAC / SACHA", "col2": "Import quotidien des centres de coûts budgétaires" },
-            { "col1": "iXParapheur", "col2": "Circuit de signature électronique des fiches analyse et décision" },
-            { "col1": "E-mail (SMTP)", "col2": "8 templates : statut fiche, planning, actualités, accords techniques, alertes marchés, rapports" }
+        "agoraSubtitle": "Plateforme de gestion des marchés publics — Université d'Artois",
+        "agoraIntro": [
+            "Agora est une application web métier qui centralise la consultation des marchés publics, la gestion des achats et la dématérialisation des procédures administratives de l'université.",
+            "Elle remplace plusieurs processus auparavant répartis entre fichiers Excel, outils internes et échanges manuels."
         ],
         "agoraRoleHeader": "Mon rôle",
-        "agoraRoleText": "Co-développeur du projet au sein de la DSI de l'Université d'Artois, en reprise du projet après une première année de développement. Participation à la conception fonctionnelle, au développement full-stack (backend Laravel, frontend TypeScript/Tailwind), aux workflows de procédures, aux intégrations CAS/Parapheur/SIFAC, aux imports Excel, et à la mise en place de la suite de tests Pest + Playwright."
+        "agoraRoleTitle": "Développeur full-stack — Conception et évolution technique",
+        "agoraRoleText": "J'ai rejoint le projet après une première année de développement, avec pour mission de faire évoluer une application métier complexe, intégrée au système d'information universitaire.",
+        "agoraRoleListIntro": "Mes principales responsabilités :",
+        "agoraRoleList": [
+            "Développement full-stack avec Laravel, TypeScript et Tailwind CSS.",
+            "Conception et évolution de l'architecture et des services métier.",
+            "Développement de workflows de validation et de formulaires multi-étapes.",
+            "Intégration des systèmes institutionnels (CAS, LDAP, SIFAC, iXParapheur).",
+            "Mise en place de tests automatisés avec Pest et Playwright."
+        ],
+        "agoraFeaturesHeader": "Fonctionnalités principales",
+        "agoraFeaturesList": [
+            {
+                "label": "Recherche et consultation",
+                "text": "marchés publics, fournisseurs, catalogues produits et nomenclatures d'achat."
+            },
+            {
+                "label": "Gestion des achats",
+                "text": "panier multi-marchés, calculs financiers et exports."
+            },
+            {
+                "label": "Procédures dématérialisées",
+                "text": "demandes d'achat, analyse des offres, décisions d'attribution et signature électronique."
+            },
+            {
+                "label": "Administration",
+                "text": "gestion des référentiels, imports Excel, suivi des procédures et notifications automatisées."
+            }
+        ],
+        "agoraChallengesHeader": "Défis techniques",
+        "agoraChallengesList": [
+            {
+                "label": "Workflows complexes",
+                "text": "gestion des états, des autorisations et des validations au sein de procédures administratives."
+            },
+            {
+                "label": "Interopérabilité",
+                "text": "communication avec plusieurs services externes via API, authentification SSO et webhooks."
+            },
+            {
+                "label": "Intégrité des données",
+                "text": "imports Excel transactionnels, gestion des erreurs et synchronisation des référentiels."
+            },
+            {
+                "label": "Maintenabilité",
+                "text": "architecture Laravel orientée services et composants TypeScript réutilisables."
+            }
+        ],
+        "agoraTechStackHeader": "Stack technique",
+        "agoraTechStackList": [
+            {
+                "label": "Backend",
+                "text": "PHP 8.3, Laravel 11, MariaDB"
+            },
+            {
+                "label": "Frontend",
+                "text": "TypeScript, Blade, Tailwind CSS, Vite"
+            },
+            {
+                "label": "Infrastructure",
+                "text": "Docker, Traefik"
+            },
+            {
+                "label": "Qualité",
+                "text": "Pest, Playwright, Laravel Pint"
+            },
+            {
+                "label": "Intégrations",
+                "text": "CAS, LDAP, SIFAC, iXParapheur"
+            }
+        ],
+        "mainSkillsHeader": "Technologies principales",
+        "secondarySkillsHeader": "Autres compétences",
+        "otherWorksHeader": "Autres réalisations",
+        "otherWorks": [
+            "Campagne publicitaire pour un grand nom de l'automobile, à l'occasion du Mondial de l'Auto 2024 (projet confidentiel).",
+            "Scripts pour transformer, fusionner et automatiser le traitement de données (ETL, fichiers XLSX/CSV)."
+        ],
+        "profileAlt": "Portrait illustré de Boris Demay",
+        "switchLanguage": "Read this page in English",
+        "toggleTheme": "Changer de thème"
     }
 }

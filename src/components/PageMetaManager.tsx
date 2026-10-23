@@ -7,11 +7,12 @@ const siteUrl = import.meta.env.VITE_SITE_URL as string | undefined;
 
 const PageMetaManager = () => {
   const { pathname } = useLocation();
-  const { language } = useTranslation();
+  const { setPath } = useTranslation();
 
   useEffect(() => {
-    applyPageMeta(getPageMeta(pathname, language), siteUrl);
-  }, [pathname, language]);
+    setPath(pathname);
+    applyPageMeta(getPageMeta(pathname), siteUrl);
+  }, [pathname, setPath]);
 
   return null;
 };
