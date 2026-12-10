@@ -8,5 +8,7 @@ routes = [
 ]
 
 [vars]
+# Tunnel hostname of the NAS (www itself points to the Pages project)
+NAS_ORIGIN = "https://origin.example.com"
 # Cloudflare Pages project published by .github/workflows/deploy.yml
-FALLBACK_ORIGIN = "https://portfolio-fallback.pages.dev"
+FALLBACK_ORIGIN = "https://borisdemay-portfolio.pages.dev"
