@@ -19,7 +19,7 @@ visiteur → Worker « portfolio-failover » (route www.borisdemay.com/*)
 
 - **Copie statique** : `npm run build && npm run build:fallback` → `dist/static`.
   Le script `scripts/build-fallback.mjs` lance le vrai `server.js` et enregistre ses réponses. Chaque page existe en thème clair et en thème sombre (`/theme-dark/…`), et le Worker choisit selon le cookie `theme`.
-- **Worker** : `failover-worker/` (tests : `npm test`). Il ne rejoue que les requêtes GET et HEAD. Il transmet au NAS la requête complète (méthode, cookies, corps) et ne rejoue sur la copie que les GET et HEAD. Les réponses de secours ne sont pas mises en cache.
+- **Worker** : `failover-worker/` (tests : `npm test`). Il transmet au NAS la requête complète (méthode, cookies, corps) et ne rejoue sur la copie que les GET et HEAD. Les réponses de secours ne sont pas mises en cache.
 - **CI** : le job `fallback` de `.github/workflows/deploy.yml` tourne sur les runners GitHub (pas sur le NAS), publie la copie puis déploie le Worker.
 
 ## Mise en place (une seule fois)
@@ -32,7 +32,7 @@ visiteur → Worker « portfolio-failover » (route www.borisdemay.com/*)
    - secret `CLOUDFLARE_API_TOKEN` = le token
    - variable `CLOUDFLARE_ACCOUNT_ID` = l'ID du compte (visible dans le dashboard Cloudflare, colonne de droite de la zone)
 3. Pousser sur `main` (ou relancer le workflow). Le job publie la copie sur le projet Pages (il le crée s'il n'existe pas) et déploie le Worker.
-4. Désactiver **Always Online** (dashboard → borisdemay.com → Caching → Configuration). Cloudflare ne servira plus la vieille copie d'archive.org.
+4. Laisser **Always Online** désactivé (dashboard → borisdemay.com → Caching → Configuration) : le Worker s'occupe des pannes.
 
 ## Tester
 
