@@ -2,8 +2,9 @@ import { test, afterEach } from 'node:test'
 import assert from 'node:assert/strict'
 import worker, { fallbackUrl } from '../src/index.js'
 
-const FALLBACK = 'https://portfolio-fallback.pages.dev'
-const env = { FALLBACK_ORIGIN: FALLBACK }
+const NAS = 'https://origin.example.com'
+const FALLBACK = 'https://borisdemay-portfolio.pages.dev'
+const env = { NAS_ORIGIN: NAS, FALLBACK_ORIGIN: FALLBACK }
 const realFetch = globalThis.fetch
 
 afterEach(() => {
@@ -16,7 +17,9 @@ function mockFetch({ origin, fallback = () => new Response('copy') }) {
   globalThis.fetch = async (input) => {
     const url = typeof input === 'string' ? input : input.url ?? input.toString()
     calls.push(url)
-    return url.startsWith(FALLBACK) ? fallback(url) : origin(url)
+    if (url.startsWith(FALLBACK)) return fallback(url)
+    assert.ok(url.startsWith(NAS), `unexpected fetch: ${url}`)
+    return origin(url, input)
   }
   return calls
 }
@@ -25,9 +28,28 @@ const req = (path, init) => new Request(`https://www.borisdemay.com${path}`, ini
 
 test('passes the NAS response through when it is up', async () => {
   const calls = mockFetch({ origin: () => new Response('live', { status: 200 }) })
-  const res = await worker.fetch(req('/'), env)
+  const res = await worker.fetch(req('/en/agora?x=1'), env)
   assert.equal(await res.text(), 'live')
-  assert.equal(calls.length, 1)
+  assert.equal(res.headers.get('x-failover-source'), 'nas')
+  assert.deepEqual(calls, [`${NAS}/en/agora?x=1`])
+})
+
+test('forwards method, cookie and body to the NAS', async () => {
+  let seen
+  mockFetch({
+    origin: async (url, input) => {
+      seen = { method: input.method, cookie: input.headers.get('cookie'), body: await input.text() }
+      return new Response('ok')
+    },
+  })
+  await worker.fetch(req('/contact', { method: 'POST', body: 'hello', headers: { cookie: 'theme=dark' } }), env)
+  assert.deepEqual(seen, { method: 'POST', cookie: 'theme=dark', body: 'hello' })
+})
+
+test('keeps NAS redirects on the public hostname', async () => {
+  mockFetch({ origin: () => new Response(null, { status: 301, headers: { location: `${NAS}/en` } }) })
+  const res = await worker.fetch(req('/en/'), env)
+  assert.equal(res.headers.get('location'), 'https://www.borisdemay.com/en')
 })
 
 test('keeps 404 from the NAS (not an outage)', async () => {
@@ -42,7 +64,7 @@ for (const status of [502, 530, 504]) {
     const calls = mockFetch({ origin: () => new Response('down', { status }) })
     const res = await worker.fetch(req('/CV_Boris_Demay_FR.pdf?v=20261023'), env)
     assert.equal(await res.text(), 'copy')
-    assert.equal(res.headers.get('x-served-by'), 'fallback')
+    assert.equal(res.headers.get('x-failover-source'), 'pages')
     assert.equal(calls[1], `${FALLBACK}/CV_Boris_Demay_FR.pdf?v=20261023`)
   })
 }
