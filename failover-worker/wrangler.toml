@@ -1,0 +1,12 @@
+name = "portfolio-failover"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+workers_dev = false
+
+routes = [
+  { pattern = "www.borisdemay.com/*", zone_name = "borisdemay.com" },
+]
+
+[vars]
+# Cloudflare Pages project published by .github/workflows/deploy.yml
+FALLBACK_ORIGIN = "https://portfolio-fallback.pages.dev"
