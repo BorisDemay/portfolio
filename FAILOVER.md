@@ -1,6 +1,6 @@
 # Secours quand le NAS est down
 
-Quand le NAS ne répond pas, `www.borisdemay.com` est servi par une copie statique hébergée sur **Cloudflare Pages**, construite et publiée par Cloudflare à chaque push sur `main`. Le NAS, lui, se met à jour avec `deploy.sh` : lancer le déploiement après chaque push sur `main` pour que la prod et la copie restent identiques, CV compris.
+Quand le NAS ne répond pas, `www.borisdemay.com` est servi par une copie statique hébergée sur **Cloudflare Pages**, construite et publiée par Cloudflare à chaque push sur `main`. Le NAS se met à jour tout seul après le même push (voir « Déploiement » dans le README) : la prod et la copie restent identiques, CV compris.
 
 ## Fonctionnement
 
