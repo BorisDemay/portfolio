@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import worker, { fallbackUrl } from '../src/index.js'
 
 const NAS = 'https://origin.example.com'
-const FALLBACK = 'https://borisdemay-portfolio.pages.dev'
+const FALLBACK = 'https://portfolio-890.pages.dev'
 const env = { NAS_ORIGIN: NAS, FALLBACK_ORIGIN: FALLBACK }
 const realFetch = globalThis.fetch
 

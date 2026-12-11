@@ -10,5 +10,6 @@ routes = [
 [vars]
 # NAS_ORIGIN (tunnel hostname of the NAS) is a Worker secret, set once with
 # `npx wrangler secret put NAS_ORIGIN`: it is neither committed nor printed in CI logs.
-# Cloudflare Pages project published by .github/workflows/deploy.yml
-FALLBACK_ORIGIN = "https://borisdemay-portfolio.pages.dev"
+# Cloudflare Pages project connected to this repository: Cloudflare builds the static
+# copy (npm run build && npm run build:fallback) on every push to main
+FALLBACK_ORIGIN = "https://portfolio-890.pages.dev"
