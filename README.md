@@ -38,9 +38,10 @@ Production locale : `docker compose up -d --build portfolio` (écoute sur `127.0
 
 Le NAS n'est pas joignable par GitHub et la CI n'y a aucun accès : c'est le serveur qui vient chercher les mises à jour. Une tâche planifiée sur le NAS, hors du repo, surveille `main` (prod) et `dev` (préprod) chaque minute. Quand une branche avance, elle :
 
-1. attend que la CI GitHub du commit soit verte ;
-2. refuse tout changement de `docker-compose.yml` qui n'a pas été approuvé sur le serveur (un push ne peut pas donner plus de droits au conteneur) ;
-3. reconstruit le service, puis vérifie que le site répond ;
-4. revient à l'image précédente s'il ne répond pas.
+1. vérifie que le commit est signé par une clé de confiance. La liste des clés est rangée sur le serveur, pas sur GitHub : un compte GitHub compromis ne suffit pas à faire tourner du code sur le serveur ;
+2. attend que la CI GitHub du commit soit verte ;
+3. refuse tout changement de `docker-compose.yml` qui n'a pas été approuvé sur le serveur (un push ne peut pas donner plus de droits au conteneur). Compose est lancé avec ce seul fichier : un `compose.yaml` ou un fichier d'override ajouté au repo est ignoré ;
+4. reconstruit le service, puis vérifie que le site répond ;
+5. revient à l'image précédente s'il ne répond pas.
 
 Il n'y a ni token, ni runner, ni port ouvert. `./deploy.sh prod|preprod` reste disponible pour un déploiement à la main.
