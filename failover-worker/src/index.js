@@ -44,11 +44,15 @@ export default {
   },
 }
 
-/** Same path and query, on another origin. */
-function onOrigin(requestUrl, origin) {
-  const source = new URL(requestUrl)
-  const target = new URL(source.pathname, origin)
-  target.search = source.search
+/**
+ * Path and query on a fixed origin. Never resolve the path against the origin:
+ * "//other.host/x" would be read as a protocol-relative URL and leave the origin.
+ */
+function onOrigin(pathname, search, origin) {
+  const target = new URL(origin)
+  target.pathname = pathname
+  target.search = search
+  target.hash = ''
   return target
 }
 
@@ -58,7 +62,8 @@ async function fetchNas(request, nasOrigin) {
   try {
     // Keeps method, headers (theme cookie) and body; the timer only covers the
     // wait for headers, so a slow download is not cut off
-    const target = onOrigin(request.url, nasOrigin)
+    const source = new URL(request.url)
+    const target = onOrigin(source.pathname, source.search, nasOrigin)
     const res = await fetch(new Request(target, request), {
       redirect: 'manual',
       signal: controller.signal,
@@ -78,9 +83,7 @@ export function fallbackUrl(requestUrl, cookieHeader, fallbackOrigin) {
   if (isPage && THEME_COOKIE.test(cookieHeader ?? '')) {
     pathname = pathname === '/' ? `${DARK_PREFIX}/` : `${DARK_PREFIX}${pathname}`
   }
-  const target = new URL(pathname, fallbackOrigin)
-  target.search = url.search
-  return target
+  return onOrigin(pathname, url.search, fallbackOrigin)
 }
 
 async function fetchFallback(request, fallbackOrigin) {
