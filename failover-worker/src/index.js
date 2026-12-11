@@ -53,6 +53,8 @@ function onOrigin(pathname, search, origin) {
   target.pathname = pathname
   target.search = search
   target.hash = ''
+  // Belt and braces: refuse anything that would leave the configured origin
+  if (target.origin !== new URL(origin).origin) throw new Error('upstream origin mismatch')
   return target
 }
 
