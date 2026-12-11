@@ -29,3 +29,8 @@ dist-ssr
 # Local environment and Windows download metadata
 .env
 *:Zone.Identifier
+
+# Notes locales pour Claude Code (infra privée, jamais publiées)
+CLAUDE.md
+CLAUDE.local.md
+.claude/
