@@ -8,7 +8,7 @@ routes = [
 ]
 
 [vars]
-# Tunnel hostname of the NAS (www itself points to the Pages project)
-NAS_ORIGIN = "https://origin.example.com"
+# NAS_ORIGIN (tunnel hostname of the NAS) is a Worker secret, set once with
+# `npx wrangler secret put NAS_ORIGIN`: it is neither committed nor printed in CI logs.
 # Cloudflare Pages project published by .github/workflows/deploy.yml
 FALLBACK_ORIGIN = "https://borisdemay-portfolio.pages.dev"

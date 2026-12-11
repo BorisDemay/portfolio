@@ -25,3 +25,7 @@ dist-ssr
 
 # Wrangler local state
 .wrangler
+
+# Local environment and Windows download metadata
+.env
+*:Zone.Identifier

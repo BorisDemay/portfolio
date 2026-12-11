@@ -25,4 +25,5 @@ COPY --from=builder /app/dist ./dist
 
 EXPOSE 5173
 
+USER node
 CMD ["node", "server"]

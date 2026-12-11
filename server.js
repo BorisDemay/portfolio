@@ -22,6 +22,7 @@ const ssrManifest = isProduction
 
 // Create http server
 const app = express()
+app.disable('x-powered-by')
 
 // robots.txt and sitemap.xml are generated so preprod can opt out of indexing
 const pagePaths = ['/', '/agora', '/laravel-vue-auth', '/voucher-api']
@@ -163,8 +164,9 @@ app.use('*', async (req, res) => {
     }, ABORT_DELAY);
   } catch (e) {
     vite?.ssrFixStacktrace(e);
-    console.log(e.stack);
-    res.status(500).end(e.stack);
+    console.error(e.stack);
+    // Never send the stack trace to visitors in production
+    res.status(500).end(isProduction ? 'Internal Server Error' : e.stack);
   }
 });
 
