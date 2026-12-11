@@ -36,4 +36,11 @@ Production locale : `docker compose up -d --build portfolio` (écoute sur `127.0
 
 ## Déploiement
 
-Le NAS n'est pas joignable par GitHub et la CI n'y a aucun accès. Après un push, le serveur se met à jour avec `./deploy.sh prod` (branche `main`) ou `./deploy.sh preprod` (branche `dev`), lancé sur le NAS.
+Le NAS n'est pas joignable par GitHub et la CI n'y a aucun accès : c'est le serveur qui vient chercher les mises à jour. Une tâche planifiée sur le NAS, hors du repo, surveille `main` (prod) et `dev` (préprod) chaque minute. Quand une branche avance, elle :
+
+1. attend que la CI GitHub du commit soit verte ;
+2. refuse tout changement de `docker-compose.yml` qui n'a pas été approuvé sur le serveur (un push ne peut pas donner plus de droits au conteneur) ;
+3. reconstruit le service, puis vérifie que le site répond ;
+4. revient à l'image précédente s'il ne répond pas.
+
+Il n'y a ni token, ni runner, ni port ouvert. `./deploy.sh prod|preprod` reste disponible pour un déploiement à la main.

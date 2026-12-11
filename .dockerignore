@@ -3,3 +3,7 @@ dist
 .git
 *.log
 .DS_Store
+.env
+CLAUDE.md
+CLAUDE.local.md
+.claude
