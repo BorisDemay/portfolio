@@ -10,7 +10,7 @@ Code source de [www.borisdemay.com](https://www.borisdemay.com) : mon portfolio 
 
 ## Haute disponibilité
 
-Quand le NAS ne répond pas, un **Cloudflare Worker** (`failover-worker/`) bascule sur une copie statique du site hébergée sur Cloudflare Pages. La copie est régénérée à chaque push sur `main` en enregistrant les réponses du vrai serveur SSR (`scripts/build-fallback.mjs`), dans les deux thèmes. Détails : [FAILOVER.md](FAILOVER.md).
+Quand le NAS ne répond pas, un **Cloudflare Worker** (`failover-worker/`) bascule sur une copie statique du site hébergée sur Cloudflare Pages. La copie est régénérée par Cloudflare Pages, relié à ce repo, à chaque push sur `main` : le build enregistre les réponses du vrai serveur SSR (`scripts/build-fallback.mjs`), dans les deux thèmes. Détails : [FAILOVER.md](FAILOVER.md).
 
 ```
 visiteur → Worker ──▶ NAS (SSR)                 si réponse < 500 en moins de 5 s
@@ -19,10 +19,9 @@ visiteur → Worker ──▶ NAS (SSR)                 si réponse < 500 en moi
 
 ## CI
 
-`.github/workflows/deploy.yml`, sur les runners hébergés par GitHub :
+`.github/workflows/ci.yml`, sur les runners hébergés par GitHub, à chaque push et pull request : tests du Worker, build SSR et build de la copie statique.
 
-- **test** à chaque push et pull request : tests du Worker et build SSR (et, sur `main`, la copie statique), sans aucun secret ;
-- **fallback** sur `main` : seul job à recevoir le token Cloudflare ; publie la copie sur Cloudflare Pages et déploie le Worker.
+La CI n'a **aucun secret** : la publication de la copie est faite par Cloudflare Pages lui-même (intégration Git sur `main`, sans preview), donc aucun token Cloudflare n'existe côté GitHub ni pendant le build.
 
 ## Développement
 

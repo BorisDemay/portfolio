@@ -3,8 +3,8 @@
 // www.borisdemay.com is a custom domain of the Pages project, and this Worker runs
 // in front of it. Every request goes to the NAS first (through the Cloudflare Tunnel,
 // at NAS_ORIGIN). If the NAS is down (tunnel offline, timeout, 5xx), the Worker
-// serves the static copy that CI publishes to Pages on every push to main, so the
-// copy is never stale. The X-Failover-Source header says which one answered.
+// serves the static copy that Cloudflare Pages builds from this repository on every
+// push to main, so the copy is never stale. The X-Failover-Source header says which one answered.
 
 // Time allowed for the NAS to start answering before switching to the copy
 export const ORIGIN_TIMEOUT_MS = 5000
