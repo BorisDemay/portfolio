@@ -141,3 +141,17 @@ test('serves the copy and logs an error when the NAS_ORIGIN secret is missing', 
     console.error = realError
   }
 })
+
+for (const path of ['//evil.example/x?a=1', '///evil.example/', '/\\evil.example/x']) {
+  test(`never leaves the NAS or the copy for ${JSON.stringify(path)}`, async () => {
+    const calls = mockFetch({ origin: () => new Response('down', { status: 502 }) })
+    await worker.fetch(req(path, { headers: { cookie: 'session=secret' } }), env)
+    assert.equal(calls.length, 2)
+    assert.equal(new URL(calls[0]).origin, NAS)
+    assert.equal(new URL(calls[1]).origin, FALLBACK)
+  })
+}
+
+test('fallbackUrl stays on the fallback origin', () => {
+  assert.equal(fallbackUrl('https://www.borisdemay.com//evil.example/x', '', FALLBACK).origin, FALLBACK)
+})
