@@ -125,3 +125,19 @@ test('fallbackUrl maps pages and themes', () => {
   // Only the exact cookie name counts
   assert.equal(map('/', 'mytheme=dark'), `${FALLBACK}/`)
 })
+
+test('serves the copy and logs an error when the NAS_ORIGIN secret is missing', async () => {
+  const calls = mockFetch({ origin: () => assert.fail('the NAS must not be called') })
+  const errors = []
+  const realError = console.error
+  console.error = (msg) => errors.push(msg)
+  try {
+    const res = await worker.fetch(req('/'), { FALLBACK_ORIGIN: FALLBACK })
+    assert.equal(await res.text(), 'copy')
+    assert.equal(res.headers.get('x-failover-source'), 'pages')
+    assert.ok(calls.every((url) => url.startsWith(FALLBACK)))
+    assert.match(errors[0], /NAS_ORIGIN/)
+  } finally {
+    console.error = realError
+  }
+})

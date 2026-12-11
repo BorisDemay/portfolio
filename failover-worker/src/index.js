@@ -15,9 +15,13 @@ const THEME_COOKIE = /(?:^|;\s*)theme=dark(?:;|$)/
 export default {
   async fetch(request, env) {
     let nasResponse
+    if (!env.NAS_ORIGIN) {
+      // The NAS_ORIGIN secret is missing: say so in the Worker logs instead of failing silently
+      console.error('NAS_ORIGIN is not set: serving the static copy only')
+    }
     try {
-      nasResponse = await fetchNas(request, env.NAS_ORIGIN)
-      if (nasResponse.status < 500) return nasResponse
+      if (env.NAS_ORIGIN) nasResponse = await fetchNas(request, env.NAS_ORIGIN)
+      if (nasResponse && nasResponse.status < 500) return nasResponse
     } catch {
       // Network error or timeout: the NAS is unreachable
     }

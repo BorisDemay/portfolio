@@ -21,9 +21,10 @@ if [[ "$ENV" == "preprod" ]]; then
   SERVICE="portfolio-preprod"
 fi
 
+# This clone only serves deployments: it always matches origin exactly
 git fetch origin "$BRANCH"
-git checkout "$BRANCH"
-git pull --ff-only origin "$BRANCH"
+git checkout -B "$BRANCH" "origin/$BRANCH"
+git reset --hard "origin/$BRANCH"
 
 docker compose up -d --build --force-recreate "$SERVICE"
 
