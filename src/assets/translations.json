@@ -23,6 +23,7 @@
             "Laravel": "PHP framework learned independently during my first internship in BTS. I frequently use it for personal and professional projects, sometimes with Livewire.",
             "React": "JavaScript framework learned during my degree, used regularly for personal and professional projects.",
             "Nextjs": "React framework discovered during my work-study, used to create the website for my work-study company, ubni.fr.",
+            "Nodejs": "Used server-side with TypeScript: the SSR server of this portfolio (Express), cockpit (Hono) and my job search monitoring tool (Fastify, PostgreSQL, Redis). Data migration scripts in TypeScript during my work-study.",
             "Tailwind": "CSS framework learned in work-study, which has become a go-to tool for my personal and professional projects.",
             "TypeScript": "Language introduced during work-study, which I increasingly use in personal and professional projects, especially in my second year of work-study.",
             "VueJs": "I quickly acquired a certain ease with this framework that I used for a personal e-commerce project."
@@ -660,6 +661,7 @@
             "Laravel": "Framework PHP appris en autonomie lors de mon premier stage en BTS. Je l'utilise fréquemment pour mes projets personnels et professionnels, et sur certains projets avec Livewire.",
             "React": "Framework JavaScript appris en licence, utilisé régulièrement pour mes projets personnels et professionnels.",
             "Nextjs": "Framework React découvert en alternance, utilisé pour créer le site de mon entreprise d'alternance, ubni.fr.",
+            "Nodejs": "Utilisé côté serveur avec TypeScript : le serveur SSR de ce portfolio (Express), cockpit (Hono) et mon outil de veille de candidatures (Fastify, PostgreSQL, Redis). Scripts de migration de données en TypeScript pendant mon alternance.",
             "Tailwind": "Framework CSS appris en alternance, devenu un outil de choix pour mes projets personnels et professionnels.",
             "TypeScript": "Langage introduit en alternance, que j'utilise de plus en plus dans mes projets personnels et professionnels, surtout en deuxième année d'alternance.",
             "VueJs": "J'ai rapidement acquis une certaine aisance avec ce framework que j'ai utilisé pour un projet personnel de site e-commerce."

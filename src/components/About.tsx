@@ -20,6 +20,7 @@ const About: React.FC = () => {
 
     // Supporting skills, shown as compact tags
     const secondarySkills = [
+        { skill: "Node.js", description: t.skills.Nodejs },
         { skill: "SQL", description: t.skills.SQL },
         { skill: "Next.js", description: t.skills.Nextjs },
         { skill: "Symfony", description: t.skills.Symfony },
