@@ -535,7 +535,15 @@
                         "href": "https://github.com/BorisDemay/cockpit",
                         "label": "View the code on GitHub"
                     }
-                ]
+                ],
+                "image": {
+                    "light": "/projects/cockpit-light.webp",
+                    "dark": "/projects/cockpit-dark.webp",
+                    "width": 1440,
+                    "height": 760,
+                    "alt": "cockpit: key figures bar, alerts, service tiles by category and container list",
+                    "caption": "Screenshot taken with the example configuration and fake data (interface in French)."
+                }
             },
             "synapse": {
                 "title": "Synapse",
@@ -1158,7 +1166,15 @@
                         "href": "https://github.com/BorisDemay/cockpit",
                         "label": "Voir le code sur GitHub"
                     }
-                ]
+                ],
+                "image": {
+                    "light": "/projects/cockpit-light.webp",
+                    "dark": "/projects/cockpit-dark.webp",
+                    "width": 1440,
+                    "height": 760,
+                    "alt": "cockpit : barre des chiffres clés, alertes, tuiles des services par catégorie et liste des conteneurs",
+                    "caption": "Capture faite avec la configuration d'exemple et de fausses données."
+                }
             },
             "synapse": {
                 "title": "Synapse",

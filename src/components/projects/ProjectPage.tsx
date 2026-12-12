@@ -20,6 +20,8 @@ export interface ProjectPageContent {
     intro: string[];
     sections: Section[];
     links?: { href: string; label: string }[];
+    /** Screenshot, one file per theme */
+    image?: { light: string; dark: string; width: number; height: number; alt: string; caption?: string };
 }
 
 /** Detail page of a project, entirely described by `projectPages.<id>` in the translations */
@@ -43,6 +45,21 @@ const ProjectPage: React.FC<{ id: string }> = ({ id }) => {
                         <p key={index} className="text-lg mt-4">{paragraph}</p>
                     ))}
                 </header>
+
+                {page.image && (
+                    <figure className="mb-8">
+                        <img
+                            src={darkMode ? page.image.dark : page.image.light}
+                            alt={page.image.alt}
+                            width={page.image.width}
+                            height={page.image.height}
+                            className={`w-full h-auto border-4 rounded-md ${darkMode ? "border-[#F5F5F5]" : "border-[#1e1e1e]"}`}
+                        />
+                        {page.image.caption && (
+                            <figcaption className="text-base mt-2 text-center opacity-80">{page.image.caption}</figcaption>
+                        )}
+                    </figure>
+                )}
 
                 {page.sections.map((section) => (
                     <React.Fragment key={section.header}>
