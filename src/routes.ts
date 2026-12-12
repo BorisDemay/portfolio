@@ -1,6 +1,15 @@
 import { stripLanguagePrefix } from "./i18n";
 
-export const knownRoutes = ["/", "/voucher-api", "/laravel-vue-auth", "/agora"] as const;
+/** Detail pages rendered by ProjectPage from `projectPages.<id>` in the translations */
+export const projectPageIds = ["infrastructure", "cockpit", "synapse"] as const;
+
+export const knownRoutes = [
+    "/",
+    "/voucher-api",
+    "/laravel-vue-auth",
+    "/agora",
+    ...projectPageIds.map((id) => `/${id}` as const),
+] as const;
 
 export function normalizePath(url: string): string {
     const path = url.split("?")[0].split("#")[0];

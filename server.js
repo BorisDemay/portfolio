@@ -25,7 +25,7 @@ const app = express()
 app.disable('x-powered-by')
 
 // robots.txt and sitemap.xml are generated so preprod can opt out of indexing
-const pagePaths = ['/', '/agora', '/laravel-vue-auth', '/voucher-api']
+const pagePaths = ['/', '/agora', '/infrastructure', '/cockpit', '/synapse', '/laravel-vue-auth', '/voucher-api']
 const publicSiteUrl = (siteUrl || 'https://www.borisdemay.com').replace(/\/$/, '')
 
 app.get('/robots.txt', (req, res) => {

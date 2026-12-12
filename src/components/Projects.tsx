@@ -14,8 +14,12 @@ interface Project {
 const Projects: React.FC = () => {
     const { darkMode } = useDarkMode();
     const { t, localize } = useTranslation();
-    const projectList: Project[] = [t.project6, t.project5, t.project3, t.project2];
+    const projectList: Project[] = [
+        t.project6, t.projectInfra, t.projectCockpit, t.projectSynapse, t.project5, t.project3, t.project2,
+    ];
     const otherWorks: string[] = t.otherWorks;
+    // With an odd number of cards, the last one takes the whole row instead of leaving a hole
+    const lastAlone = (index: number) => projectList.length % 2 === 1 && index === projectList.length - 1;
 
     const cardColors = darkMode
         ? "!bg-[#2c2c2c] text-[#F5F5F5] border-[#F5F5F5]"
@@ -33,7 +37,7 @@ const Projects: React.FC = () => {
                     return (
                         <div
                             key={index}
-                            className={`p-6 flex flex-col ${href ? "transition-transform duration-300 hover:scale-105" : ""} ${cardColors} border-4 border${index + 1}`}
+                            className={`p-6 flex flex-col ${href ? "transition-transform duration-300 hover:scale-105" : ""} ${lastAlone(index) ? "sm:col-span-2" : ""} ${cardColors} border-4 border${(index % 6) + 1}`}
                         >
                             <div className="flex-grow">
                                 <h3 className="text-2xl md:text-3xl font-bold">{project.title}</h3>

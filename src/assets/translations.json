@@ -282,7 +282,345 @@
         ],
         "profileAlt": "Illustrated portrait of Boris Demay",
         "switchLanguage": "Lire cette page en français",
-        "toggleTheme": "Toggle theme"
+        "toggleTheme": "Toggle theme",
+        "projectInfra": {
+            "title": "Self-hosted, hardened infrastructure",
+            "description": "My TrueNAS server: about forty Docker services in production and staging, exposed with no open port through a Cloudflare Zero Trust tunnel, monitored, backed up and deployed automatically.",
+            "link": "/infrastructure",
+            "button": "View project details",
+            "tags": [
+                "TrueNAS",
+                "Docker",
+                "Cloudflare Zero Trust",
+                "CrowdSec",
+                "Grafana / Loki"
+            ]
+        },
+        "projectCockpit": {
+            "title": "cockpit — Homelab dashboard",
+            "description": "One page for the whole server: services, containers, ZFS and SMART disk health, backups and alerts. Open source, designed with security in mind.",
+            "link": "/cockpit",
+            "button": "View project details",
+            "tags": [
+                "TypeScript",
+                "Hono",
+                "React",
+                "Docker"
+            ]
+        },
+        "projectSynapse": {
+            "title": "Synapse — End-to-end encrypted notes",
+            "description": "Local-first Markdown note-taking: a web client and a desktop client, synced by a self-hosted server that never sees notes in plaintext. Open source.",
+            "link": "/synapse",
+            "button": "View project details",
+            "tags": [
+                "Rust",
+                "Vue 3",
+                "Tauri",
+                "PostgreSQL"
+            ]
+        },
+        "projectPages": {
+            "infrastructure": {
+                "title": "Self-hosted, hardened infrastructure",
+                "subtitle": "A personal server run like production",
+                "intro": [
+                    "A TrueNAS SCALE server runs about forty Docker services: this portfolio, my applications (production and staging), everyday tools, monitoring and security.",
+                    "The goal: expose what needs to be exposed without opening ports to the services, see what is going on, and be able to rebuild everything. This site is part of it: you are reading it from that server."
+                ],
+                "sections": [
+                    {
+                        "header": "Exposure and access",
+                        "items": [
+                            {
+                                "label": "Cloudflare Tunnel",
+                                "text": "public services go through an outbound tunnel: no port forwarding to web services, and the home address never appears in DNS."
+                            },
+                            {
+                                "label": "Cloudflare Access (Zero Trust)",
+                                "text": "published private services require authentication before a request even reaches the server."
+                            },
+                            {
+                                "label": "Tailscale",
+                                "text": "administration (TrueNAS, SSH, monitoring) is only reachable from the local network or the VPN."
+                            }
+                        ]
+                    },
+                    {
+                        "header": "Defense",
+                        "items": [
+                            {
+                                "label": "nftables firewall",
+                                "text": "Internet-facing rules, checked and automatically repaired by a scheduled task if they disappear."
+                            },
+                            {
+                                "label": "CrowdSec",
+                                "text": "log analysis and blocking of malicious addresses at the firewall."
+                            },
+                            {
+                                "label": "Pi-hole",
+                                "text": "filtering DNS for the local network."
+                            }
+                        ]
+                    },
+                    {
+                        "header": "Monitoring",
+                        "items": [
+                            {
+                                "label": "Grafana, Loki and Promtail",
+                                "text": "centralized logs and dashboards."
+                            },
+                            {
+                                "label": "ntopng",
+                                "text": "network traffic analysis."
+                            },
+                            {
+                                "label": "cockpit",
+                                "text": "my own dashboard: container, disk and backup health, with alerts (see the dedicated project)."
+                            }
+                        ]
+                    },
+                    {
+                        "header": "Backup and recovery",
+                        "items": [
+                            {
+                                "label": "restic to Cloudflare R2",
+                                "text": "encrypted off-site backups of critical data, with a scheduled integrity check that reads back part of the data."
+                            },
+                            {
+                                "label": "ZFS",
+                                "text": "monitored pool (health, SMART and CRC errors, presence of snapshots)."
+                            },
+                            {
+                                "label": "Automatic restart",
+                                "text": "a script remembers which services are running and restarts them after a power cut, in the right order (DNS, remote access and databases first)."
+                            }
+                        ]
+                    },
+                    {
+                        "header": "Continuous deployment, with no inbound access",
+                        "text": "Neither GitHub nor the CI can reach the server: the server pulls its own updates. Every minute, a scheduled task watches the main (production) and dev (staging) branches of the projects. When a branch moves, it:",
+                        "items": [
+                            {
+                                "text": "checks that the commit is signed by a trusted key, stored on the server: a compromised GitHub account is not enough to run code;"
+                            },
+                            {
+                                "text": "waits for the commit's GitHub CI to pass;"
+                            },
+                            {
+                                "text": "rejects any docker-compose.yml change not approved on the server, so a push cannot grant containers more privileges;"
+                            },
+                            {
+                                "text": "rebuilds the service, checks that it responds, and rolls back to the previous image otherwise."
+                            }
+                        ]
+                    },
+                    {
+                        "header": "High availability for this site",
+                        "text": "A Cloudflare Worker sits in front of the portfolio. If the server does not answer within 5 seconds, it serves a static copy hosted on Cloudflare Pages, rebuilt on every push from the real server's responses, in both languages and both themes."
+                    },
+                    {
+                        "header": "Tech stack",
+                        "items": [
+                            {
+                                "label": "System",
+                                "text": "TrueNAS SCALE, ZFS, Linux"
+                            },
+                            {
+                                "label": "Containers",
+                                "text": "Docker, Docker Compose, Traefik and Sablier (start on demand)"
+                            },
+                            {
+                                "label": "Network and security",
+                                "text": "Cloudflare Tunnel, Access, Workers and Pages, Tailscale, nftables, CrowdSec, Pi-hole"
+                            },
+                            {
+                                "label": "Observability",
+                                "text": "Grafana, Loki, Promtail, ntopng, cockpit"
+                            },
+                            {
+                                "label": "Automation",
+                                "text": "Bash, Python, cron, GitHub Actions (CI without secrets)"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "cockpit": {
+                "title": "cockpit",
+                "subtitle": "Dashboard for a TrueNAS homelab",
+                "intro": [
+                    "Written to replace Homarr, cockpit fits on a single page: the server's key figures, alerts, services and containers. It runs in production on my server.",
+                    "The code is public. The real configuration (services, keywords) is not versioned: without it, cockpit reads the examples."
+                ],
+                "sections": [
+                    {
+                        "header": "Features",
+                        "items": [
+                            {
+                                "label": "Key figures",
+                                "text": "running containers, power draw, indoor temperature, pool usage, and one sentence summing up the state."
+                            },
+                            {
+                                "label": "Alerts",
+                                "text": "failed container, degraded ZFS pool, rising SMART or CRC errors, missing snapshots, late or failed backup, updates."
+                            },
+                            {
+                                "label": "Services and containers",
+                                "text": "link tiles showing the state of the container behind each one; the container list below."
+                            },
+                            {
+                                "label": "Search",
+                                "text": "/ or Ctrl+K: services, containers, tasks and alerts, with keywords; Enter opens, checks or adds."
+                            },
+                            {
+                                "label": "Todo",
+                                "text": "a persistent task list, editable in place."
+                            }
+                        ]
+                    },
+                    {
+                        "header": "Security",
+                        "items": [
+                            {
+                                "label": "Minimal Docker access",
+                                "text": "cockpit never touches the Docker socket. A second container of about a hundred lines, with no dependencies, is the only one that does, and it returns only the displayed fields: even if compromised, cockpit cannot read other containers' environment variables or logs."
+                            },
+                            {
+                                "label": "Unprivileged container",
+                                "text": "non-root user, read-only file system, no capabilities, limited memory and processes."
+                            },
+                            {
+                                "label": "Root kept apart",
+                                "text": "data that needs root (zpool, smartctl) is collected by a Python script on the host, never installed automatically."
+                            },
+                            {
+                                "label": "Sign-in",
+                                "text": "scrypt password hash, constant-time comparisons, HttpOnly and SameSite=Strict cookie, server-side session revocation, a rate limiter that holds against parallel bursts."
+                            },
+                            {
+                                "label": "Headers and requests",
+                                "text": "CSP without inline scripts, frame-ancestors 'none', limited body size, changes accepted only as JSON from the page itself."
+                            }
+                        ]
+                    },
+                    {
+                        "header": "Deployment",
+                        "text": "GitHub CI type-checks, tests and builds the app, with no access to the server. The server deploys signed commits whose CI passed by itself, and rolls back to the previous image if the service does not respond."
+                    },
+                    {
+                        "header": "Tech stack",
+                        "items": [
+                            {
+                                "label": "Back end",
+                                "text": "Node.js, Hono, TypeScript"
+                            },
+                            {
+                                "label": "Front end",
+                                "text": "React, Vite"
+                            },
+                            {
+                                "label": "Host",
+                                "text": "Python collector run by cron (zpool, smartctl, TrueNAS API)"
+                            },
+                            {
+                                "label": "Infrastructure",
+                                "text": "Docker Compose, GitHub Actions"
+                            }
+                        ]
+                    }
+                ],
+                "links": [
+                    {
+                        "href": "https://github.com/BorisDemay/cockpit",
+                        "label": "View the code on GitHub"
+                    }
+                ]
+            },
+            "synapse": {
+                "title": "Synapse",
+                "subtitle": "Local-first, end-to-end encrypted Markdown notes",
+                "intro": [
+                    "Synapse is a Markdown notes workspace written from scratch: a web client, a desktop client and a self-hostable sync server. The server never sees a note in plaintext.",
+                    "The project is in pre-release: the MVP works and runs on my server. The code is public, under the AGPL-3.0 license."
+                ],
+                "sections": [
+                    {
+                        "header": "Features",
+                        "items": [
+                            {
+                                "label": "Local-first",
+                                "text": "each client keeps an encrypted local copy of the vault, usable offline; changes are sent as soon as the connection is back."
+                            },
+                            {
+                                "label": "Operation-based sync",
+                                "text": "only changes travel, in real time over WebSocket, with incremental catch-up on reconnect."
+                            },
+                            {
+                                "label": "No silent overwrite",
+                                "text": "automatic merge only when changes are disjoint; otherwise both versions are kept."
+                            },
+                            {
+                                "label": "Desktop",
+                                "text": "the Tauri client keeps a readable Markdown copy in the chosen folder, with signed updates."
+                            },
+                            {
+                                "label": "Editor",
+                                "text": "Markdown editing with instant rendering, and an optional AI assistant that runs on the client side."
+                            }
+                        ]
+                    },
+                    {
+                        "header": "Security",
+                        "items": [
+                            {
+                                "label": "End-to-end encryption",
+                                "text": "all synced content is encrypted on the client (XChaCha20-Poly1305) before it is sent."
+                            },
+                            {
+                                "label": "Keys",
+                                "text": "a passphrase, separate from the password, protects the vault key; it is derived locally with Argon2id and never crosses the API."
+                            },
+                            {
+                                "label": "Sessions",
+                                "text": "Argon2id password hashing, opaque revocable cookies, rotation, expiry and rate limiting."
+                            },
+                            {
+                                "label": "Method",
+                                "text": "documented threat model, written architecture decisions (ADRs), locked and audited dependencies."
+                            }
+                        ]
+                    },
+                    {
+                        "header": "Tech stack",
+                        "items": [
+                            {
+                                "label": "Server",
+                                "text": "Rust, Axum, SQLx, PostgreSQL, WebSocket"
+                            },
+                            {
+                                "label": "Clients",
+                                "text": "Vue 3, TypeScript, Vite; desktop with Tauri 2"
+                            },
+                            {
+                                "label": "Shared",
+                                "text": "Rust crates for encryption, protocol and sync"
+                            },
+                            {
+                                "label": "Quality and deployment",
+                                "text": "pnpm and Cargo monorepo, Playwright tests, Docker Compose"
+                            }
+                        ]
+                    }
+                ],
+                "links": [
+                    {
+                        "href": "https://github.com/BorisDemay/Synapse",
+                        "label": "View the code on GitHub"
+                    }
+                ]
+            }
+        }
     },
     "fr": {
         "about": "À propos",
@@ -567,6 +905,344 @@
         ],
         "profileAlt": "Portrait illustré de Boris Demay",
         "switchLanguage": "Read this page in English",
-        "toggleTheme": "Changer de thème"
+        "toggleTheme": "Changer de thème",
+        "projectInfra": {
+            "title": "Infrastructure auto-hébergée et sécurisée",
+            "description": "Mon serveur TrueNAS : une quarantaine de services Docker en prod et préprod, exposés sans port ouvert par un tunnel Cloudflare Zero Trust, supervisés, sauvegardés et déployés automatiquement.",
+            "link": "/infrastructure",
+            "button": "Voir les détails du projet",
+            "tags": [
+                "TrueNAS",
+                "Docker",
+                "Cloudflare Zero Trust",
+                "CrowdSec",
+                "Grafana / Loki"
+            ]
+        },
+        "projectCockpit": {
+            "title": "cockpit — Tableau de bord du homelab",
+            "description": "Une seule page pour tout le serveur : services, conteneurs, santé des disques ZFS et SMART, sauvegardes et alertes. Open source, pensé pour la sécurité.",
+            "link": "/cockpit",
+            "button": "Voir les détails du projet",
+            "tags": [
+                "TypeScript",
+                "Hono",
+                "React",
+                "Docker"
+            ]
+        },
+        "projectSynapse": {
+            "title": "Synapse — Notes chiffrées de bout en bout",
+            "description": "Prise de notes Markdown local-first : un client web et un client desktop, synchronisés par un serveur auto-hébergé qui ne voit jamais les notes en clair. Open source.",
+            "link": "/synapse",
+            "button": "Voir les détails du projet",
+            "tags": [
+                "Rust",
+                "Vue 3",
+                "Tauri",
+                "PostgreSQL"
+            ]
+        },
+        "projectPages": {
+            "infrastructure": {
+                "title": "Infrastructure auto-hébergée et sécurisée",
+                "subtitle": "Un serveur personnel tenu comme une production",
+                "intro": [
+                    "Un serveur TrueNAS SCALE fait tourner une quarantaine de services Docker : ce portfolio, mes applications (prod et préprod), des outils du quotidien, la supervision et la sécurité.",
+                    "L'objectif : exposer ce qui doit l'être sans ouvrir de port aux services, voir ce qui se passe, et pouvoir tout reconstruire. Ce site en fait partie : vous le lisez depuis ce serveur."
+                ],
+                "sections": [
+                    {
+                        "header": "Exposition et accès",
+                        "items": [
+                            {
+                                "label": "Tunnel Cloudflare",
+                                "text": "les services publics passent par un tunnel sortant : aucune redirection de port vers les services web, l'adresse de la maison n'apparaît pas dans le DNS."
+                            },
+                            {
+                                "label": "Cloudflare Access (Zero Trust)",
+                                "text": "les services privés publiés demandent une authentification avant même d'atteindre le serveur."
+                            },
+                            {
+                                "label": "Tailscale",
+                                "text": "l'administration (TrueNAS, SSH, supervision) n'est joignable que depuis le réseau local ou le VPN."
+                            }
+                        ]
+                    },
+                    {
+                        "header": "Défense",
+                        "items": [
+                            {
+                                "label": "Pare-feu nftables",
+                                "text": "règles côté Internet, vérifiées et réparées automatiquement par une tâche planifiée si elles disparaissent."
+                            },
+                            {
+                                "label": "CrowdSec",
+                                "text": "analyse des journaux et blocage des adresses malveillantes au niveau du pare-feu."
+                            },
+                            {
+                                "label": "Pi-hole",
+                                "text": "DNS du réseau local avec filtrage."
+                            }
+                        ]
+                    },
+                    {
+                        "header": "Supervision",
+                        "items": [
+                            {
+                                "label": "Grafana, Loki et Promtail",
+                                "text": "journaux centralisés et tableaux de bord."
+                            },
+                            {
+                                "label": "ntopng",
+                                "text": "analyse du trafic réseau."
+                            },
+                            {
+                                "label": "cockpit",
+                                "text": "mon tableau de bord maison : état des conteneurs, des disques et des sauvegardes, avec alertes (voir le projet dédié)."
+                            }
+                        ]
+                    },
+                    {
+                        "header": "Sauvegarde et reprise",
+                        "items": [
+                            {
+                                "label": "restic vers Cloudflare R2",
+                                "text": "sauvegardes chiffrées hors site des données critiques, avec un contrôle d'intégrité planifié qui relit une partie des données."
+                            },
+                            {
+                                "label": "ZFS",
+                                "text": "pool supervisé (état, erreurs SMART et CRC, présence des snapshots)."
+                            },
+                            {
+                                "label": "Relance automatique",
+                                "text": "un script mémorise les services actifs et les redémarre après une coupure de courant, dans le bon ordre (DNS, accès distant et bases de données d'abord)."
+                            }
+                        ]
+                    },
+                    {
+                        "header": "Déploiement continu, sans accès entrant",
+                        "text": "Ni GitHub ni la CI n'ont accès au serveur : c'est lui qui vient chercher les mises à jour. Chaque minute, une tâche planifiée surveille les branches main (prod) et dev (préprod) des projets. Quand une branche avance, elle :",
+                        "items": [
+                            {
+                                "text": "vérifie que le commit est signé par une clé de confiance, rangée sur le serveur : un compte GitHub compromis ne suffit pas à faire tourner du code ;"
+                            },
+                            {
+                                "text": "attend que la CI GitHub du commit soit verte ;"
+                            },
+                            {
+                                "text": "refuse tout changement de docker-compose.yml non approuvé sur le serveur, pour qu'un push ne puisse pas donner plus de droits aux conteneurs ;"
+                            },
+                            {
+                                "text": "reconstruit le service, vérifie qu'il répond, et revient à l'image précédente sinon."
+                            }
+                        ]
+                    },
+                    {
+                        "header": "Haute disponibilité de ce site",
+                        "text": "Un Cloudflare Worker passe devant le portfolio. Si le serveur ne répond pas en moins de 5 secondes, il sert une copie statique hébergée sur Cloudflare Pages, régénérée à chaque push à partir des vraies réponses du serveur, dans les deux langues et les deux thèmes."
+                    },
+                    {
+                        "header": "Stack technique",
+                        "items": [
+                            {
+                                "label": "Système",
+                                "text": "TrueNAS SCALE, ZFS, Linux"
+                            },
+                            {
+                                "label": "Conteneurs",
+                                "text": "Docker, Docker Compose, Traefik et Sablier (démarrage à la demande)"
+                            },
+                            {
+                                "label": "Réseau et sécurité",
+                                "text": "Cloudflare Tunnel, Access, Workers et Pages, Tailscale, nftables, CrowdSec, Pi-hole"
+                            },
+                            {
+                                "label": "Observabilité",
+                                "text": "Grafana, Loki, Promtail, ntopng, cockpit"
+                            },
+                            {
+                                "label": "Automatisation",
+                                "text": "Bash, Python, cron, GitHub Actions (CI sans secret)"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "cockpit": {
+                "title": "cockpit",
+                "subtitle": "Tableau de bord d'un homelab TrueNAS",
+                "intro": [
+                    "Écrit pour remplacer Homarr, cockpit tient sur une seule page : les chiffres clés du serveur, les alertes, les services et les conteneurs. Il tourne en production sur mon serveur.",
+                    "Le code est public. La configuration réelle (services, mots-clés) n'est pas versionnée : sans elle, cockpit lit des exemples."
+                ],
+                "sections": [
+                    {
+                        "header": "Fonctionnalités",
+                        "items": [
+                            {
+                                "label": "Chiffres clés",
+                                "text": "conteneurs actifs, puissance électrique, température intérieure, remplissage du pool, et une phrase qui résume l'état."
+                            },
+                            {
+                                "label": "Alertes",
+                                "text": "conteneur en panne, pool ZFS dégradé, erreurs SMART ou CRC en hausse, snapshots absents, sauvegarde en retard ou en échec, mises à jour."
+                            },
+                            {
+                                "label": "Services et conteneurs",
+                                "text": "les tuiles de lien, avec l'état du conteneur derrière chacune ; la liste des conteneurs en dessous."
+                            },
+                            {
+                                "label": "Recherche",
+                                "text": "raccourci / ou Ctrl+K : services, conteneurs, tâches et alertes, avec des mots-clés ; Entrée ouvre, coche ou ajoute."
+                            },
+                            {
+                                "label": "Todo",
+                                "text": "une liste de tâches persistante, modifiable directement."
+                            }
+                        ]
+                    },
+                    {
+                        "header": "Sécurité",
+                        "items": [
+                            {
+                                "label": "Accès Docker réduit",
+                                "text": "cockpit ne touche jamais au socket Docker. Un second conteneur d'une centaine de lignes, sans dépendance, est seul à y accéder et ne renvoie que les champs affichés : même compromis, cockpit ne peut lire ni les variables d'environnement, ni les journaux des autres conteneurs."
+                            },
+                            {
+                                "label": "Conteneur sans privilège",
+                                "text": "utilisateur non root, système de fichiers en lecture seule, aucune capability, mémoire et processus limités."
+                            },
+                            {
+                                "label": "Root à part",
+                                "text": "les infos qui demandent root (zpool, smartctl) sont relevées par un collecteur Python sur l'hôte, jamais installé automatiquement."
+                            },
+                            {
+                                "label": "Connexion",
+                                "text": "mot de passe haché en scrypt, comparaisons à temps constant, cookie HttpOnly et SameSite=Strict, session révoquée côté serveur, limiteur de tentatives qui résiste aux rafales parallèles."
+                            },
+                            {
+                                "label": "En-têtes et requêtes",
+                                "text": "CSP sans script inline, frame-ancestors 'none', corps limité, modifications acceptées seulement en JSON depuis la page elle-même."
+                            }
+                        ]
+                    },
+                    {
+                        "header": "Déploiement",
+                        "text": "La CI GitHub vérifie les types, lance les tests et construit l'application, sans aucun accès au serveur. Le serveur déploie lui-même les commits signés dont la CI est verte, et revient à l'image précédente si le service ne répond pas."
+                    },
+                    {
+                        "header": "Stack technique",
+                        "items": [
+                            {
+                                "label": "Back-end",
+                                "text": "Node.js, Hono, TypeScript"
+                            },
+                            {
+                                "label": "Front-end",
+                                "text": "React, Vite"
+                            },
+                            {
+                                "label": "Hôte",
+                                "text": "collecteur Python lancé par cron (zpool, smartctl, API TrueNAS)"
+                            },
+                            {
+                                "label": "Infrastructure",
+                                "text": "Docker Compose, GitHub Actions"
+                            }
+                        ]
+                    }
+                ],
+                "links": [
+                    {
+                        "href": "https://github.com/BorisDemay/cockpit",
+                        "label": "Voir le code sur GitHub"
+                    }
+                ]
+            },
+            "synapse": {
+                "title": "Synapse",
+                "subtitle": "Notes Markdown local-first, chiffrées de bout en bout",
+                "intro": [
+                    "Synapse est un espace de notes en Markdown, écrit de zéro : un client web, un client desktop et un serveur de synchronisation auto-hébergeable. Le serveur ne voit jamais une note en clair.",
+                    "Le projet est en pré-version : le MVP fonctionne et tourne sur mon serveur. Le code est public, sous licence AGPL-3.0."
+                ],
+                "sections": [
+                    {
+                        "header": "Fonctionnalités",
+                        "items": [
+                            {
+                                "label": "Local-first",
+                                "text": "chaque client garde une copie locale chiffrée du coffre, utilisable hors ligne ; les modifications partent dès que la connexion revient."
+                            },
+                            {
+                                "label": "Synchronisation par opérations",
+                                "text": "seuls les changements transitent, en temps réel par WebSocket, avec rattrapage incrémental à la reconnexion."
+                            },
+                            {
+                                "label": "Pas d'écrasement silencieux",
+                                "text": "fusion automatique seulement quand les changements sont disjoints, sinon les deux versions sont gardées."
+                            },
+                            {
+                                "label": "Desktop",
+                                "text": "le client Tauri garde une copie Markdown lisible dans le dossier choisi, avec des mises à jour signées."
+                            },
+                            {
+                                "label": "Éditeur",
+                                "text": "édition Markdown avec rendu instantané, et un assistant IA optionnel qui s'exécute côté client."
+                            }
+                        ]
+                    },
+                    {
+                        "header": "Sécurité",
+                        "items": [
+                            {
+                                "label": "Chiffrement de bout en bout",
+                                "text": "tout le contenu synchronisé est chiffré sur le client (XChaCha20-Poly1305) avant l'envoi."
+                            },
+                            {
+                                "label": "Clés",
+                                "text": "une phrase secrète, distincte du mot de passe, protège la clé du coffre ; elle est dérivée localement avec Argon2id et ne traverse jamais l'API."
+                            },
+                            {
+                                "label": "Sessions",
+                                "text": "mots de passe hachés en Argon2id, cookies opaques révocables, rotation, expiration et limitation de débit."
+                            },
+                            {
+                                "label": "Méthode",
+                                "text": "modèle de menaces documenté, décisions d'architecture écrites (ADR), dépendances verrouillées et auditées."
+                            }
+                        ]
+                    },
+                    {
+                        "header": "Stack technique",
+                        "items": [
+                            {
+                                "label": "Serveur",
+                                "text": "Rust, Axum, SQLx, PostgreSQL, WebSocket"
+                            },
+                            {
+                                "label": "Clients",
+                                "text": "Vue 3, TypeScript, Vite ; desktop avec Tauri 2"
+                            },
+                            {
+                                "label": "Partagé",
+                                "text": "crates Rust pour le chiffrement, le protocole et la synchronisation"
+                            },
+                            {
+                                "label": "Qualité et déploiement",
+                                "text": "monorepo pnpm et Cargo, tests Playwright, Docker Compose"
+                            }
+                        ]
+                    }
+                ],
+                "links": [
+                    {
+                        "href": "https://github.com/BorisDemay/Synapse",
+                        "label": "Voir le code sur GitHub"
+                    }
+                ]
+            }
+        }
     }
 }
