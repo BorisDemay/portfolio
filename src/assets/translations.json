@@ -542,7 +542,9 @@
                     "width": 1440,
                     "height": 760,
                     "alt": "cockpit: key figures bar, alerts, service tiles by category and container list",
-                    "caption": "Screenshot taken with the example configuration and fake data (interface in French)."
+                    "caption": "Screenshot taken with the example configuration and fake data (interface in French).",
+                    "lightFull": "/projects/cockpit-light-full.webp",
+                    "darkFull": "/projects/cockpit-dark-full.webp"
                 }
             },
             "synapse": {
@@ -628,7 +630,11 @@
                     }
                 ]
             }
-        }
+        },
+        "lightboxOpen": "Enlarge image",
+        "lightboxClose": "Close",
+        "lightboxHint": "Click the image to zoom in · Esc to close",
+        "lightboxHintZoomed": "Hold the click to move around · click to zoom out"
     },
     "fr": {
         "about": "À propos",
@@ -1173,7 +1179,9 @@
                     "width": 1440,
                     "height": 760,
                     "alt": "cockpit : barre des chiffres clés, alertes, tuiles des services par catégorie et liste des conteneurs",
-                    "caption": "Capture faite avec la configuration d'exemple et de fausses données."
+                    "caption": "Capture faite avec la configuration d'exemple et de fausses données.",
+                    "lightFull": "/projects/cockpit-light-full.webp",
+                    "darkFull": "/projects/cockpit-dark-full.webp"
                 }
             },
             "synapse": {
@@ -1259,6 +1267,10 @@
                     }
                 ]
             }
-        }
+        },
+        "lightboxOpen": "Agrandir l'image",
+        "lightboxClose": "Fermer",
+        "lightboxHint": "Cliquez sur l'image pour zoomer · Échap pour fermer",
+        "lightboxHintZoomed": "Maintenez le clic pour déplacer · cliquez pour dézoomer"
     }
 }

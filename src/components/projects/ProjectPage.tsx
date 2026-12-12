@@ -1,7 +1,8 @@
-import React from "react";
+import React, { useState } from "react";
 import { useDarkMode } from "../../Provider/DarkModeProvider";
 import { useTranslation } from "../../Provider/TranslationProvider";
 import GoBackButton from "../GoBackButton";
+import ImageLightbox from "../ImageLightbox";
 
 interface Item {
     label?: string;
@@ -20,8 +21,17 @@ export interface ProjectPageContent {
     intro: string[];
     sections: Section[];
     links?: { href: string; label: string }[];
-    /** Screenshot, one file per theme */
-    image?: { light: string; dark: string; width: number; height: number; alt: string; caption?: string };
+    /** Screenshot, one file per theme; the full-size files open in a zoomable viewer */
+    image?: {
+        light: string;
+        dark: string;
+        lightFull: string;
+        darkFull: string;
+        width: number;
+        height: number;
+        alt: string;
+        caption?: string;
+    };
 }
 
 /** Detail page of a project, entirely described by `projectPages.<id>` in the translations */
@@ -30,6 +40,7 @@ const ProjectPage: React.FC<{ id: string }> = ({ id }) => {
     const { t, language } = useTranslation();
     const page: ProjectPageContent = t.projectPages[id];
     const colon = language === "fr" ? " : " : ": ";
+    const [viewerOpen, setViewerOpen] = useState(false);
 
     const sectionClass = `p-10 ${darkMode ? "!bg-[#2c2c2c] text-[#F5F5F5] border-[#F5F5F5]" : "!bg-[#d3c9c9] text-[#1e1e1e] border-[#1e1e1e]"} border-4 border1`;
     const buttonClass = `inline-block bg-orange-500 font-hand ${darkMode ? "text-[#1e1e1e] border-[#F5F5F5]" : "text-[#F5F5F5] border-black"} border-4 border1 px-4 py-2 rounded-md font-bold transition-transform duration-300 hover:scale-105`;
@@ -48,17 +59,31 @@ const ProjectPage: React.FC<{ id: string }> = ({ id }) => {
 
                 {page.image && (
                     <figure className="mb-8">
-                        <img
-                            src={darkMode ? page.image.dark : page.image.light}
-                            alt={page.image.alt}
-                            width={page.image.width}
-                            height={page.image.height}
-                            className={`w-full h-auto border-4 rounded-md ${darkMode ? "border-[#F5F5F5]" : "border-[#1e1e1e]"}`}
-                        />
+                        <button
+                            type="button"
+                            onClick={() => setViewerOpen(true)}
+                            aria-label={t.lightboxOpen}
+                            className="block w-full cursor-zoom-in transition-transform duration-300 hover:scale-[1.01]"
+                        >
+                            <img
+                                src={darkMode ? page.image.dark : page.image.light}
+                                alt={page.image.alt}
+                                width={page.image.width}
+                                height={page.image.height}
+                                className={`w-full h-auto border-4 rounded-md ${darkMode ? "border-[#F5F5F5]" : "border-[#1e1e1e]"}`}
+                            />
+                        </button>
                         {page.image.caption && (
                             <figcaption className="text-base mt-2 text-center opacity-80">{page.image.caption}</figcaption>
                         )}
                     </figure>
+                )}
+                {page.image && viewerOpen && (
+                    <ImageLightbox
+                        src={darkMode ? page.image.darkFull : page.image.lightFull}
+                        alt={page.image.alt}
+                        onClose={() => setViewerOpen(false)}
+                    />
                 )}
 
                 {page.sections.map((section) => (
