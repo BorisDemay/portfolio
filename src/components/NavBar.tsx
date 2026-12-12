@@ -4,6 +4,9 @@ import { useTranslation } from "../Provider/TranslationProvider";
 import { SunLight, HalfMoon } from "iconoir-react";
 import { localizePath } from "../i18n";
 
+/** Date of the current CV PDFs in public/ (YYYYMMDD) */
+const CV_VERSION = "20261212";
+
 const NavBar: React.FC = () => {
     const { darkMode, toggleDarkMode } = useDarkMode();
     const { language, path, localize, t } = useTranslation();
@@ -12,7 +15,8 @@ const NavBar: React.FC = () => {
     // The language switch is a plain link to the same page in the other language
     const otherLanguage = language === "en" ? "fr" : "en";
     const otherLanguageHref = localizePath(path, otherLanguage);
-    const cvHref = language === "fr" ? "/CV_Boris_Demay_FR.pdf?v=20261023" : "/CV_Boris_Demay_EN.pdf?v=20261023";
+    // Change CV_VERSION with every new CV: caches keep the old PDF under the old URL
+    const cvHref = `/CV_Boris_Demay_${language === "fr" ? "FR" : "EN"}.pdf?v=${CV_VERSION}`;
 
     // Same order as the sections on the home page
     const links = [
