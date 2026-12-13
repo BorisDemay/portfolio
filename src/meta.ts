@@ -56,6 +56,7 @@ export function getPageMeta(url: string): PageMeta {
     case "/infrastructure":
     case "/cockpit":
     case "/candidatures":
+    case "/offgrid":
     case "/synapse": {
       const page = t.projectPages[route.slice(1) as keyof typeof t.projectPages];
       return { ...base, title: `${page.title} | ${t.name}`, description: page.intro[0] };

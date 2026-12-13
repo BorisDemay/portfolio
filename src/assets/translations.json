@@ -17,7 +17,7 @@
         "skills": {
             "SQL": "Language learned in the first year of my BTS program and used regularly since, mainly with PostgreSQL.",
             "CSharp": "Language studied in the first year of BTS, particularly for object-oriented programming. I haven't had the chance to use it since.",
-            "Python": "Language learned in the first year of BTS, but I haven't had the opportunity to use it again.",
+            "Python": "I first learned Python during my BTS. In Offgrid, I use it with Flask for the music catalogue, recommendation ranking and lyric synchronisation with Whisper.",
             "PHP": "Language acquired during my BTS, further developed during my work-study, especially with the Laravel framework.",
             "Symfony": "PHP framework discovered in BTS, quickly replaced by Laravel, which I find more enjoyable to use.",
             "Laravel": "PHP framework learned independently during my first internship in BTS. I frequently use it for personal and professional projects, sometimes with Livewire.",
@@ -26,7 +26,7 @@
             "Nodejs": "Used server-side with TypeScript: the SSR server of this portfolio (Express), cockpit (Hono) and my job search monitoring tool (Fastify, PostgreSQL, Redis). Data migration scripts in TypeScript during my work-study.",
             "Tailwind": "CSS framework learned in work-study, which has become a go-to tool for my personal and professional projects.",
             "TypeScript": "Language introduced during work-study, which I increasingly use in personal and professional projects, especially in my second year of work-study.",
-            "VueJs": "I quickly acquired a certain ease with this framework that I used for a personal e-commerce project.",
+            "VueJs": "I use Vue 3 and TypeScript for the Offgrid web player, the Synapse note editor and an e-commerce application.",
             "AI": "I give Claude Code and Codex project-specific instructions covering coding conventions and which tests to run. I connect tools through MCP and use specialised agents to check API documentation or investigate failing tests."
         },
         "ClickBar": "Click on a skill to see more details",
@@ -325,6 +325,19 @@
                 "Code review"
             ]
         },
+        "projectOffgrid": {
+            "title": "Offgrid — Self-hosted music streaming",
+            "description": "I turned Swing Music into a streaming platform for the web, Windows and Android. Offgrid syncs lyrics word by word and tailors recommendations to my listening habits.",
+            "link": "/offgrid",
+            "button": "View project details",
+            "tags": [
+                "Python",
+                "Vue 3",
+                "Kotlin",
+                "Tauri",
+                "Whisper"
+            ]
+        },
         "projectCandidatures": {
             "title": "Job search and application tracker",
             "description": "An AI agent compares job listings against my profile and drafts a summary. I review missing details before approving each application.",
@@ -339,6 +352,46 @@
             ]
         },
         "projectPages": {
+            "offgrid": {
+                "title": "Offgrid",
+                "subtitle": "Music streaming on the web, Windows, Android and Android Auto",
+                "intro": [
+                    "I wanted to queue tracks from my own library alongside music from an online catalogue, then pick up where I left off on another device.",
+                    "I forked the Swing Music server, web client and Android app. I took on the redesign myself, from the online catalogue to the Windows player."
+                ],
+                "sections": [
+                    {
+                        "header": "Matching lyrics to the recording",
+                        "text": "A spoken intro in a music video can throw off the timing of every line. I use faster-whisper to locate words in the recording, then match them against the lyrics. The player can highlight each word as it is sung."
+                    },
+                    {
+                        "header": "From catalogue to queue",
+                        "text": "I extended the Python server and its Flask API so a single search returns results from both local files and the YouTube Music catalogue.",
+                        "items": [
+                            {
+                                "text": "I rank suggestions using favourites, listening time and skipped tracks. I reduce the weight of repeat artists to keep the selection varied."
+                            },
+                            {
+                                "text": "The server saves the queue, current track and playback position. The client restores them when it opens."
+                            }
+                        ]
+                    },
+                    {
+                        "header": "A player for each screen",
+                        "items": [
+                            {
+                                "text": "On the web, I redesigned the home screen and lyrics view with Vue 3 and TypeScript."
+                            },
+                            {
+                                "text": "On Windows, I built a Tauri 2 app in Rust that wraps the web player and adds playback controls to the taskbar."
+                            },
+                            {
+                                "text": "On Android, I adapted the navigation in Kotlin to make playlists, favourites and search available through Android Auto."
+                            }
+                        ]
+                    }
+                ]
+            },
             "candidatures": {
                 "title": "Job search and application tracker",
                 "subtitle": "From job listings to reviewed applications",
@@ -728,7 +781,7 @@
         "skills": {
             "SQL": "Langage appris en première année de BTS et utilisé régulièrement depuis, principalement avec PostgreSQL.",
             "CSharp": "Langage étudié en première année de BTS, notamment pour la programmation orientée objet. Je n'ai pas eu l'occasion de le réutiliser depuis.",
-            "Python": "Langage appris en première année de BTS mais que je n'ai pas eu l'occasion de pratiquer depuis.",
+            "Python": "J’ai appris Python en BTS. Sur Offgrid, je l’utilise avec Flask pour le catalogue musical, le classement des recommandations et la synchronisation des paroles avec Whisper.",
             "PHP": "Langage acquis en BTS, puis approfondi en alternance, notamment avec le framework Laravel.",
             "Symfony": "Framework PHP découvert en BTS, rapidement remplacé par Laravel, que je trouve plus agréable à utiliser.",
             "Laravel": "Framework PHP appris en autonomie lors de mon premier stage en BTS. Je l'utilise fréquemment pour mes projets personnels et professionnels, et sur certains projets avec Livewire.",
@@ -737,7 +790,7 @@
             "Nodejs": "Utilisé côté serveur avec TypeScript : le serveur SSR de ce portfolio (Express), cockpit (Hono) et mon outil de veille de candidatures (Fastify, PostgreSQL, Redis). Scripts de migration de données en TypeScript pendant mon alternance.",
             "Tailwind": "Framework CSS appris en alternance, devenu un outil de choix pour mes projets personnels et professionnels.",
             "TypeScript": "Langage introduit en alternance, que j'utilise de plus en plus dans mes projets personnels et professionnels, surtout en deuxième année d'alternance.",
-            "VueJs": "J'ai rapidement acquis une certaine aisance avec ce framework que j'ai utilisé pour un projet personnel de site e-commerce.",
+            "VueJs": "J’utilise Vue 3 et TypeScript pour le lecteur web d’Offgrid, l’éditeur de notes de Synapse et une application e-commerce.",
             "AI": "Je précise les conventions du projet et les tests à lancer dans les instructions de Claude Code et de Codex. J’utilise MCP pour connecter mes outils et des agents spécialisés pour vérifier la documentation des API ou analyser les échecs de tests."
         },
         "ClickBar": "Cliquez sur une compétence pour voir plus de détails",
@@ -1036,6 +1089,19 @@
                 "Revue de code"
             ]
         },
+        "projectOffgrid": {
+            "title": "Offgrid — Streaming musical auto-hébergé",
+            "description": "J’ai transformé Swing Music en plateforme de streaming pour le web, Windows et Android. Offgrid synchronise les paroles mot à mot et adapte ses recommandations à mes écoutes.",
+            "link": "/offgrid",
+            "button": "Voir les détails du projet",
+            "tags": [
+                "Python",
+                "Vue 3",
+                "Kotlin",
+                "Tauri",
+                "Whisper"
+            ]
+        },
         "projectCandidatures": {
             "title": "Veille d’offres et suivi de candidatures",
             "description": "Un agent IA compare les offres à mon profil et prépare une synthèse. Je vérifie les points à clarifier avant de valider chaque dossier.",
@@ -1050,6 +1116,46 @@
             ]
         },
         "projectPages": {
+            "offgrid": {
+                "title": "Offgrid",
+                "subtitle": "Streaming musical sur le web, Windows, Android et Android Auto",
+                "intro": [
+                    "Je voulais écouter ma bibliothèque locale et des titres en ligne dans la même file d’attente, puis reprendre la lecture sur un autre appareil.",
+                    "Je suis parti d’un fork du serveur, du client web et de l’application Android de Swing Music. J’ai mené la refonte en solo, du catalogue en ligne au lecteur Windows."
+                ],
+                "sections": [
+                    {
+                        "header": "Des paroles calées sur la bonne version",
+                        "text": "Un clip peut commencer par quelques secondes de dialogue qui décalent toutes les paroles. J’utilise faster-whisper pour repérer les mots dans l’enregistrement, puis je les compare au texte des paroles. Le lecteur peut ainsi surligner chaque mot au moment où il est chanté."
+                    },
+                    {
+                        "header": "Du catalogue à la file d’attente",
+                        "text": "J’ai étendu le serveur Python et son API Flask pour réunir les fichiers locaux et le catalogue YouTube Music dans une même recherche.",
+                        "items": [
+                            {
+                                "text": "Je classe les suggestions selon les favoris, la durée des écoutes et les titres passés. Je limite les répétitions d’un même artiste pour varier la sélection."
+                            },
+                            {
+                                "text": "Le serveur conserve la file d’attente, le morceau en cours et la position de lecture. Le client retrouve ces informations à l’ouverture."
+                            }
+                        ]
+                    },
+                    {
+                        "header": "Un lecteur adapté à chaque écran",
+                        "items": [
+                            {
+                                "text": "Sur le web, j’ai repensé l’accueil et l’affichage des paroles avec Vue 3 et TypeScript."
+                            },
+                            {
+                                "text": "Sous Windows, j’ai créé une application Tauri 2 en Rust qui reprend le lecteur web et ajoute les commandes de lecture dans la barre des tâches."
+                            },
+                            {
+                                "text": "Sur Android, j’ai adapté la navigation en Kotlin pour retrouver les playlists, les favoris et la recherche depuis Android Auto."
+                            }
+                        ]
+                    }
+                ]
+            },
             "candidatures": {
                 "title": "Veille d’offres et suivi de candidatures",
                 "subtitle": "De la collecte des offres à la validation du dossier",

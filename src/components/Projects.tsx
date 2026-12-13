@@ -15,8 +15,8 @@ const Projects: React.FC = () => {
     const { darkMode } = useDarkMode();
     const { t, localize } = useTranslation();
     const projectList: Project[] = [
-        t.project6, t.projectSynapse, t.projectCandidatures, t.projectInfra,
-        t.projectCockpit, t.project5, t.project3, t.project2,
+        t.project6, t.projectSynapse, t.projectOffgrid, t.projectCandidatures,
+        t.projectInfra, t.projectCockpit, t.project5, t.project3, t.project2,
     ];
     const otherWorks: string[] = t.otherWorks;
     // With an odd number of cards, the last one takes the whole row instead of leaving a hole

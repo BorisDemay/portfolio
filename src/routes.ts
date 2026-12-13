@@ -1,7 +1,7 @@
 import { stripLanguagePrefix } from "./i18n";
 
 /** Detail pages rendered by ProjectPage from `projectPages.<id>` in the translations */
-export const projectPageIds = ["infrastructure", "cockpit", "synapse", "candidatures"] as const;
+export const projectPageIds = ["infrastructure", "cockpit", "synapse", "offgrid", "candidatures"] as const;
 
 export const knownRoutes = [
     "/",
