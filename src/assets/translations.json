@@ -11,7 +11,7 @@
         "name": "Boris Demay",
         "title": "Full-Stack Developer",
         "stack": "Laravel · TypeScript · React · Vue.js",
-        "description": "I design and build web applications, business tools and APIs, with a strong focus on architecture, performance and maintainability.",
+        "description": "I build business applications and APIs. I integrate AI assistants to help people write and edit, and agents to automate document analysis.",
         "aboutMeHeader": "About Me",
         "aboutMeText": "As a full-stack developer, I design and build web applications and business tools with Laravel, TypeScript, React and Vue.js. At the University of Artois, I work on Agora, the university's public procurement platform: approval workflows, CAS, LDAP and SIFAC integrations, and automated testing with Pest and Playwright. Before that, I spent two years as a work-study developer at UBNI, followed by a year of freelancing.",
         "skills": {
@@ -26,7 +26,8 @@
             "Nodejs": "Used server-side with TypeScript: the SSR server of this portfolio (Express), cockpit (Hono) and my job search monitoring tool (Fastify, PostgreSQL, Redis). Data migration scripts in TypeScript during my work-study.",
             "Tailwind": "CSS framework learned in work-study, which has become a go-to tool for my personal and professional projects.",
             "TypeScript": "Language introduced during work-study, which I increasingly use in personal and professional projects, especially in my second year of work-study.",
-            "VueJs": "I quickly acquired a certain ease with this framework that I used for a personal e-commerce project."
+            "VueJs": "I quickly acquired a certain ease with this framework that I used for a personal e-commerce project.",
+            "AI": "In Synapse, I connected the assistant to editor functions so it can update selected notes. I also use Claude Code, Codex and the Model Context Protocol (MCP) in my development workflow."
         },
         "ClickBar": "Click on a skill to see more details",
         "experiencesHeader": "Experience",
@@ -52,6 +53,8 @@
         "servicesHeader": "Expertise",
         "service1": "Backend & API",
         "service1Text": "Laravel, PHP, application architecture, REST APIs, Node.js.",
+        "serviceAI": "AI & automation",
+        "serviceAIText": "Language model integration (LLMs), tool calling and AI agents with human review.",
         "service2": "Frontend",
         "service2Text": "TypeScript, React, Vue.js, Tailwind CSS.",
         "service3": "Architecture & quality",
@@ -311,17 +314,60 @@
         },
         "projectSynapse": {
             "title": "Synapse — End-to-end encrypted notes",
-            "description": "Local-first Markdown note-taking: a web client and a desktop client, synced by a self-hosted server that never sees notes in plaintext. Open source.",
+            "description": "An open-source Markdown app for web and desktop. The optional AI assistant can rewrite or expand a note. Users choose which notes to share.",
             "link": "/synapse",
             "button": "View project details",
             "tags": [
                 "Rust",
                 "Vue 3",
                 "Tauri",
-                "PostgreSQL"
+                "PostgreSQL",
+                "AI assistant"
+            ]
+        },
+        "projectCandidatures": {
+            "title": "Job search and application tracker",
+            "description": "An AI agent compares job listings against my profile and drafts a summary. I review missing details before approving each application.",
+            "link": "/candidatures",
+            "button": "View project details",
+            "tags": [
+                "AI agent",
+                "TypeScript",
+                "Node.js",
+                "PostgreSQL",
+                "Redis"
             ]
         },
         "projectPages": {
+            "candidatures": {
+                "title": "Job search and application tracker",
+                "subtitle": "From job listings to reviewed applications",
+                "intro": [
+                    "I built a tool that ranks job listings against my profile and helps me spot requirements I need to check before applying."
+                ],
+                "sections": [
+                    {
+                        "header": "How I shortlist jobs",
+                        "text": "Every day, the service collects new listings and removes duplicates. An agent scores each listing. I set the minimum score for the application to prepare a draft."
+                    },
+                    {
+                        "header": "Where the language model fits",
+                        "text": "The model analyses the listing and suggests which experience to highlight. I limit its sources to my profile and the documents I’ve approved. If any information is missing, the application asks me to fill it in.",
+                        "items": [
+                            {
+                                "text": "The model supplies the content. A separate renderer handles the PDF layout."
+                            },
+                            {
+                                "text": "I review and edit drafts in the dashboard, then track the progress of each approved application."
+                            }
+                        ]
+                    },
+                    {
+                        "header": "Architecture",
+                        "text": "I built the service in TypeScript with Node.js, Fastify, PostgreSQL and Redis. I can switch between Claude and ChatGPT for analysis and drafting."
+                    }
+                ]
+            },
             "infrastructure": {
                 "title": "Self-hosted, hardened infrastructure",
                 "subtitle": "A personal server run like production",
@@ -577,7 +623,22 @@
                             },
                             {
                                 "label": "Editor",
-                                "text": "Markdown editing with instant rendering, and an optional AI assistant that runs on the client side."
+                                "text": "Markdown editing with live preview."
+                            }
+                        ]
+                    },
+                    {
+                        "header": "An AI writing assistant with limited access",
+                        "text": "To summarise a meeting, the user attaches the minutes to the conversation. The AI provider receives that note in plain text. Other notes in the vault stay private.",
+                        "items": [
+                            {
+                                "text": "I separated provider calls from the Markdown editor. The same interface can talk to different models, including those from OpenAI and Mistral."
+                            },
+                            {
+                                "text": "The model can call three functions to create a note, append text or replace its contents. The client rejects edits to any note outside the conversation."
+                            },
+                            {
+                                "text": "By default, the client contacts the selected provider directly. It encrypts conversation history on the device using the vault key."
                             }
                         ]
                     },
@@ -649,7 +710,7 @@
         "name": "Boris Demay",
         "title": "Développeur Full-Stack",
         "stack": "Laravel · TypeScript · React · Vue.js",
-        "description": "Je conçois et développe des applications web, des outils métier et des API, avec une attention particulière portée à l'architecture, aux performances et à la maintenabilité.",
+        "description": "Je développe des applications métier et des API. J’intègre des assistants IA pour faciliter la rédaction et automatiser l’analyse de documents.",
         "aboutMeHeader": "À propos de moi",
         "aboutMeText": "Développeur full-stack, je conçois des applications web et des outils métier avec Laravel, TypeScript, React et Vue.js. À l'Université d'Artois, je fais évoluer Agora, la plateforme de marchés publics de l'université : workflows de validation, intégrations CAS, LDAP et SIFAC, tests automatisés avec Pest et Playwright. Auparavant, deux ans d'alternance chez UBNI puis une année en freelance.",
         "skills": {
@@ -664,7 +725,8 @@
             "Nodejs": "Utilisé côté serveur avec TypeScript : le serveur SSR de ce portfolio (Express), cockpit (Hono) et mon outil de veille de candidatures (Fastify, PostgreSQL, Redis). Scripts de migration de données en TypeScript pendant mon alternance.",
             "Tailwind": "Framework CSS appris en alternance, devenu un outil de choix pour mes projets personnels et professionnels.",
             "TypeScript": "Langage introduit en alternance, que j'utilise de plus en plus dans mes projets personnels et professionnels, surtout en deuxième année d'alternance.",
-            "VueJs": "J'ai rapidement acquis une certaine aisance avec ce framework que j'ai utilisé pour un projet personnel de site e-commerce."
+            "VueJs": "J'ai rapidement acquis une certaine aisance avec ce framework que j'ai utilisé pour un projet personnel de site e-commerce.",
+            "AI": "Dans Synapse, j’ai relié l’assistant à des fonctions de l’éditeur pour qu’il puisse modifier les notes sélectionnées. Pour développer, j’utilise aussi Claude Code, Codex et le protocole MCP."
         },
         "ClickBar": "Cliquez sur une compétence pour voir plus de détails",
         "experiencesHeader": "Expériences",
@@ -690,6 +752,8 @@
         "servicesHeader": "Expertises",
         "service1": "Backend & API",
         "service1Text": "Laravel, PHP, architecture applicative, API REST, Node.js.",
+        "serviceAI": "IA & automatisation",
+        "serviceAIText": "Intégration de modèles de langage (LLM), appels de fonctions et agents IA avec validation humaine.",
         "service2": "Frontend",
         "service2Text": "TypeScript, React, Vue.js, Tailwind CSS.",
         "service3": "Architecture & qualité",
@@ -949,17 +1013,60 @@
         },
         "projectSynapse": {
             "title": "Synapse — Notes chiffrées de bout en bout",
-            "description": "Prise de notes Markdown local-first : un client web et un client desktop, synchronisés par un serveur auto-hébergé qui ne voit jamais les notes en clair. Open source.",
+            "description": "Application open source de prise de notes Markdown sur le web et sur ordinateur. L’assistant IA peut reformuler une note ou la compléter. L’utilisateur choisit les notes à partager.",
             "link": "/synapse",
             "button": "Voir les détails du projet",
             "tags": [
                 "Rust",
                 "Vue 3",
                 "Tauri",
-                "PostgreSQL"
+                "PostgreSQL",
+                "Assistant IA"
+            ]
+        },
+        "projectCandidatures": {
+            "title": "Veille d’offres et suivi de candidatures",
+            "description": "Un agent IA compare les offres à mon profil et prépare une synthèse. Je vérifie les points à clarifier avant de valider chaque dossier.",
+            "link": "/candidatures",
+            "button": "Voir les détails du projet",
+            "tags": [
+                "Agent IA",
+                "TypeScript",
+                "Node.js",
+                "PostgreSQL",
+                "Redis"
             ]
         },
         "projectPages": {
+            "candidatures": {
+                "title": "Veille d’offres et suivi de candidatures",
+                "subtitle": "De la collecte des offres à la validation du dossier",
+                "intro": [
+                    "J’ai développé un outil de veille qui classe les offres selon mon profil et m’aide à repérer les exigences à vérifier avant de postuler."
+                ],
+                "sections": [
+                    {
+                        "header": "Comment je sélectionne les offres",
+                        "text": "Chaque jour, le service rassemble les nouvelles annonces et élimine les doublons. Un agent attribue une note à chaque offre. Je règle le seuil à partir duquel l’application prépare un dossier."
+                    },
+                    {
+                        "header": "Ce que je confie au modèle",
+                        "text": "Le modèle analyse l’annonce et propose les expériences à mettre en avant. Je limite ses sources à mon profil et aux documents que j’ai validés. Si une information manque, l’application me pose la question.",
+                        "items": [
+                            {
+                                "text": "Le modèle fournit le contenu. Un moteur de rendu distinct se charge de la mise en page du PDF."
+                            },
+                            {
+                                "text": "Je relis et corrige les propositions dans le tableau de bord. Je garde ensuite une trace des dossiers validés et de leur avancement."
+                            }
+                        ]
+                    },
+                    {
+                        "header": "Architecture technique",
+                        "text": "J’ai développé le service en TypeScript avec Node.js et Fastify. Il s’appuie sur PostgreSQL et Redis. Je peux choisir entre Claude et ChatGPT pour l’analyse et la rédaction."
+                    }
+                ]
+            },
             "infrastructure": {
                 "title": "Infrastructure auto-hébergée et sécurisée",
                 "subtitle": "Un serveur personnel tenu comme une production",
@@ -1215,7 +1322,22 @@
                             },
                             {
                                 "label": "Éditeur",
-                                "text": "édition Markdown avec rendu instantané, et un assistant IA optionnel qui s'exécute côté client."
+                                "text": "édition Markdown avec rendu instantané."
+                            }
+                        ]
+                    },
+                    {
+                        "header": "Un assistant d’écriture à accès limité",
+                        "text": "Pour demander un résumé d’une réunion, l’utilisateur joint le compte rendu à la conversation. Le fournisseur d’IA reçoit le texte de cette note en clair. Les autres notes du coffre restent privées.",
+                        "items": [
+                            {
+                                "text": "J’ai séparé les appels aux fournisseurs de l’éditeur Markdown. La même interface permet de dialoguer avec différents modèles, notamment ceux d’OpenAI et de Mistral."
+                            },
+                            {
+                                "text": "Le modèle peut appeler trois fonctions pour créer une note, compléter une note existante ou remplacer son contenu. Le client refuse toute modification d’une note qui n’a pas été jointe."
+                            },
+                            {
+                                "text": "Par défaut, le client contacte directement le fournisseur choisi. Il chiffre l’historique des conversations sur l’appareil avec la clé du coffre."
                             }
                         ]
                     },

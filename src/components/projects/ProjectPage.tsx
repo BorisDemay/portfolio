@@ -42,7 +42,7 @@ const ProjectPage: React.FC<{ id: string }> = ({ id }) => {
     const colon = language === "fr" ? " : " : ": ";
     const [viewerOpen, setViewerOpen] = useState(false);
 
-    const sectionClass = `p-10 ${darkMode ? "!bg-[#2c2c2c] text-[#F5F5F5] border-[#F5F5F5]" : "!bg-[#d3c9c9] text-[#1e1e1e] border-[#1e1e1e]"} border-4 border1`;
+    const sectionClass = `p-5 sm:p-10 break-words ${darkMode ? "!bg-[#2c2c2c] text-[#F5F5F5] border-[#F5F5F5]" : "!bg-[#d3c9c9] text-[#1e1e1e] border-[#1e1e1e]"} border-4 border1`;
     const buttonClass = `inline-block bg-orange-500 font-hand ${darkMode ? "text-[#1e1e1e] border-[#F5F5F5]" : "text-[#F5F5F5] border-black"} border-4 border1 px-4 py-2 rounded-md font-bold transition-transform duration-300 hover:scale-105`;
 
     return (
@@ -91,7 +91,7 @@ const ProjectPage: React.FC<{ id: string }> = ({ id }) => {
                         <h2 className="text-2xl font-semibold mt-8">{section.header}</h2>
                         {section.text && <p className="text-xl mt-2">{section.text}</p>}
                         {section.items && (
-                            <ul className="list-disc list-inside space-y-1 text-xl mt-2 ml-6">
+                            <ul className="list-disc list-inside space-y-1 text-xl mt-2 sm:ml-6">
                                 {section.items.map((item, index) => (
                                     <li key={index}>
                                         {item.label && <span className="font-semibold">{item.label}{colon}</span>}

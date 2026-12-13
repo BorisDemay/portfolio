@@ -5,7 +5,7 @@ import { SunLight, HalfMoon } from "iconoir-react";
 import { localizePath } from "../i18n";
 
 /** Date of the current CV PDFs in public/ (YYYYMMDD) */
-const CV_VERSION = "20261212b";
+const CV_VERSION = "20261213a";
 
 const NavBar: React.FC = () => {
     const { darkMode, toggleDarkMode } = useDarkMode();
