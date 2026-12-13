@@ -22,6 +22,7 @@ const About: React.FC = () => {
     const secondarySkills = [
         { skill: t.serviceAI, description: t.skills.AI },
         { skill: "Node.js", description: t.skills.Nodejs },
+        { skill: "Rust", description: t.skills.Rust },
         { skill: "SQL", description: t.skills.SQL },
         { skill: "Next.js", description: t.skills.Nextjs },
         { skill: "Symfony", description: t.skills.Symfony },

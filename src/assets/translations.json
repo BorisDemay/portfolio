@@ -10,7 +10,7 @@
         "intro": "Hi, I am",
         "name": "Boris Demay",
         "title": "Full-Stack Developer",
-        "stack": "Laravel · TypeScript · React · Vue.js",
+        "stack": "Laravel · TypeScript · React · Vue.js · Rust",
         "description": "I build business applications and APIs. I use AI in my day-to-day work to explore code, write tests and debug applications.",
         "aboutMeHeader": "About Me",
         "aboutMeText": "As a full-stack developer, I design and build web applications and business tools with Laravel, TypeScript, React and Vue.js. At the University of Artois, I work on Agora, the university's public procurement platform: approval workflows, CAS, LDAP and SIFAC integrations, and automated testing with Pest and Playwright. Before that, I spent two years as a work-study developer at UBNI, followed by a year of freelancing.",
@@ -27,7 +27,8 @@
             "Tailwind": "CSS framework learned in work-study, which has become a go-to tool for my personal and professional projects.",
             "TypeScript": "Language introduced during work-study, which I increasingly use in personal and professional projects, especially in my second year of work-study.",
             "VueJs": "I use Vue 3 and TypeScript for the Offgrid web player, the Synapse note editor and an e-commerce application.",
-            "AI": "I give Claude Code and Codex project-specific instructions covering coding conventions and which tests to run. I connect tools through MCP and use specialised agents to check API documentation or investigate failing tests."
+            "AI": "I give Claude Code and Codex project-specific instructions covering coding conventions and which tests to run. I connect tools through MCP and use specialised agents to check API documentation or investigate failing tests.",
+            "Rust": "I use Rust for the Synapse server, note encryption and synchronisation. In Offgrid, I use Rust with Tauri to add playback controls to the Windows taskbar."
         },
         "ClickBar": "Click on a skill to see more details",
         "experiencesHeader": "Experience",
@@ -52,7 +53,7 @@
         ],
         "servicesHeader": "Expertise",
         "service1": "Backend & API",
-        "service1Text": "Laravel, PHP, application architecture, REST APIs, Node.js.",
+        "service1Text": "Laravel, PHP, application architecture, REST APIs, Node.js, Rust.",
         "serviceAI": "AI-assisted development",
         "serviceAIText": "I use Claude Code and Codex to delegate tasks to specialised agents. I review and test their changes before merging them.",
         "service2": "Frontend",
@@ -334,6 +335,7 @@
                 "Python",
                 "Vue 3",
                 "Kotlin",
+                "Rust",
                 "Tauri",
                 "Whisper"
             ]
@@ -774,7 +776,7 @@
         "intro": "Bonjour, je suis",
         "name": "Boris Demay",
         "title": "Développeur Full-Stack",
-        "stack": "Laravel · TypeScript · React · Vue.js",
+        "stack": "Laravel · TypeScript · React · Vue.js · Rust",
         "description": "Je développe des applications métier et des API. Au quotidien, j’utilise l’IA pour explorer le code, écrire des tests et déboguer mes applications.",
         "aboutMeHeader": "À propos de moi",
         "aboutMeText": "Développeur full-stack, je conçois des applications web et des outils métier avec Laravel, TypeScript, React et Vue.js. À l'Université d'Artois, je fais évoluer Agora, la plateforme de marchés publics de l'université : workflows de validation, intégrations CAS, LDAP et SIFAC, tests automatisés avec Pest et Playwright. Auparavant, deux ans d'alternance chez UBNI puis une année en freelance.",
@@ -791,7 +793,8 @@
             "Tailwind": "Framework CSS appris en alternance, devenu un outil de choix pour mes projets personnels et professionnels.",
             "TypeScript": "Langage introduit en alternance, que j'utilise de plus en plus dans mes projets personnels et professionnels, surtout en deuxième année d'alternance.",
             "VueJs": "J’utilise Vue 3 et TypeScript pour le lecteur web d’Offgrid, l’éditeur de notes de Synapse et une application e-commerce.",
-            "AI": "Je précise les conventions du projet et les tests à lancer dans les instructions de Claude Code et de Codex. J’utilise MCP pour connecter mes outils et des agents spécialisés pour vérifier la documentation des API ou analyser les échecs de tests."
+            "AI": "Je précise les conventions du projet et les tests à lancer dans les instructions de Claude Code et de Codex. J’utilise MCP pour connecter mes outils et des agents spécialisés pour vérifier la documentation des API ou analyser les échecs de tests.",
+            "Rust": "Dans Synapse, j’utilise Rust pour le serveur, le chiffrement et la synchronisation des notes. Dans Offgrid, je m’en sers avec Tauri pour intégrer les commandes de lecture à la barre des tâches de Windows."
         },
         "ClickBar": "Cliquez sur une compétence pour voir plus de détails",
         "experiencesHeader": "Expériences",
@@ -816,7 +819,7 @@
         ],
         "servicesHeader": "Expertises",
         "service1": "Backend & API",
-        "service1Text": "Laravel, PHP, architecture applicative, API REST, Node.js.",
+        "service1Text": "Laravel, PHP, architecture applicative, API REST, Node.js, Rust.",
         "serviceAI": "Développement assisté par IA",
         "serviceAIText": "Avec Claude Code et Codex, je délègue des tâches à des agents spécialisés. Je relis et teste les changements avant de les intégrer.",
         "service2": "Frontend",
@@ -1098,6 +1101,7 @@
                 "Python",
                 "Vue 3",
                 "Kotlin",
+                "Rust",
                 "Tauri",
                 "Whisper"
             ]
