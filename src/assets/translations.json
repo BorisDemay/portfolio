@@ -11,7 +11,7 @@
         "name": "Boris Demay",
         "title": "Full-Stack Developer",
         "stack": "Laravel · TypeScript · React · Vue.js",
-        "description": "I build business applications and APIs. I integrate AI assistants to help people write and edit, and agents to automate document analysis.",
+        "description": "I build business applications and APIs. I use AI in my day-to-day work to explore code, write tests and debug applications.",
         "aboutMeHeader": "About Me",
         "aboutMeText": "As a full-stack developer, I design and build web applications and business tools with Laravel, TypeScript, React and Vue.js. At the University of Artois, I work on Agora, the university's public procurement platform: approval workflows, CAS, LDAP and SIFAC integrations, and automated testing with Pest and Playwright. Before that, I spent two years as a work-study developer at UBNI, followed by a year of freelancing.",
         "skills": {
@@ -27,7 +27,7 @@
             "Tailwind": "CSS framework learned in work-study, which has become a go-to tool for my personal and professional projects.",
             "TypeScript": "Language introduced during work-study, which I increasingly use in personal and professional projects, especially in my second year of work-study.",
             "VueJs": "I quickly acquired a certain ease with this framework that I used for a personal e-commerce project.",
-            "AI": "In Synapse, I connected the assistant to editor functions so it can update selected notes. I also use Claude Code, Codex and the Model Context Protocol (MCP) in my development workflow."
+            "AI": "I give Claude Code and Codex project-specific instructions covering coding conventions and which tests to run. I connect tools through MCP and use specialised agents to check API documentation or investigate failing tests."
         },
         "ClickBar": "Click on a skill to see more details",
         "experiencesHeader": "Experience",
@@ -53,8 +53,8 @@
         "servicesHeader": "Expertise",
         "service1": "Backend & API",
         "service1Text": "Laravel, PHP, application architecture, REST APIs, Node.js.",
-        "serviceAI": "AI & automation",
-        "serviceAIText": "Language model integration (LLMs), tool calling and AI agents with human review.",
+        "serviceAI": "AI-assisted development",
+        "serviceAIText": "I use Claude Code and Codex to delegate tasks to specialised agents. I review and test their changes before merging them.",
         "service2": "Frontend",
         "service2Text": "TypeScript, React, Vue.js, Tailwind CSS.",
         "service3": "Architecture & quality",
@@ -314,7 +314,7 @@
         },
         "projectSynapse": {
             "title": "Synapse — End-to-end encrypted notes",
-            "description": "An open-source Markdown app for web and desktop. The optional AI assistant can rewrite or expand a note. Users choose which notes to share.",
+            "description": "An open-source Markdown app for web and desktop. I configured an agent to review changes to encryption and synchronisation.",
             "link": "/synapse",
             "button": "View project details",
             "tags": [
@@ -322,7 +322,7 @@
                 "Vue 3",
                 "Tauri",
                 "PostgreSQL",
-                "AI assistant"
+                "Code review"
             ]
         },
         "projectCandidatures": {
@@ -628,6 +628,18 @@
                         ]
                     },
                     {
+                        "header": "How I use AI to develop Synapse",
+                        "text": "When I change how notes sync, I start with a test that reproduces the issue. I ask a specialised agent to review the plan and then check the proposed changes.",
+                        "items": [
+                            {
+                                "text": "I give each agent a specific task. One checks the documentation for the API version I use. Another finds errors in long test logs."
+                            },
+                            {
+                                "text": "A Git hook triggers a security review before each commit by a coding agent. I check the findings and rerun the relevant tests before merging the code."
+                            }
+                        ]
+                    },
+                    {
                         "header": "An AI writing assistant with limited access",
                         "text": "To summarise a meeting, the user attaches the minutes to the conversation. The AI provider receives that note in plain text. Other notes in the vault stay private.",
                         "items": [
@@ -710,7 +722,7 @@
         "name": "Boris Demay",
         "title": "Développeur Full-Stack",
         "stack": "Laravel · TypeScript · React · Vue.js",
-        "description": "Je développe des applications métier et des API. J’intègre des assistants IA pour faciliter la rédaction et automatiser l’analyse de documents.",
+        "description": "Je développe des applications métier et des API. Au quotidien, j’utilise l’IA pour explorer le code, écrire des tests et déboguer mes applications.",
         "aboutMeHeader": "À propos de moi",
         "aboutMeText": "Développeur full-stack, je conçois des applications web et des outils métier avec Laravel, TypeScript, React et Vue.js. À l'Université d'Artois, je fais évoluer Agora, la plateforme de marchés publics de l'université : workflows de validation, intégrations CAS, LDAP et SIFAC, tests automatisés avec Pest et Playwright. Auparavant, deux ans d'alternance chez UBNI puis une année en freelance.",
         "skills": {
@@ -726,7 +738,7 @@
             "Tailwind": "Framework CSS appris en alternance, devenu un outil de choix pour mes projets personnels et professionnels.",
             "TypeScript": "Langage introduit en alternance, que j'utilise de plus en plus dans mes projets personnels et professionnels, surtout en deuxième année d'alternance.",
             "VueJs": "J'ai rapidement acquis une certaine aisance avec ce framework que j'ai utilisé pour un projet personnel de site e-commerce.",
-            "AI": "Dans Synapse, j’ai relié l’assistant à des fonctions de l’éditeur pour qu’il puisse modifier les notes sélectionnées. Pour développer, j’utilise aussi Claude Code, Codex et le protocole MCP."
+            "AI": "Je précise les conventions du projet et les tests à lancer dans les instructions de Claude Code et de Codex. J’utilise MCP pour connecter mes outils et des agents spécialisés pour vérifier la documentation des API ou analyser les échecs de tests."
         },
         "ClickBar": "Cliquez sur une compétence pour voir plus de détails",
         "experiencesHeader": "Expériences",
@@ -752,8 +764,8 @@
         "servicesHeader": "Expertises",
         "service1": "Backend & API",
         "service1Text": "Laravel, PHP, architecture applicative, API REST, Node.js.",
-        "serviceAI": "IA & automatisation",
-        "serviceAIText": "Intégration de modèles de langage (LLM), appels de fonctions et agents IA avec validation humaine.",
+        "serviceAI": "Développement assisté par IA",
+        "serviceAIText": "Avec Claude Code et Codex, je délègue des tâches à des agents spécialisés. Je relis et teste les changements avant de les intégrer.",
         "service2": "Frontend",
         "service2Text": "TypeScript, React, Vue.js, Tailwind CSS.",
         "service3": "Architecture & qualité",
@@ -1013,7 +1025,7 @@
         },
         "projectSynapse": {
             "title": "Synapse — Notes chiffrées de bout en bout",
-            "description": "Application open source de prise de notes Markdown sur le web et sur ordinateur. L’assistant IA peut reformuler une note ou la compléter. L’utilisateur choisit les notes à partager.",
+            "description": "Application open source de prise de notes Markdown sur le web et sur ordinateur. J’ai configuré un agent pour relire les changements qui touchent au chiffrement et à la synchronisation.",
             "link": "/synapse",
             "button": "Voir les détails du projet",
             "tags": [
@@ -1021,7 +1033,7 @@
                 "Vue 3",
                 "Tauri",
                 "PostgreSQL",
-                "Assistant IA"
+                "Revue de code"
             ]
         },
         "projectCandidatures": {
@@ -1323,6 +1335,18 @@
                             {
                                 "label": "Éditeur",
                                 "text": "édition Markdown avec rendu instantané."
+                            }
+                        ]
+                    },
+                    {
+                        "header": "Comment je développe Synapse avec l’IA",
+                        "text": "Quand je modifie la synchronisation, je commence par un test qui reproduit le problème. Je demande à un agent spécialisé de relire le plan, puis de vérifier les changements proposés.",
+                        "items": [
+                            {
+                                "text": "Je donne à chaque agent une tâche précise. L’un vérifie la documentation de la version de l’API utilisée, un autre repère les erreurs dans les longues sorties de tests."
+                            },
+                            {
+                                "text": "Un hook Git déclenche une revue de sécurité avant chaque commit proposé par un agent. Je vérifie les points signalés et je relance les tests concernés avant d’intégrer le code."
                             }
                         ]
                     },
