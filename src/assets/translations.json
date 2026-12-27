@@ -458,10 +458,6 @@
                             {
                                 "label": "CrowdSec",
                                 "text": "log analysis and blocking of malicious addresses at the firewall."
-                            },
-                            {
-                                "label": "Pi-hole",
-                                "text": "filtering DNS for the local network."
                             }
                         ]
                     },
@@ -534,7 +530,7 @@
                             },
                             {
                                 "label": "Network and security",
-                                "text": "Cloudflare Tunnel, Access, Workers and Pages, Tailscale, nftables, CrowdSec, Pi-hole"
+                                "text": "Cloudflare Tunnel, Access, Workers and Pages, Tailscale, nftables, CrowdSec"
                             },
                             {
                                 "label": "Observability",
@@ -1224,10 +1220,6 @@
                             {
                                 "label": "CrowdSec",
                                 "text": "analyse des journaux et blocage des adresses malveillantes au niveau du pare-feu."
-                            },
-                            {
-                                "label": "Pi-hole",
-                                "text": "DNS du réseau local avec filtrage."
                             }
                         ]
                     },
@@ -1300,7 +1292,7 @@
                             },
                             {
                                 "label": "Réseau et sécurité",
-                                "text": "Cloudflare Tunnel, Access, Workers et Pages, Tailscale, nftables, CrowdSec, Pi-hole"
+                                "text": "Cloudflare Tunnel, Access, Workers et Pages, Tailscale, nftables, CrowdSec"
                             },
                             {
                                 "label": "Observabilité",
